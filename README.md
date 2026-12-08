@@ -1,0 +1,32 @@
+# hemû Kurdish base
+
+Goal (owner, 2026-12-09): a repository that lets an LLM write excellent **spoken Soranî**
+for hemû without an outside reviewer. Kurmancî comes second.
+Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish text.
+
+## Before writing any Soranî text
+
+1. Read `sources/owner-rules-2026-11.md` (owner decisions) and the glossary in
+   `sources/TRANSLATION-NOTES.snapshot.md` (the source is `locales/TRANSLATION-NOTES.md`
+   in hemu-mobile).
+2. Search `data/app-sorani.jsonl` for the same or a sibling meaning and reuse its wording.
+3. Search `data/corrections.jsonl` for the pattern: it holds what a native-level reviewer
+   changed and why, and which of its proposals were refused and why.
+4. Run `python3 -I tools/lint.py --text "<text>"`.
+5. Give the owner a Latin transliteration and the French meaning when he must choose.
+
+## Files
+
+- `data/app-sorani.jsonl`: every app string (key, English, Soranî, Kurmancî) with its
+  status: `reviewed` (verdict and reason), `changed_after_review`, or `unreviewed`.
+- `data/corrections.jsonl`: 255 proposed corrections from the 2026-11-29 review, each
+  with the reviewer's reason and the decision (kept, adjusted, refused) and its reason.
+- `tools/lint.py`: mechanical checks (Arabic letters, digits, decided words).
+- `sources/`: owner rules and a glossary snapshot.
+- `BRIEF.md`: the project brief.
+
+## Not here yet
+
+Spoken-register rules and examples, server notification texts, store pages, ad copy,
+film voice lines, the hemu.krd review, the December price-unit wording, Kurmancî rules,
+and a blind test that measures the base against the reviewer.

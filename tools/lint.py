@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Mechanical checks for Soranî text. Usage: lint.py <file.jsonl> (field "ckb") or lint.py --text "..."
+Finds what a machine can find for sure; wording quality is not judged here."""
+import json,re,sys
+CHECKS=[
+ (re.compile('[يكةىؤإأآ]'),'Arabic letter (use ی ک ە; never ي ك ة ى)'),
+ (re.compile('[صضطظثذ]'),'letter outside the Soranî alphabet (Arabic spelling kept)'),
+ (re.compile('[0-9]'),'Western digit (Soranî text uses ٠١٢٣٤٥٦٧٨٩)'),
+ (re.compile('[۰-۹]'),'Persian digit (use ٠١٢٣٤٥٦٧٨٩)'),
+ (re.compile('‌'),'zero-width non-joiner (old spelling of ە)'),
+ (re.compile('[ً-ْ]'),'Arabic vowel mark'),
+ (re.compile('  +'),'double space'),
+]
+# word -> replacement decided by the owner or kept from a review (see data/corrections.jsonl)
+BANNED={'ئیعلان':'ڕیکلام','وەسف':'ڕوونکردنەوە','قبوڵ':'پەسەند','شوقە':'ئەپارتمان','ئۆفلاین':'ئینتەرنێتت نییە','هەڵبژاردە':'بژاردە','ئاکسسوارات':'ئاکسسوار'}
+def lint(t):
+    s=re.sub(r'\{\{.*?\}\}|hemû|https?://\S+','¤',t)
+    kurdish=re.search('[\u0600-\u06ff]',re.sub('[\u0660-\u0669]','',s))
+    out=[m for rx,m in CHECKS if rx.search(s) and (kurdish or 'digit' not in m)]
+    out+=[f'decided word: «{b}» → «{g}»' for b,g in BANNED.items() if b in s]
+    return out
+if __name__=='__main__':
+    if sys.argv[1]=='--text':
+        print(lint(sys.argv[2]) or 'ok'); sys.exit()
+    n=0
+    for line in open(sys.argv[1]):
+        r=json.loads(line); t=r.get('ckb') or ''
+        for m in lint(t):
+            n+=1; print(f"{r.get('key')}\t{m}\t{t[:70]}")
+    print(n,'finding(s)',file=sys.stderr)
