@@ -21,6 +21,7 @@ Facts checked in hemu-mobile at origin/main `1ff44fc7`:
 - Latin: Zor supas! Dillxoşîn ke epeket bedille. Eger pirsyar yan pêşniyarêkt hebû, lêre boman binûse.
 - French: Merci beaucoup ! Nous sommes contents que l'app te plaise. Si tu as une question ou une suggestion, écris-nous ici.
 - Why: «دڵخۆشین» and «لێرە بۆمان بنووسە» come from sent template H. «بەدڵە» ("is to your liking") is the everyday way to say "you like it". «پێشنیار» here means suggestion; the app also uses it for a price offer, the context removes the doubt.
+- Checked 2026-12-09: the dictionary (Henbane Borîne) gives «بەدڵ» alone as "sincerely; generous", but the sentence corpus has the turn of phrase used here 9 times («ئەم ڕەنگەت بەدڵە؟», «ئەو کتێبەم بەدڵ بوو»). Kept. An equally attested alternative: «…کە ئەپەکەت پێ خۆشە».
 
 ## 2. LANGUAGE
 
