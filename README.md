@@ -12,8 +12,11 @@ Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish te
 2. Search `data/app-sorani.jsonl` for the same or a sibling meaning and reuse its wording.
 3. Search `data/corrections.jsonl` for the pattern: it holds what a native-level reviewer
    changed and why, and which of its proposals were refused and why.
-4. Run `python3 -I tools/lint.py --text "<text>"`.
-5. Give the owner a Latin transliteration and the French meaning when he must choose.
+4. Check real usage of each important word or turn of phrase: `python3 -I tools/find.py "<text>"`
+   (app strings, corrections, 15,644 real sentences) and its sense: `python3 -I tools/dict.py <word>`.
+5. Read the grammar notes in `grammar/` when a form is in doubt.
+6. Run `python3 -I tools/lint.py --text "<text>"`.
+7. Give the owner a Latin transliteration and the French meaning when he must choose.
 
 ## Files
 
@@ -22,6 +25,10 @@ Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish te
 - `data/corrections.jsonl`: 255 proposed corrections from the 2026-11-29 review, each
   with the reviewer's reason and the decision (kept, adjusted, refused) and its reason.
 - `tools/lint.py`: mechanical checks (Arabic letters, digits, decided words).
+- `tools/find.py`, `tools/dict.py`: usage search and dictionary lookup (VejinLex).
+- `corpora/`: real sentences (see its README for source and licence).
+- `grammar/`: rules distilled from reference grammars, in our own words.
+- `requests/`: wording requests from other sessions and the answers given.
 - `sources/`: owner rules and a glossary snapshot.
 - `BRIEF.md`: the project brief.
 
