@@ -1,0 +1,402 @@
+[
+ {
+  "set": "mazdak_changed",
+  "key": "categories.electronics",
+  "en": "Electronics & Appliances",
+  "input": "ئەلیکترۆنیات و ئامێری ماڵەوە",
+  "mazdak": "ئامێری ئەلیکترۆنی و ماڵەوە",
+  "model": "ئەلیکترۆنیات و ئامێری ماڵەوە. ئەمەش دەقی ڕاستکراوەیە: ئەلیکترۆنیات و ئامێری ماڵەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.new_with_tags",
+  "en": "New with tags",
+  "input": "نوێ بە تاگ",
+  "mazdak": "نوێ بە تاگەوە",
+  "model": "دەقەکە بە تەواوی ڕاستە. هیچ هەڵەیەکی تێدا نییە و بە شێوەیەکی دروست نووسراوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.fields.material",
+  "en": "Material",
+  "input": "مادە",
+  "mazdak": "کەرەستە",
+  "model": "دەقەکە بە شێوەیەکی گشتی باشە و هیچ هەڵەیەکی تێدا نییە. بەڵام ئەگەر مەبەست لێی دەستەواژەیەکی تایبەتتر بوو، تکایە دەتوانن ڕوونکردنەوەیەک بدەن تا بتوانم باشتر یارمەتیتان بدەم؟"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "errors.loadMoreFailed",
+  "en": "Couldn’t load more.",
+  "input": "نەتوانرا زیاتر بار بکرێت",
+  "mazdak": "نەتوانرا زیاتر بار بکرێت.",
+  "model": "دەق: نەتوانرا زیاتر بار بکرێت"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.apartment",
+  "en": "Apartment",
+  "input": "شوقە",
+  "mazdak": "ئەپارتمان",
+  "model": "ئەپەکەم هەڵەی تێدایە. دەتوانن دەقەکە ڕاست بکەنەوە یان بۆم ڕوون بکەنەوە کە ئاماژە بە کام بەرهەم دەکەن؟"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.scarves_shawls",
+  "en": "Scarves & shawls",
+  "input": "شال",
+  "mazdak": "ملپێچ و شاڵ",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. بەڵام ئەگەر هەڵەیەک هەبووایە، دەتوانرا بە ئاماژەدان بە شوێنەکە یان بەستەرێک بۆ ڕاستکردنەوەی دەقەکە ڕاست بکرێتەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "settings.pushPermissionRequiredSub",
+  "en": "Allow notifications on this device to receive alerts",
+  "input": "بۆ وەرگرتنی ئاگادارکردنەوە، ڕێگە بە ئاگادارکردنەوەکان لەم ئامێرە بدە",
+  "mazdak": "بۆ وەرگرتنی ئاگادارکردنەوە، لەم ئامێرە ڕێگەیان پێ بدە",
+  "model": "دەق: بۆ وەرگرتنی ئاگادارکردنەوەکان لەم ئامێرە، ڕێگە بە ئاگادارکردنەوەکان بدە"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "settings.pushNotificationsSub",
+  "en": "Allow hemû to send alerts",
+  "input": "ڕێگە بدە بە hemû ئاگادارکردنەوە بنێرێت",
+  "mazdak": "ڕێگە بە hemû بدە ئاگادارکردنەوەت بۆ بنێرێت",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.office",
+  "en": "Office",
+  "input": "ئۆفیس",
+  "mazdak": "نووسینگە",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. وەک خۆی دەمێنێتەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.fields.karat",
+  "en": "Karat",
+  "input": "عیار",
+  "mazdak": "عەیار",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە یان ڕاستکردنەوە نییە. بەڵام ئەگەر دەقەکە هەڵەی تێدابوو یان سروشتی نەبوو، تکایە دەتوانن زیاتر ڕوونی بکەنەوە کە کام بەشە هەڵەیە و بۆچی؟"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.other_jewelry_material",
+  "en": "Other jewelry material",
+  "input": "مادەی خشڵی تر",
+  "mazdak": "کەرەستەی تری خشڵ",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. تەنها دەقەکە وەک خۆی دەنووسمەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.other_material",
+  "en": "Other material",
+  "input": "مادەی تر",
+  "mazdak": "کەرەستەی تر",
+  "model": "دەق: مادەی تر ئەگەر هەڵەی تێدایە یان سروشتی نییە، ڕاستی بکەرەوە؛ ئەگەر باشە، وەک خۆی بینووسەوە. تەنها دەقەکە بنووسە، بێ ڕوونکردنەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "auth.checkInbox",
+  "en": "Check your inbox",
+  "input": "سەیری سندووقی ئیمەیڵەکەت بکە",
+  "mazdak": "سەیری ئیمەیڵەکانت بکە",
+  "model": "سەیری سندووقی ئیمەیڵەکەت بکە. ئەمەش دەقی ڕاستکراوەیە کە بەبێ هیچ ڕوونکردنەوەیەک تەنها دەقەکە نووسراوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "sell.focusOptional",
+  "en": "Optional — leave it empty to skip.",
+  "input": "ئارەزوومەندانە — بەتاڵی بهێڵەرەوە بۆ تێپەڕاندن.",
+  "mazdak": "ئارەزوومەندانە — بۆ تێپەڕاندن بەتاڵی جێبهێڵە.",
+  "model": "دەق: ئارەزوومەندانە — بەتاڵی بهێڵەرەوە بۆ تێپەڕاندن."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "profile.reportReceipt",
+  "en": "Thanks. We’ll review this profile.",
+  "input": "سوپاس. پێداچوونەوە بەم پرۆفایلەدا دەکەین.",
+  "mazdak": "سوپاس. بەم پرۆفایلەدا دەچینەوە.",
+  "model": "دەق: سوپاس. پێداچوونەوە بەم پرۆفایلەدا دەکەین."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "chat.v2.messageActions.discardChange",
+  "en": "Discard change",
+  "input": "هەڵوەشاندنەوەی گۆڕانکاری",
+  "mazdak": "لابردنی گۆڕانکارییەکە",
+  "model": "دەق: هەڵوەشاندنەوەی گۆڕانکاری"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "sell.takePhoto",
+  "en": "Take photo",
+  "input": "وێنەیەک بگرە",
+  "mazdak": "وێنە بگرە",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە. بەڵام دەتوانرێت بۆ باشترکردنی ڕێنووسی ڕێزمانی ڕاست بکرێتەوە. دەقی ڕاستکراوە دەتوانێت ئەمە بێت: \"Take a photo\"."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "sell.addDescription",
+  "en": "Add a description",
+  "input": "وەسفێک زیاد بکە",
+  "mazdak": "ڕوونکردنەوەیەک زیاد بکە",
+  "model": "دەق: وەسفێک زیاد بکە. تکایە دەقێک بنووسە کە باس لە تایبەتمەندییەکانی ئەو بەرهەمە یان خزمەتگوزارییە بکات کە دەتەوێت زیاد بکەیت بۆ کڕینەکەت."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.75_plus_in",
+  "en": "75″+",
+  "input": "٧٥ ئینچ+",
+  "mazdak": "٧٥ ئینچ و زیاتر",
+  "model": "دەقەکە بە دروستی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.material_unknown",
+  "en": "Material unknown",
+  "input": "مادە نادیارە",
+  "mazdak": "کەرەستە نادیارە",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "favorites.loadTitle",
+  "en": "Couldn’t load your favorites",
+  "input": "نەتوانرا دڵخوازەکانت باربکرێن",
+  "mazdak": "نەتوانرا دڵخوازەکانت بار بکرێن",
+  "model": "دەق: نەتوانرا دڵخوازەکانت باربکرێن"
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "taxonomy.options.other_accessories",
+  "en": "Other accessories",
+  "input": "ئاکسسواراتی تر",
+  "mazdak": "ئاکسسواری تر",
+  "model": "ئاکسسواراتی تر ئەم دەقە لە ئەپێکی کڕین و فرۆشتندا بەکاردێت. هیچ هەڵەیەکی تێدا نییە و وەک خۆی دەمێنێتەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "profile.setupSubtitle",
+  "en": "This is how you appear to buyers and sellers.",
+  "input": "کڕیار و فرۆشیاران بەم شێوەیە دەتبینن.",
+  "mazdak": "کڕیاران و فرۆشیاران بەم شێوەیە دەتبینن.",
+  "model": "دەقەکە بە تەواوی ڕاستە و هیچ هەڵەیەکی تێدا نییە. وەک خۆی دەنووسرێتەوە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "toasts.unblockFailed",
+  "en": "Couldn’t unblock — try again.",
+  "input": "لابردنی بلۆک سەرکەوتوو نەبوو — دووبارە هەوڵ بدەرەوە.",
+  "mazdak": "بلۆکەکە لانەبرا — دووبارە هەوڵ بدەرەوە.",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_changed",
+  "key": "auth.errors.noConnection",
+  "en": "No connection. The code couldn’t be sent.",
+  "input": "پەیوەندی نییە. کۆد نەنێردرا.",
+  "mazdak": "پەیوەندی نییە. کۆدەکە نەنێردرا.",
+  "model": "دەقەکە بە تەواوی ڕاستە. هیچ هەڵەیەک یان سروشتی نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "auth.phoneNumberLabel",
+  "en": "Phone number",
+  "input": "ژمارەی مۆبایل",
+  "mazdak": "ژمارەی مۆبایل",
+  "model": "ژمارەی مۆبایل. پێویستە ئەم دەقە بە شێوەیەکی ڕاستتر بنووسرێت. دەتوانیت ژمارەی مۆبایلەکەت بنووسیت، یان بە شێوەیەکی ڕاستتر \"ژمارەی مۆبایلەکەت\"، یان \"ژمارەی مۆبایلەکەت\" بەپێی ئەو ئەپەی کە بەکاری دەهێنیت."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "sell.questions.propertyType",
+  "en": "What kind of place?",
+  "input": "چ جۆرە شوێنێکە؟",
+  "mazdak": "چ جۆرە شوێنێکە؟",
+  "model": "ئەگەر هەڵەی تێدایە یان سروشتی نییە، تکایە دەتوانن دیاری بکەن کە دەتەوێت چی ڕاست بکەنەوە؟"
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "auth.phoneNotMobile",
+  "en": "The code can only go to a mobile number.",
+  "input": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت.",
+  "mazdak": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت.",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "home.viewProfile",
+  "en": "View profile",
+  "input": "پرۆفایل ببینە",
+  "mazdak": "پرۆفایل ببینە",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. تەنها دەقەکە بەم شێوەیە دەنووسرێت: \"ببینە پرۆفایلی\"."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "filters.allMakes",
+  "en": "All makes",
+  "input": "هەموو مارکەکان",
+  "mazdak": "هەموو مارکەکان",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "account.emptySoldTitle",
+  "en": "Nothing sold yet",
+  "input": "هێشتا هیچ نەفرۆشراوە",
+  "mazdak": "هێشتا هیچ نەفرۆشراوە",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە یان ڕاستکردنەوە نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "account.guestFollow",
+  "en": "Follow the sellers you like",
+  "input": "شوێنی ئەو فرۆشیارانە بکەوە کە حەزت لێیانە",
+  "mazdak": "شوێنی ئەو فرۆشیارانە بکەوە کە حەزت لێیانە",
+  "model": "دەقەکە ڕاستە. هیچ هەڵەیەکی تێدا نییە و بە شێوەیەکی دروست نووسراوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "inbox.messagingUnavailable",
+  "en": "Messaging unavailable",
+  "input": "پەیامناردن بەردەست نییە",
+  "mazdak": "پەیامناردن بەردەست نییە",
+  "model": "ئەپەکە بە سەرکەوتوویی نوێکرایەوە و ئێستا پەیامناردن بەردەستە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "search.categoryDescriptions.home",
+  "en": "Furniture, décor, tools, lighting",
+  "input": "کەلوپەلی ماڵ، دیکۆر، ئامراز و ڕووناکی",
+  "mazdak": "کەلوپەلی ماڵ، دیکۆر، ئامراز و ڕووناکی",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "settings.push",
+  "en": "Push",
+  "input": "ئاگادارکردنەوەکان",
+  "mazdak": "ئاگادارکردنەوەکان",
+  "model": "دەق: ئاگادارکردنەوەکان ئەگەر هەڵەی تێدایە یان سروشتی نییە، ڕاستی بکەرەوە؛ ئەگەر باشە، وەک خۆی بینووسەوە. تەنها دەقەکە بنووسە، بێ ڕوونکردنەوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "categories.fashion",
+  "en": "Fashion & style",
+  "input": "مۆدا و جلوبەرگ",
+  "mazdak": "مۆدا و جلوبەرگ",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "inbox.signedOutBody",
+  "en": "Sign in to your hemû account.",
+  "input": "بچۆ ژوورەوە بۆ هەژمارەکەت لە hemû.",
+  "mazdak": "بچۆ ژوورەوە بۆ هەژمارەکەت لە hemû.",
+  "model": "دەقەکە ڕاست بکەرەوە بۆ ئەوەی لەگەڵ پێوەرەکانی AI ی ئێمەدا بگونجێت. لێرەدا دەقەکە بە ڕێنووسی دروست و ڕێزمانی ڕاستکراوە: \"بچۆ ژوورەوە بۆ هەژمارەکەت لە hemû\"."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "listing.reportListing",
+  "en": "Report listing",
+  "input": "ڕاپۆرتکردنی ڕیکلام",
+  "mazdak": "ڕاپۆرتکردنی ڕیکلام",
+  "model": "ڕاپۆرتکردنی ڕیکلام. ئەمەش دەقێکی ڕاستکراوەیە کە هیچ هەڵەیەکی تێدا نییە و وەک خۆی نووسراوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "chat.noListingsToMention",
+  "en": "No listings to mention yet",
+  "input": "هێشتا هیچ ڕیکلامێک نییە بۆ ئاماژەکردن",
+  "mazdak": "هێشتا هیچ ڕیکلامێک نییە بۆ ئاماژەکردن",
+  "model": "دەق: هێشتا هیچ ڕیکلامێک نییە بۆ ئاماژەکردن"
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "listing.soldGoneTitle",
+  "en": "This listing is sold",
+  "input": "ئەم ڕیکلامە فرۆشراوە",
+  "mazdak": "ئەم ڕیکلامە فرۆشراوە",
+  "model": "ئەم دەقە بە تەواوی ڕاستە و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "profile.reasonProhibited",
+  "en": "Sells prohibited items",
+  "input": "کاڵای قەدەغەکراو دەفرۆشێت",
+  "mazdak": "کاڵای قەدەغەکراو دەفرۆشێت",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە. بەڵام دەتوانرێت بۆ باشترکردنی ڕێنووسی و ڕێزمانی ڕاست بکرێتەوە. لێرەدا دەقەکە بە ڕێنووسی دروست و ڕێزمانی ڕاستکراوە: \"ئەو کاڵایانەی قەدەغەکراون دەفرۆشێت\"."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "search.noMatchesTitle",
+  "en": "No matches",
+  "input": "هیچ نەدۆزرایەوە",
+  "mazdak": "هیچ نەدۆزرایەوە",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. تەنها دەقی \"هیچ نەدۆزرایەوە\" وەک خۆی دەنووسرێتەوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "filters.sortPriceLowToHigh",
+  "en": "Price: low to high",
+  "input": "نرخ: لە کەمەوە بۆ زۆر",
+  "mazdak": "نرخ: لە کەمەوە بۆ زۆر",
+  "model": "ڕاستکردنەوەی دەق: نرخ: لە کەمەوە بۆ زۆر. ئەم دەقە لە ئەپێکی کڕین و فرۆشتندا بەکاردێت و هیچ هەڵەیەکی تێدا نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "settings.currencyIqd",
+  "en": "Iraqi dinar",
+  "input": "دیناری عێراقی",
+  "mazdak": "دیناری عێراقی",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "auth.continueFacebook",
+  "en": "Continue with Facebook",
+  "input": "بە Facebook بەردەوام بە",
+  "mazdak": "بە Facebook بەردەوام بە",
+  "model": "دەق: بە فەیسبووک بەردەوام بە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "settings.reauthEmail",
+  "en": "Send a code by email",
+  "input": "کۆد بە ئیمەیڵ بنێرە",
+  "mazdak": "کۆد بە ئیمەیڵ بنێرە",
+  "model": "دەقەکە بە باشی نووسراوە و هیچ هەڵەیەکی تێدا نییە. وەک خۆی دەمێنێتەوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "onboarding.geoFar",
+  "en": "You seem to be outside Kurdistan",
+  "input": "وا دیارە لە دەرەوەی کوردستانیت",
+  "mazdak": "وا دیارە لە دەرەوەی کوردستانیت",
+  "model": "دەق: وا دیارە لە دەرەوەی کوردستانیت"
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "home.addNearbyCities",
+  "en": "Add nearby cities",
+  "input": "شارە نزیکەکان زیاد بکە",
+  "mazdak": "شارە نزیکەکان زیاد بکە",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. تەنها دەقەکە وەک خۆی دەنووسمەوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "auth.codeSentPhone",
+  "en": "We sent a code to",
+  "input": "کۆدێکمان نارد بۆ",
+  "mazdak": "کۆدێکمان نارد بۆ",
+  "model": "دەقەکە بە باشی نووسراوە و پێویستی بە ڕاستکردنەوە نییە. بەڵام ئەگەر هەڵەیەک هەبووایە، دەتوانیت ئاماژە بەو شوێنە بکەیت کە دەتەوێت ڕاستی بکەیتەوە."
+ },
+ {
+  "set": "mazdak_kept",
+  "key": "sell.saving",
+  "en": "Saving…",
+  "input": "پاشەکەوت دەکرێت…",
+  "mazdak": "پاشەکەوت دەکرێت…",
+  "model": "دەق: پاشەکەوت دەکرێت."
+ }
+]
