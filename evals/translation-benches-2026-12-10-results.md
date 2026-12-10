@@ -18,3 +18,17 @@ Dev benches (Opus alone → agent + memory): CORDI 34.9 → 35.3, FLORES 45.7 �
 - The memory hides each bench's own items; for FLORES the whole devtest split is hidden, because its sentences come in articles.
 - Blind LLM jury (Astra and Sol ranking human, Opus alone and agent without memory): the human reference came last on average on all three benches (mean rank 2.5–2.7 CORDI, 3.0 FLORES, 1.5–1.6 Tatoeba). LLM judges prefer LLM-style Soranî, so they are not used to judge naturalness; only to compare two model variants. Among the model versions they preferred the agent on FLORES (65–68 firsts vs 38–45) and Tatoeba (84–86 vs 70–71); split on CORDI.
 - Run folders: `~/.hemu-ultra/kurdish-eval/{cordi,flores,tatoeba}-2026-12-10/` and `dev-*`.
+
+## Lot C: 1,197 fresh sentences (2026-12-10)
+
+Built with `make_lot.py lot-c 20261212 --tatoeba 400 --flores 400 --tico 300 --cordi 100`, avoiding every sentence used in earlier benches; every lot item, all of FLORES devtest and all of TICO-19 hidden from the memory. One pass each, chunks of 100, scored with `score_lot.py` on items both runs answered.
+One TICO item (quoting xenophobic slurs) was dropped because the safety filter stops its translation; 2 CORDI rows were already used, so 98 film lines.
+
+| Domain | Items | Opus alone | Agent (468k-pair memory) |
+|---|---|---|---|
+| Everyday (Tatoeba) | 400 | 62.0 (57 exact) | **66.7 (79 exact)** |
+| News (FLORES devtest) | 400 | 46.7 | **47.1** |
+| Health (TICO-19) | 299 | 40.9 | 41.0 |
+| Film lines (CORDI) | 98 | **31.3** | 30.7 |
+
+Reading: a clear gain on everyday sentences (the memory holds many close native pairs), a small one on news, none on health (few health pairs in the memory) and none on film lines (300 film pairs in all; the references use one region's spoken forms such as «ئەبێ»). On film lines the agent sometimes swaps an everyday loanword people say (سەیارە، ئیش، تەجروبە) for a purist word even when the task lifts the house rules.
