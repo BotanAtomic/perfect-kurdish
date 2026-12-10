@@ -15,3 +15,12 @@ The texts live in the git-ignored folder `corpora-local/` (8.5 GB index `sorani.
 Left out on purpose: non-commercial material (KTC textbooks, LGMEF grammar sheet, CC BY-NC stories, KurdishBLARK), subtitles with unclear rights (OpenSubtitles, KurdishSubscene), Awta (no licence).
 
 Test set kept out of the index: the 300 CORDI parallel lines (English, standard, Silêmanî, Hewlêr, Mehabad, Sine) and the 71 film passages that contain one of them. Source catalogue: `sources/catalogue-2026-12-09/` (the full archive is unpacked in `corpora-local/catalogue-2026-12-09/`).
+
+## Reference sets for benches (downloaded 2026-12-10, `corpora-local/downloads-2026-12-10/`, not indexed)
+
+| Set | What | Size | Licence | Source |
+|---|---|---|---|---|
+| FLORES-200 ckb_Arab dev + devtest | professional translations of English news and encyclopedia sentences | 997 + 1,012 | CC BY-SA 4.0 | dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz (same sentences as the gated FLORES+) |
+| Tatoeba ckb–eng | volunteer translations of everyday sentences | 12,129 pairs | CC BY 2.0 FR | downloads.tatoeba.org/exports/per_language |
+
+Many Tatoeba sentences are also Common Voice prompts, so they are in the index: benches keep only sentences absent from it. Never index these sets.
