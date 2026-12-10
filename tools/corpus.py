@@ -12,9 +12,9 @@ word and a loanword), written-simple, written-read-aloud, lexicon.
 """
 import argparse, os, re, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from norm import norm  # noqa: E402
+from norm import norm, corpora_dir  # noqa: E402
 
-DB = os.path.expanduser('~/.hemu-ultra/kurdish-corpora/sorani.db')
+DB = os.path.join(corpora_dir(), 'sorani.db')
 
 
 def fts_query(text, exact):

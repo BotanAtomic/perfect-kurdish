@@ -1,0 +1,2874 @@
+{
+  "date": "2026-12-09",
+  "langue": "ckb",
+  "ressources": [
+    {
+      "nom": "CORDI — transcriptions des films et séries",
+      "categorie": "Dialogues de films",
+      "contenu": "Le projet annonce 311 œuvres et épisodes et 186 038 énoncés. Les archives JSON et SRT récupérées couvrent 305 notices, avec 186 126 lignes de transcription en JSON. Le lieu de production sert de repère régional. Parmi les genres figurent films, séries et théâtre filmé.",
+      "format": "TSV ou JSON global, JSON par épisode, SRT",
+      "licence": "CC BY-SA 4.0 déclarée pour le corpus par les auteurs.",
+      "url": "https://github.com/sinaahmadi/CORDI",
+      "fichier": "https://raw.githubusercontent.com/sinaahmadi/CORDI/main/content/CORDI_merged.tsv",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Zainab Sorani Kurdish Speech Corpus — podcasts et discussions télévisées",
+      "categorie": "Parole en podcast et à la télévision",
+      "contenu": "12 367 extraits transcrits manuellement. Les durées du classeur totalisent 28,89 heures. 11 674 extraits sont étiquetés « single » et 693 « dialogue ». On peut y chercher les formulations employées pour expliquer, nuancer ou réagir. Le classeur ne donne ni émission ni identifiant de locuteur.",
+      "format": "XLSX, une ligne par extrait, et 18 archives audio ZIP/RAR. Le lot local comprend 11 921 textes distincts en JSONL, avec les références des 12 367 extraits. Le lien Fichier mène au classeur texte.",
+      "licence": "CC BY 4.0 selon le dépôt v1. Citer Zainab Salih Ageed et Sarkar Hasan Ahmed, crédités dans le README.",
+      "url": "https://data.mendeley.com/datasets/75vzr9vpg4/1",
+      "fichier": "https://data.mendeley.com/public-files/datasets/75vzr9vpg4/files/88497598-d738-4640-bd30-c25fb0c22272/file_downloaded",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "CORDI — 300 répliques parallèles",
+      "categorie": "Variantes et traductions",
+      "contenu": "300 lignes alignées entre l’anglais, le sorani standard et les variétés de Sulaymaniyah, Erbil, Mahabad et Sanandaj. Excellent pour retrouver la variante familière d’une phrase. Garder hors index si utilisé comme jeu de test.",
+      "format": "TSV à 6 colonnes",
+      "licence": "CC BY-SA 4.0.",
+      "url": "https://github.com/sinaahmadi/CORDI/tree/main/MT",
+      "fichier": "https://raw.githubusercontent.com/sinaahmadi/CORDI/main/MT/gold-standard/gold-standard.tsv",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "OPUS OpenSubtitles v2024 — fichiers par film",
+      "categorie": "Sous-titres de films",
+      "contenu": "385 fichiers XML dénombrés dans l’archive ku. Identifiants de film et de sous-titres, ordre et temps. Le lot mêle notamment des textes sorani en alphabet arabo-kurde et des textes kurmanji en alphabet latin. Filtrer par fichier et contrôler la variété. Un film peut avoir plusieurs versions.",
+      "format": "ZIP de 11,88 Mo, XML par version de sous-titres",
+      "licence": "Le fichier LICENSE d’OPUS indique que le projet ne possède pas les textes. Droits des sous-titres à vérifier avant indexation ou redistribution.",
+      "url": "https://opus.nlpl.eu/datasets/OpenSubtitles",
+      "fichier": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/raw/ku.zip",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "OPUS OpenSubtitles v2024 — français/kurde et anglais/kurde",
+      "categorie": "Sous-titres traduits",
+      "contenu": "151 694 segments alignés pour fr-ku et 200 368 pour en-ku. Du sorani et du kurmanji figurent dans les deux lots contrôlés. Les paires peuvent provenir des mêmes films. Le TXT bilingue perd les frontières par film présentes dans le XML brut.",
+      "format": "ZIP avec deux TXT alignés par ligne ; lien direct vers fr-ku. Pour l’anglais, choisir en-ku dans OPUS.",
+      "licence": "OPUS ne revendique pas les droits sur les textes. Vérifier les droits des sous-titres concernés.",
+      "url": "https://opus.nlpl.eu/datasets/OpenSubtitles",
+      "fichier": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/moses/fr-ku.txt.zip",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KurdishSubscene Archive",
+      "categorie": "Sous-titres traduits",
+      "contenu": "770 archives individuelles annoncées et retrouvées dans le dépôt. Métadonnées de films, séries, contributeurs et versions. 3 Idiots, Avatar: The Way of Water et Mama sont explicitement signalés Sorani dans le CSV ; vérification d’un SRT en sorani pour 18 Again, épisode 1. Les autres fichiers portent généralement la seule étiquette Kurdish.",
+      "format": "ZIP/RAR individuels avec SRT ; catalogue CSV en lien direct",
+      "licence": "Aucune licence ouverte explicite trouvée dans le dépôt. Vérifier œuvre et traduction, notamment avant une réutilisation commerciale.",
+      "url": "https://github.com/0xdolan/KurdishSubsceneArchive",
+      "fichier": "https://raw.githubusercontent.com/0xdolan/KurdishSubsceneArchive/main/kurdish_subtitles_metadata.csv",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KASET — Linguistic Data Consortium, LDC2024S01",
+      "categorie": "Conversations spontanées",
+      "contenu": "53,43 h spécifiquement en sorani transcrites selon le README technique, dont 3 h de téléphone (18 transcriptions d’appels entre proches) et 50,43 h de médias. 413 016 tokens en sorani. Étiquettes de locuteurs, temps et conventions orthographiques de Sulaymaniyah. Le lien direct est un extrait d’émission.",
+      "format": "TSV UTF-8 et FLAC ; extrait seul en accès direct",
+      "licence": "Droits réservés. Accès au corpus complet sur accord de licence LDC et selon tarification.",
+      "url": "https://catalog.ldc.upenn.edu/LDC2024S01",
+      "fichier": "https://catalog.ldc.upenn.edu/desc/addenda/LDC2024S01.ckb.tsv",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Manchester — Free Speech Samples",
+      "categorie": "Parole spontanée",
+      "contenu": "26 échantillons classés Sorani dans les rubriques Iraq (15) et Iran (11). Récits de vie, coutumes et contes, transcrits en translittération et traduits en anglais. La localisation et la langue de chaque témoin sont précisées. Extraits en général d’environ cinq minutes.",
+      "format": "Pages de transcription, traduction et audio",
+      "licence": "Consultation publique, avis de copyright universitaire. Licence ouverte spécifique non repérée.",
+      "url": "https://kurdish.humanities.manchester.ac.uk/kurdish-sound-samples-map/",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "MacKenzie — Kurdish Dialect Studies II et enregistrements (Bamberg)",
+      "categorie": "Récits de terrain",
+      "contenu": "Récits, folklore, histoire orale et poésie recueillis au Kurdistan irakien dans les années 1950. Le dépôt de Geoffrey Haig associe 17 enregistrements au volume II numérisé, où l’on trouve transcription et traduction. Langue principalement sorani avec du badini à filtrer ; graphie savante.",
+      "format": "Livre PDF, inventaire PDF, WAV et MP3",
+      "licence": "Notice du dépôt CC BY 4.0. Vérifier les mentions propres à l’édition de 1962 avant redistribution du fac-similé.",
+      "url": "https://fd-repo.uni-bamberg.de/records/byste-7j596",
+      "fichier": "https://fd-repo.uni-bamberg.de/api/records/byste-7j596/files/mackenzie_1962_complete.pdf/content",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Refugee Phrasebook — Greece, March 2016-b",
+      "categorie": "Phrases pratiques français–sorani",
+      "contenu": "Neuf pages de situations concrètes, salutations, présentation, besoins quotidiens et demandes d’aide. Colonnes distinctes pour le sorani, le kurmanji, le français, l’anglais et le grec. Quelques cellules manquent ou méritent une relecture.",
+      "format": "PDF multicolonne et table sur Wikibooks",
+      "licence": "Texte CC0 selon le PDF, pictogrammes CC BY 3.0.",
+      "url": "https://refugeephrasebook.de/pdf/rpbGreece1603b.pdf",
+      "fichier": "https://refugeephrasebook.de/pdf/rpbGreece1603b.pdf",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Safin Mohammed — Kurdish Survival Vocabulary",
+      "categorie": "Formules et politesse",
+      "contenu": "Équipe de locuteurs natifs. Formules d’accueil, réponses, singulier/pluriel, registre formel/informel, courses, transports et situations pratiques. Transcription phonétique et deux voix natives ; guide anglophone.",
+      "format": "PDF avec tableau sorani–anglais, phonétique et liens audio",
+      "licence": "PDF proposé à la consultation par Victoria University of Wellington. Licence ouverte explicite non repérée.",
+      "url": "https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-lists/survival-vocabulary-lists/kurdish-survival-vocabulary-reduced.pdf",
+      "fichier": "https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-lists/survival-vocabulary-lists/kurdish-survival-vocabulary-reduced.pdf",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Tatoeba — Central Kurdish (Soranî)",
+      "categorie": "Phrases et traductions",
+      "contenu": "12 700 phrases ckb comptées dans l’export détaillé. Les fichiers de liens contiennent 12 137 correspondances ckb–anglais et 8 ckb–français lors de la vérification. Exemples participatifs de longueur et d’orthographe variables. Conserver identifiant et auteur.",
+      "format": "TSV compressé BZip2 ; export détaillé avec auteur",
+      "licence": "CC BY 2.0 FR pour l’export textuel ; conditions propres aux enregistrements.",
+      "url": "https://tatoeba.org/en/downloads",
+      "fichier": "https://downloads.tatoeba.org/exports/per_language/ckb/ckb_sentences_detailed.tsv.bz2",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KurdishBLARK — InterdialectCorpus",
+      "categorie": "Textes parallèles",
+      "contenu": "Presse alignée et validée manuellement. 12 327 paires sorani–kurmanji et 650 paires sorani–anglais. Dans le dépôt sélectionner CKB-ENG ou CKB-KMR, puis la colonne sorani.",
+      "format": "TMX bilingue et TXT par langue",
+      "licence": "CC BY-NC-SA 4.0.",
+      "url": "https://github.com/KurdishBLARK/InterdialectCorpus",
+      "fichier": "https://raw.githubusercontent.com/KurdishBLARK/InterdialectCorpus/master/CKB-ENG/CKB-ENG.CKB.ENG.tmx",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Awta — Kurdish Machine Translation Project",
+      "categorie": "Textes parallèles",
+      "contenu": "L’étude présente 229 222 paires anglais–kurde central, de plusieurs genres. Le dépôt des auteurs distribue un sous-ensemble annoncé de 100 000 paires. L’archive contient deux fichiers TXT à aligner ligne à ligne.",
+      "format": "TAR.XZ, deux TXT",
+      "licence": "Aucune licence explicite dans le dépôt. Vérifier auprès des auteurs pour réutilisation.",
+      "url": "https://github.com/mihemmed/Kurdish-Machine-Translation-Project-KMTP-",
+      "fichier": "https://raw.githubusercontent.com/mihemmed/Kurdish-Machine-Translation-Project-KMTP-/main/Awata-English-Kurdish-Corpus-100000sentences.tar.xz",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Kuvost — English to Central Kurdish",
+      "categorie": "Traductions humaines",
+      "contenu": "247 373 phrases distinctes traduites ou révisées dans un projet mobilisant 230 volontaires. Les quelque 786 000 énoncés reflètent aussi les répétitions d’audio anglais lu. Formulaire d’accès sur la fiche des auteurs.",
+      "format": "TSV, dépôt Hugging Face à accès contrôlé",
+      "licence": "Conditions à clarifier : l’article IWSLT indique CC BY-NC-SA 4.0 et le dépôt Hugging Face CC BY 4.0.",
+      "url": "https://huggingface.co/datasets/aranemini/kuvost",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "Mozilla Common Voice 27.0 — Central Kurdish",
+      "categorie": "Parole lue",
+      "contenu": "20 245 phrases textuelles validées sur 35 211 dans cette version. Quelque 196 h audio dont 139 h validées. Pour le texte, utiliser validated_sentences.tsv. Recoupement avec Tatoeba signalé par Mozilla.",
+      "format": "TSV et MP3 dans une archive TAR.GZ de 3,65 Go",
+      "licence": "CC0-1.0 déclarée. La plateforme interdit la réidentification des voix et la republication du jeu.",
+      "url": "https://mozilladatacollective.com/datasets/cmu5wr35b00donq07jqzj68wa",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "FLEURS — Google, ckb_iq",
+      "categorie": "Parole lue et évaluation",
+      "contenu": "Phrases écrites de FLORES lues à haute voix en sorani. Le TSV d’entraînement contient 3 040 lignes d’enregistrements, avec répétitions de phrases. Conserver les jeux de validation et test à part. Les textes chevauchent FLORES.",
+      "format": "TSV de transcription et audio séparé ou Parquet",
+      "licence": "CC BY 4.0.",
+      "url": "https://huggingface.co/datasets/google/fleurs",
+      "fichier": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ckb_iq/train.tsv",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "FLORES+ — ckb_Arab",
+      "categorie": "Évaluation de traduction",
+      "contenu": "Phrases de référence en kurde central alignées par identifiant avec le français et l’anglais, dans dev et devtest. Réserver les phrases d’évaluation hors du RAG, en surveillant leur recoupement avec FLEURS.",
+      "format": "JSONL ; connexion et conditions d’accès sur Hugging Face",
+      "licence": "CC BY-SA 4.0 indiquée par le dépositaire.",
+      "url": "https://huggingface.co/datasets/openlanguagedata/flores_plus",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KNQAD — Kurdish News Question Answering Dataset",
+      "categorie": "Questions-réponses",
+      "contenu": "15 002 questions et réponses créées manuellement à partir d’autant de paragraphes de presse en sorani. Conserver le paragraphe, la question et la réponse ensemble ; le prétraitement des textes comprend suppression de mots et racinisation, donc contrôler les champs avant d’en tirer des exemples de style.",
+      "format": "XLSX selon l’article des auteurs ; Mendeley Data",
+      "licence": "CC BY 4.0 indiquée pour le dataset ; les paragraphes proviennent de médias tiers.",
+      "url": "https://data.mendeley.com/datasets/tc28knsfsn/1",
+      "fichier": "https://data.mendeley.com/public-files/datasets/tc28knsfsn/files/03241210-220e-49b2-af3c-9f15a7c599ef/file_downloaded",
+      "priorite": 1,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KurdishMCQ — Khalid Ahmed et Tarik A. Rashid",
+      "categorie": "Évaluation scolaire",
+      "contenu": "17 233 QCM vérifiés par des locuteurs natifs, dont 1 591 de grammaire kurde et 1 488 de littérature. Questions, quatre choix, réponse correcte, matière et classe. Réserver les questions d’évaluation hors de l’index.",
+      "format": "Table structurée dans Mendeley Data",
+      "licence": "CC BY 4.0 indiquée par les dépositaires.",
+      "url": "https://data.mendeley.com/datasets/z8z28jhszp/1",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "KUTED / TED — repérage de sous-titres parlés",
+      "categorie": "Conférences et traductions, autorisation requise",
+      "contenu": "L’étude KUTED exploite 91 000 paires de segments et 170 h de parole en anglais traduite en sorani. Les auteurs partagent uniquement les identifiants TED. TED recense aussi les conférences sous-titrées en kurde central.",
+      "format": "Index CSV public d’identifiants. Le matériel linguistique de KUTED n’est pas publié.",
+      "licence": "CC0 pour la liste d’identifiants seulement. Les conditions TED excluent l’usage IA ordinaire ; une autorisation spécifique est requise.",
+      "url": "https://aclanthology.org/2026.lrec-1.436/",
+      "fichier": "https://huggingface.co/datasets/aranemini/kutedlist/resolve/main/kutedlist.csv",
+      "priorite": 3,
+      "famille": "Films, séries et parole"
+    },
+    {
+      "nom": "W. M. Thackston — Sorani Kurdish: A Reference Grammar with Selected Readings",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Grammaire en anglais, exemples en écriture arabo-kurde et translittération, lectures littéraires et non littéraires avec gloses, vocabulaire annoncé d’environ 4 000 mots. Présent et passé, transitivité, pronoms mobiles, négation, passif et constructions avec izafe. Le PDF lié est la version de 250 pages.",
+      "format": "PDF intégral, 250 pages. Contrôler l’extraction du texte arabo-kurde et des tables.",
+      "licence": "Le PDF indique un usage éducatif ou de recherche non commercial. Aucun droit général de republication précisé.",
+      "url": "https://kurdishacademy.org/?page_id=584",
+      "fichier": "https://kurdshop.net/content/upload/1/root/sorani-grammar-readings.pdf",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "ئەوڕەحمانی حاجی مارف — ڕێزمانی کوردی, I.1 (ناو)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Le nom. Fascicule de la grammaire morphologique de Haji Marf, entièrement en sorani. Source de terminologie grammaticale et d’exemples en écriture arabo-kurde.",
+      "format": "PDF numérisé, 304 pages. Contrôler l’OCR.",
+      "licence": "PDF diffusé par Kurdshop. Aucune licence ouverte repérée pour l’ouvrage.",
+      "url": "https://kurdshop.net/ku/library/3451",
+      "fichier": "https://kurdshop.net/content/upload/1/books/rezmani-kurdi-1.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "ئەوڕەحمانی حاجی مارف — ڕێزمانی کوردی, I.2 (جێناو)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Le pronom. Fascicule de la grammaire morphologique de Haji Marf, entièrement en sorani. Source de terminologie grammaticale et d’exemples en écriture arabo-kurde.",
+      "format": "PDF numérisé, 320 pages. Contrôler l’OCR.",
+      "licence": "PDF diffusé par Kurdshop. Aucune licence ouverte repérée pour l’ouvrage.",
+      "url": "https://kurdshop.net/ku/library/3452",
+      "fichier": "https://kurdshop.net/content/upload/1/books/rezmani-kurdi-2.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "ئەوڕەحمانی حاجی مارف — ڕێزمانی کوردی, I.3 (ئاوەڵناو)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "L’adjectif. Fascicule de la grammaire morphologique de Haji Marf, entièrement en sorani. Source de terminologie grammaticale et d’exemples en écriture arabo-kurde.",
+      "format": "PDF numérisé, 266 pages. Contrôler l’OCR.",
+      "licence": "PDF diffusé par Kurdshop. Aucune licence ouverte repérée pour l’ouvrage.",
+      "url": "https://kurdshop.net/ku/library/3453",
+      "fichier": "https://kurdshop.net/content/upload/1/books/rezmani-kurdi-3.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "ئەوڕەحمانی حاجی مارف — ڕێزمانی کوردی, I.4 (ژمارە و هاوەڵکردار)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Les nombres et les adverbes. Fascicule de la grammaire morphologique de Haji Marf, entièrement en sorani. Source de terminologie grammaticale et d’exemples en écriture arabo-kurde.",
+      "format": "PDF numérisé, 187 pages. Contrôler l’OCR.",
+      "licence": "PDF diffusé par Kurdshop. Aucune licence ouverte repérée pour l’ouvrage.",
+      "url": "https://kurdshop.net/ku/library/3454",
+      "fichier": "https://kurdshop.net/content/upload/1/books/rezmani-kurdi-4.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "ئەوڕەحمانی حاجی مارف — ڕێزمانی کوردی, I.5 (کردار)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Le verbe. Fascicule de la grammaire morphologique de Haji Marf, entièrement en sorani. Source de terminologie grammaticale et d’exemples en écriture arabo-kurde.",
+      "format": "PDF numérisé, 385 pages. Contrôler l’OCR.",
+      "licence": "PDF diffusé par Kurdshop. Aucune licence ouverte repérée pour l’ouvrage.",
+      "url": "https://kurdshop.net/ku/library/3455",
+      "fichier": "https://kurdshop.net/content/upload/1/books/rezmani-kurdi-5.pdf",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Danielle H. Kim — A Basic Guide to Kurdish Grammar",
+      "categorie": "Manuels et méthodes",
+      "contenu": "98 pages. Alphabet, pronoms libres et liés, verbes par type de radical, questions, exercices, exemples et tableaux anglais–sorani. Signale des différences entre forme écrite et orale informelle, dont la chute du ت final.",
+      "format": "PDF, écriture arabo-kurde",
+      "licence": "Aucune licence ouverte repérée. Vérifier les droits de réutilisation.",
+      "url": "https://kurdishcentral.org/additional-resources/",
+      "fichier": "https://kurdishcentral.org/wp-content/uploads/2020/05/Kims_Kurdish_Grammar.pdf",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "LGMEF — Le kurde (sorani)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Fiche française de grammaire contrastive. Exemples glosés pour l’ordre des mots, les pronoms, la conjugaison et les déterminants. La page renvoie aussi aux enregistrements du lexique et d’interactions de base.",
+      "format": "HTML + fiche PDF A5/A4 + liens audio",
+      "licence": "Site sous CC BY-NC-SA 4.0 sauf mention contraire. Vérifier séparément les notices des enregistrements.",
+      "url": "https://lgmef.huma-num.fr/doku.php?id=kurde-sorani",
+      "fichier": "https://lgmef.huma-num.fr/lib/exe/fetch.php?media=0:kurde_sorani_a5.pdf",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Joyce Blau — Méthode de kurde (sorani)",
+      "categorie": "Manuels et méthodes",
+      "contenu": "Méthode en français, L’Harmattan. Kurde central de la zone d’Erbil au nord de la province de Kermanchah. Pour l’apprentissage progressif et la médiation français–sorani.",
+      "format": "Livre chez l’éditeur",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://www.editions-harmattan.fr/catalogue/livre/methode-de-kurde/64896",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Joyce Blau — Manuel de kurde, dialecte sorani",
+      "categorie": "Manuels et méthodes",
+      "contenu": "Édition Klincksieck. Grammaire en français, lectures et vocabulaire dans les deux sens. Vérifier le recoupement avec la Méthode de la même autrice avant de compter deux sources indépendantes.",
+      "format": "Livre, notice du catalogue de la BnF",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb34635468h",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Halkawt Hakem — Dictionnaire kurde-français (sorani)",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "22 000 entrées, 3 000 variantes, 2 000 sous-entrées de verbes composés et plus de 1 000 expressions. Écriture arabo-kurde et transcription latine pour chaque entrée.",
+      "format": "Livre imprimé, L’Asiathèque",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://www.asiatheque.com/fr/livre/dictionnaire-kurde-francais-sorani",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Haidar Khezri — Sorani: An Elementary Textbook",
+      "categorie": "Manuels et méthodes",
+      "contenu": "Méthode universitaire de l’Indiana University/CeLCAR sur le sorani familier d’Irak et d’Iran. Leçons thématiques avec dialogues et ressources audio, vidéo et multimédias.",
+      "format": "Manuel et supports multimédias, accès chez l’éditeur",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://celcar.mybigcommerce.com/sorani-an-elementary-textbook/",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Feryad Fazil Omar — Kurdische Grammatik (Zentralkurdisch/Soranî)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Grammaire en allemand et sorani. Liste de verbes usuels avec phrases et tableaux de conjugaison selon le type de verbe, le temps et la négation.",
+      "format": "Livre, notice de l’Institut für Kurdische Studien",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://ifkurds.de/en/publications/item/106-kurdish-grammar.html",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Ergin Öpengin — The Mukri Variety of Central Kurdish: Grammar, Texts, and Lexicon",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Description régionale du mukri d’Iran. Phonologie, syntaxe, textes oraux et lexique. Dix textes du livre sont accompagnés d’enregistrements sur le CD. Étiqueter la variété mukri.",
+      "format": "Livre et CD. Le lien fichier mène uniquement à un extrait PDF de l’éditeur.",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://fis.uni-bamberg.de/entities/publication/f4c85a3a-da8f-4824-8d59-d113ba51816f",
+      "fichier": "https://reichert-verlag.de/media/pdf/9783954901326_sample.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "L. O. Fossum — A Practical Kurdish Grammar (1919)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Grammaire historique du parler de Soujbulak (aujourd’hui Mahabad). Exemples, exercices et lexique. Conserver l’étiquette historique pour éviter de les confondre avec l’usage contemporain.",
+      "format": "PDF numérisé, 284 pages",
+      "licence": "Édition originelle de 1919. Vérifier le statut de la numérisation et la juridiction d’utilisation.",
+      "url": "https://bnk.institutkurde.org/catalogue/detail.php?pirtuk=BXQSR9A3D7",
+      "fichier": "https://bnk.institutkurde.org/images/pdf/BXQSR9A3D7.pdf",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "J. J. Abdulla et E. N. McCarus — Kurdish Basic Course: Dialect of Sulaimania, Iraq",
+      "categorie": "Manuels et méthodes",
+      "contenu": "Cours sur le parler de Souleimaniye. Exercices de prononciation, dialogues bilingues, reprise des dialogues en écriture kurde et conte traditionnel. La notice Cambridge décrit les parties et les cassettes.",
+      "format": "Livre et enregistrements en bibliothèque",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://www.langcen.cam.ac.uk/resources/langk/data/ku_101.html",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Sina Ahmadi — A Formal Description of Sorani Kurdish Morphology",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "36 pages. Description formelle de la structure nominale et verbale, des morphèmes dérivationnels et des clitiques. Peut fournir des fiches de référence sur la combinaison des morphèmes.",
+      "format": "PDF, descriptions en anglais, exemples et notation linguistique",
+      "licence": "CC BY-NC-ND 4.0 sur la notice arXiv. Conditions particulières pour diffuser une adaptation.",
+      "url": "https://arxiv.org/abs/2109.03942",
+      "fichier": "https://arxiv.org/pdf/2109.03942",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Ahmadi et Mahmudi — Revisiting and Amending Central Kurdish Data on UniMorph 4.0",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "Article qui explique les annotations UniMorph révisées, les clitiques, l’alignement verbal et l’izafe, avec tableaux, formes analysées et exemples. À associer aux TSV UniMorph.",
+      "format": "Article PDF",
+      "licence": "CC BY 4.0 (ACL, publication 2023).",
+      "url": "https://aclanthology.org/2023.sigmorphon-1.5/",
+      "fichier": "https://aclanthology.org/2023.sigmorphon-1.5.pdf",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "UniMorph ckb — flexions révisées",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "997 formes de référence et 110 880 formes « silver » selon le dépôt. Lemmes, formes fléchies, traits grammaticaux, contexte séparé. Écritures arabo-kurde et latine alignées. Utiliser les fichiers corrigés en 2023.",
+      "format": "TSV. Lien direct vers le sous-ensemble de référence arabo-kurde. Le lot local laisse de côté trois lignes mal structurées dans le JSONL et conserve le TSV source intégral.",
+      "licence": "CC BY-SA 3.0.",
+      "url": "https://github.com/unimorph/ckb",
+      "fichier": "https://raw.githubusercontent.com/unimorph/ckb/master/arab/ckb-arab.tsv",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "CKMorph — Central Kurdish Lexicon",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "394 entrées de verbes simples et 246 combinaisons avec préverbe dans deux CSV. Radicaux de présent et de passé, transitivité, passif ou causatif, impératifs particuliers et variantes.",
+      "format": "CSV. Fichier lié : verbes simples. Autres CSV sur la page source.",
+      "licence": "Aucune licence ouverte repérée. Vérifier les droits de réutilisation.",
+      "url": "https://github.com/CKMorph/Lexicon",
+      "fichier": "https://raw.githubusercontent.com/CKMorph/Lexicon/main/Verbs-Simple.csv",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Darbest — treebank du sorani standard",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "69 000 phrases et 1 205 855 tokens d’après les auteurs, répartis sur neuf domaines, surtout sites de presse et livres. 100 phrases de référence annotées manuellement. Annotations du grand ensemble assistées par LLM avec révision. Pour les règles sensibles, privilégier les 100 phrases.",
+      "format": "CoNLL-U, TXT et statistiques. Le fichier direct des 100 phrases de référence est inclus dans le ZIP local.",
+      "licence": "CC BY 4.0 déclarée par les déposants, sources textuelles tierces (presse et livres).",
+      "url": "https://data.mendeley.com/datasets/msy32gzj9j/1",
+      "fichier": "https://data.mendeley.com/public-files/datasets/msy32gzj9j/files/5aed4555-f759-41fd-976d-ef4ef496994d/file_downloaded?version=1",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Hiwa Asadpour et al. — Universal Dependencies, Central Kurdish–Mukri",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "138 phrases annotées manuellement dans la version vérifiée. Transcription latine du mukri avec lemme, catégorie et dépendances. Petit jeu distinct du sorani standard arabo-kurde.",
+      "format": "CoNLL-U. Le lien direct mène à la partition d’entraînement.",
+      "licence": "CC BY 4.0.",
+      "url": "https://universaldependencies.org/treebanks/ckb_mukri/index.html",
+      "fichier": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/master/ckb_mukri-ud-train.conllu",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Mansour Amadeh — BivalTyp, Kurdish (Sorani)",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "Données d’un locuteur natif du mukri de Mahabad. 130 lignes de données sur des prédicats et les façons dont ils prennent leurs compléments. Phrases transcrites, gloses, traductions anglaises, explications sur les pronoms et l’accord.",
+      "format": "HTML + texte tabulé (extension CSV), transcription latine.",
+      "licence": "CC0 1.0, licence du dépôt BivalTyp. Citer Amadeh et le projet.",
+      "url": "https://www.bivaltyp.info/languages/descriptions/Kurdish_Sorani.html",
+      "fichier": "https://raw.githubusercontent.com/macleginn/bivaltyp/master/data/langtables/Kurdish_Sorani_data.csv",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Said et Rasso — Morphosyntaxe du kurde, revue de l’Université de Raparin",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Article rédigé en sorani sur la morphosyntaxe. Présente des exemples analysés de pronoms liés, d’adjectifs et de morphologie verbale. Source pour obtenir la règle et ses exemples dans la langue cible.",
+      "format": "Notice publique et résumé. Le PDF de la revue n’est plus téléchargeable à cette adresse.",
+      "licence": "CC BY 4.0.",
+      "url": "https://journal.uor.edu.krd/index.php/JUR/article/view/2508",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Omer et Qadir — Structure de l’infinitif kurde, revue de l’Université de Raparin",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Article en sorani sur la formation de l’infinitif et ses fonctions dans les groupes de mots et les phrases. Exemples kurdes et comparaisons avec l’anglais et l’arabe.",
+      "format": "Notice publique et résumé. Le PDF de la revue n’est plus téléchargeable à cette adresse.",
+      "licence": "CC BY 4.0.",
+      "url": "https://journal.uor.edu.krd/index.php/JUR/article/view/2385",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "KurdishHunspell — lexique annoté et règles du sorani",
+      "categorie": "Morphologie et syntaxe annotées",
+      "contenu": "33 856 entrées étiquetées dans le dictionnaire ckb-Arab.dic. Le fichier complémentaire ckb-Arab.aff définit les règles de flexion et de dérivation. Utile pour retrouver les formes d’un même lemme.",
+      "format": "DIC et AFF. Le lien direct mène au lexique.",
+      "licence": "CC BY-SA 4.0.",
+      "url": "https://github.com/sinaahmadi/KurdishHunspell",
+      "fichier": "https://raw.githubusercontent.com/sinaahmadi/KurdishHunspell/main/ckb/ckb-Arab.dic",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "KurdishLex — dictionnaire électronique sorani",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "5 527 vedettes annoncées. Le fichier Sorani.ttl reprend le lexique de Thackston, donc éviter de compter le livre et la base comme deux attestations indépendantes.",
+      "format": "RDF Turtle (OntoLex-Lemon). Charger uniquement Sorani.ttl de ce dépôt multivariété.",
+      "licence": "CC BY-NC-SA 4.0.",
+      "url": "https://github.com/sinaahmadi/KurdishLexicography",
+      "fichier": "https://raw.githubusercontent.com/sinaahmadi/KurdishLexicography/master/Sorani.ttl",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "KurdNet — WordNet sorani",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "Définitions kurdes traduites par des experts, avec alignements de lemmes semi-automatiques. La version minimale comprend 2 145 synsets selon les auteurs. À utiliser pour les définitions et les synonymes, en distinguant leurs provenances.",
+      "format": "TSV, TAB, XML (WordNet LMF). Le lien mène à l’export OMW.",
+      "licence": "CC BY-SA 4.0.",
+      "url": "https://github.com/sinaahmadi/kurdnet",
+      "fichier": "https://raw.githubusercontent.com/sinaahmadi/kurdnet/master/ckb/wn-data-ckb.tab",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "VejînLex — collection de dictionnaires",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "19 dictionnaires multivariétés lors de la vérification. Xall donne 31 507 entrées avec définitions en kurde central, Merdox 22 760 entrées du kurde central, et Wahby–Edmonds 7 192 entrées sorani–anglais consultables. Filtrer sur la langue source et la langue des définitions.",
+      "format": "HTML, recherche en ligne",
+      "licence": "© VejînLex et ouvrages sources, droits à vérifier dictionnaire par dictionnaire.",
+      "url": "https://lex.vejin.net/en/",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Kaikki / Wiktextract — entrées soranies du Wiktionnaire anglais",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "Dictionnaire sorani vers anglais extrait du Wiktionnaire. Environ 1 400 formes distinctes affichées, avec sens et catégories grammaticales. Le site signale que ce flux JSONL spécifique est déprécié.",
+      "format": "JSONL par langue, HTML. Voir les exports de remplacement depuis la notice.",
+      "licence": "Conditions Wiktionary (attribution et partage à l’identique) et notices propres aux contenus tiers.",
+      "url": "https://kaikki.org/dictionary/Central%20Kurdish/index.html",
+      "fichier": "https://kaikki.org/dictionary/Central%20Kurdish/kaikki.org-dictionary-CentralKurdish.jsonl",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Kaikki / Wiktextract — entrées Soranî du Wiktionnaire kurde",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "Sous-ensemble Soranî de l’édition kurde du Wiktionnaire, avec gloses et catégories en kurmandji. Environ 6 900 sens lors de la vérification. Conserver langue du lemme et langue de la glose séparément.",
+      "format": "JSONL et HTML",
+      "licence": "Conditions Wiktionary (attribution et partage à l’identique) et notices propres aux contenus tiers.",
+      "url": "https://kaikki.org/kuwiktionary/Soran%C3%AE/index.html",
+      "fichier": "https://kaikki.org/kuwiktionary/Soran%C3%AE/kaikki.org-dictionary-Soran%C3%AE.jsonl",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "AsoSoft — jeux de fautes d’orthographe en kurde central",
+      "categorie": "Orthographe",
+      "contenu": "Paires forme fautive / correction. Une série provient de productions d’apprenants, l’autre de 1 400 tokens de presse, dont 546 erreurs hors vocabulaire. Marquer explicitement les formes erronées.",
+      "format": "CSV. Le lien mène à la série provenant de la presse.",
+      "licence": "Aucune licence ouverte repérée. Vérifier les droits de réutilisation.",
+      "url": "https://github.com/AsoSoft/Central-Kurdish-Spelling-dataset",
+      "fichier": "https://raw.githubusercontent.com/AsoSoft/Central-Kurdish-Spelling-dataset/main/Kurdish-Spelling-TestSet-NeteweNet.csv",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Feryad Fazil Omar — dictionnaire sorani–allemand",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "Environ 60 000 vedettes sur 1 184 pages selon l’Institut, en écriture arabo-kurde avec traduction allemande et indications de valence. Lexiques de la conversation, de la littérature et de domaines spécialisés.",
+      "format": "Livre imprimé, notice éditeur",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://ifkurds.de/en/component/k2/item/78-kurdish-german-dictionary-central-kurdish-soran%C3%AE.html",
+      "fichier": "",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Feryad Fazil Omar — dictionnaire allemand–sorani",
+      "categorie": "Dictionnaires et lexiques",
+      "contenu": "Plus de 100 000 mots et expressions annoncés par l’Institut. Les équivalents sorani sont donnés en écriture arabo-kurde et en transcription.",
+      "format": "Livre imprimé, notice éditeur",
+      "licence": "Ouvrage commercial. Aucun droit de réutilisation en RAG établi par la notice.",
+      "url": "https://ifkurds.de/en/publications/item/63-german-kurdish-dictionary-central-kurdish-soran%C3%AE.html",
+      "fichier": "",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Muhamad Omar Awl — پڕۆسەی کردارەکان لە زمانی کوردیدا (Verb Processes in Kurdish Language)",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Étude rédigée en kurde sur les classes de procès verbaux. Permet de rechercher des explications et des exemples en sorani par type de prédicat.",
+      "format": "PDF intégral en sorani",
+      "licence": "Copyright 2017, Muhamad Omar Awl. Aucune licence ouverte vérifiée pour cet article.",
+      "url": "https://journals.uhd.edu.iq/index.php/juhd/en/article/view/371",
+      "fichier": "https://journals.uhd.edu.iq/index.php/juhd/en/article/download/371/182/950",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Karwan Omar Qadir et Gona Omar Abdulla — ئه‌دگاری تۆڕبه‌ندییانه‌ی زمان له‌ بۆته‌ی ڕێزمانی وشه‌ییدا",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Article de linguistique rédigé en sorani. Analyse les relations entre mots et catégories, avec des exemples de radicaux et de verbes au passé.",
+      "format": "PDF intégral en sorani",
+      "licence": "CC BY-NC-ND 4.0. Restrictions pour diffuser une adaptation.",
+      "url": "https://journals.uhd.edu.iq/index.php/juhd/en/article/view/1122",
+      "fichier": "https://journals.uhd.edu.iq/index.php/juhd/en/article/download/1122/778/4510",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Hiba Esmail Gharib — Sorani Kurdish and Minimalism",
+      "categorie": "Grammaire et conjugaison",
+      "contenu": "Étude de l’accord verbal à partir de phrases transcrites et glosées. Contrastes entre présent et passé transitif, position de la négation et des préverbes. Les contre-exemples signalés par un astérisque sont agrammaticaux.",
+      "format": "Article PDF en anglais avec formes soranies transcrites",
+      "licence": "Copyright 2016, Hiba Esmail Gharib. Aucune licence ouverte vérifiée pour cet article.",
+      "url": "https://journals.uhd.edu.iq/index.php/juhd/en/article/view/598",
+      "fichier": "https://journals.uhd.edu.iq/index.php/juhd/en/article/download/598/401",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Kurdish Textbooks Corpus (KTC)",
+      "categorie": "Manuels scolaires",
+      "contenu": "31 manuels du ministère de l’Éducation du Kurdistan d’Irak. Le dépôt comporte 417 fichiers TXT répartis dans 12 matières, dont 86 dans le dossier kurdish/. Chapitres identifiables, niveau scolaire et année dans le nom.",
+      "format": "TXT par chapitre, dépôt ZIP",
+      "licence": "CC BY-NC-SA 4.0",
+      "url": "https://github.com/KurdishBLARK/KTC",
+      "fichier": "https://codeload.github.com/KurdishBLARK/KTC/zip/refs/heads/master",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Kurdish Sorani Text Corpus, UKH / Kurdish Academy (v2)",
+      "categorie": "Livres et prose universitaire",
+      "contenu": "Livres de 15 domaines, dont linguistique, littérature, sciences et histoire. Archive vérifiée : un seul TXT de 671,9 Mo, 56,6 millions d’unités séparées par des espaces (mesure sur le fichier). Les livres sont concaténés.",
+      "format": "ZIP de 161 Mo contenant un TXT UTF-8",
+      "licence": "V2 : CC BY-NC-ND 4.0. La v1 sur Mendeley affiche CC BY 4.0 pour le même fichier. Citer la version consultée.",
+      "url": "https://data.mendeley.com/datasets/wgp928kh4z/2",
+      "fichier": "https://data.mendeley.com/public-files/datasets/wgp928kh4z/files/fe64b194-2bbd-42f7-bffb-c2069faefacf/file_downloaded?version=2",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Wikipédia en kurde central (ckbwiki)",
+      "categorie": "Encyclopédie",
+      "contenu": "Édition ckb. L’API du projet comptait environ 85 500 articles lors de la consultation. Garder les pages de contenu, écarter redirections et modèles, conserver titre et identifiant pour la citation.",
+      "format": "Export Wikimedia XML compressé BZip2, wikitexte",
+      "licence": "Texte généralement CC BY-SA 4.0, vérifier les mentions spécifiques et crédits d’importation.",
+      "url": "https://dumps.wikimedia.org/ckbwiki/latest/",
+      "fichier": "https://dumps.wikimedia.org/ckbwiki/latest/ckbwiki-latest-pages-articles.xml.bz2",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Storybooks Canada / Global African Storybook — 40 histoires en sorani",
+      "categorie": "Contes et lectures bilingues",
+      "contenu": "40 récits illustrés par niveau. Les versions française, anglaise et sorani partagent l’identifiant du récit et se comparent page par page. Le dépôt global-asp/global-asp, dossier ckb/, conserve auteur, traduction et licence dans chaque Markdown.",
+      "format": "HTML avec changement de langue, Markdown par histoire sur GitHub, PDF",
+      "licence": "29 notices CC BY, 11 CC BY-NC. Conditions et crédits propres à chaque récit.",
+      "url": "https://storybookscanada.ca/stories/ckb/",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "VejinBooks, bibliothèque littéraire",
+      "categorie": "Littérature et histoire",
+      "contenu": "La page d’accueil affiche 19 434 textes classés en kurde central. Le catalogue des livres fournit 212 notices uniquement en kurde central et 5 autres mixtes comportant du kurde central, avec du texte saisi. Poésie, contes, romans, théâtre, récits de vie. Utiliser l’interface /ck/ pour la graphie arabo-kurde.",
+      "format": "Texte HTML relu, structuré par œuvre et chapitre ou poème",
+      "licence": "Lecture publique. Pas de licence générale de réutilisation identifiée. Vérifier l’œuvre et l’édition.",
+      "url": "https://books.vejin.net/ck/books",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Taufiq Wahby, دەستووری زمانی کوردی (1929)",
+      "categorie": "Grammaire rédigée en sorani",
+      "contenu": "Premier volume. 11 sections transcrites sur 11, dont alphabet, phrase, parties du discours, noms, adjectifs et pronoms. L’éditeur signale une orthographe modernisée.",
+      "format": "HTML, un texte par chapitre",
+      "licence": "Lecture publique. Licence de réutilisation non précisée.",
+      "url": "https://books.vejin.net/ck/book/146",
+      "fichier": "",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Taufiq Wahby, خوێندەواریی باو (1933)",
+      "categorie": "Orthographe et lecture",
+      "contenu": "Huit sections saisies, dont les lettres, exercices, dictée et quatre lectures. La transcription conserve l’orthographe latine originale et modernise la graphie arabo-kurde.",
+      "format": "HTML par section",
+      "licence": "Lecture publique. Licence de réutilisation non précisée.",
+      "url": "https://books.vejin.net/ck/book/158",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Jamal Nebez, نووسینی کوردی بە لاتینی (1957)",
+      "categorie": "Écriture et translittération",
+      "contenu": "20 sections saisies. Description des lettres et de leur son, exercices, écriture latine, ezafé, coordination. Documentation historique pour traiter les deux graphies.",
+      "format": "HTML par section",
+      "licence": "Lecture publique. Licence de réutilisation non précisée.",
+      "url": "https://books.vejin.net/ck/book/165",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "AsoSoft Kurdish Text Corpus, v1 publique",
+      "categorie": "Corpus monolingue",
+      "contenu": "Deux versions publiques de 75 millions et 5 millions de tokens. Le dépôt propose aussi un sous-ensemble annoté par sujet. Orthographe normalisée selon les choix du projet.",
+      "format": "Texte compressé, grande version en volumes ZIP fractionnés",
+      "licence": "Les auteurs réservent le corpus à la recherche non commerciale et demandent de les citer.",
+      "url": "https://github.com/AsoSoft/AsoSoft-Text-Corpus",
+      "fichier": "https://codeload.github.com/AsoSoft/AsoSoft-Text-Corpus/zip/refs/heads/master",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Pewan, sous-corpus sorani",
+      "categorie": "Presse et recherche documentaire",
+      "contenu": "115 340 articles sorani de 2003–2012, soit 18 110 723 mots selon les auteurs. Ouvrir Pewan/Corpora/Sorani.zip dans l’archive. Requêtes et jugements de pertinence livrés séparément.",
+      "format": "ZIP contenant une archive par variété",
+      "licence": "Pas de licence explicite relevée dans le dépôt. Articles de presse de tiers.",
+      "url": "https://sinaahmadi.github.io/resources/pewan.html",
+      "fichier": "https://raw.githubusercontent.com/klpp/pewan/master/Pewan.zip",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Kurdish Summarization Dataset, Soran Badawi (dépôt v3)",
+      "categorie": "Presse et résumés",
+      "contenu": "Plus de 40 000 articles de presse et résumés, notamment en politique, sciences, sport et santé. Colonnes text et summary confirmées sur le classeur. La notice attribue les résumés à des annotateurs humains.",
+      "format": "XLSX, archive RAR également fournie",
+      "licence": "CC BY 4.0 selon la notice. Vérifier les droits des articles de presse repris.",
+      "url": "https://data.mendeley.com/datasets/gczpg2cnxy/3",
+      "fichier": "https://data.mendeley.com/public-files/datasets/gczpg2cnxy/files/d3d110f7-0a00-4dbd-a899-3a588954cb77/file_downloaded",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "VejinBooks Poem Dataset, AsoSoft",
+      "categorie": "Poésie annotée",
+      "contenu": "1 154 poèmes en kurde central, 12 poètes. Titre, forme et mètre annotés, suivis du texte. Les passages d’autres langues ont été retirés. Sous-ensemble de VejinBooks.",
+      "format": "ZIP contenant un TXT par poème",
+      "licence": "Dépôt public. Licence de réutilisation des textes non identifiée dans le dépôt GitHub.",
+      "url": "https://github.com/AsoSoft/Vejinbooks-Poem-Dataset",
+      "fichier": "https://raw.githubusercontent.com/AsoSoft/Vejinbooks-Poem-Dataset/master/VejinBooks-Dataset.zip",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Kurdish Folkloric Lyrics Corpus (Kurdish-BLARK)",
+      "categorie": "Folklore et chant",
+      "contenu": "126 entrées dans le champ lyrics du JSON. Paroles en sorani, utiles pour les expressions figurées et la répétition propre au chant.",
+      "format": "JSON ou XML TEI",
+      "licence": "CC BY-NC-SA 4.0",
+      "url": "https://github.com/KurdishBLARK/KurdishLyricsCorpus",
+      "fichier": "https://raw.githubusercontent.com/KurdishBLARK/KurdishLyricsCorpus/master/KurdishLyricsCorpus.json",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "FineWeb2, sous-ensemble ckb_Arab",
+      "categorie": "Web à grande échelle",
+      "contenu": "554 993 documents et 236 342 609 tokens selon le tableau de l’éditeur pour le kurde central. Fichier direct de la partition train. Garder URL et domaine et contrôler la langue d’un échantillon.",
+      "format": "Parquet, partitions train et test",
+      "licence": "ODC-By 1.0 pour la base, sous conditions de Common Crawl. Les contenus tiers conservent leurs droits.",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "fichier": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/main/data/ckb_Arab/train/000_00000.parquet",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "HPLT 3.0, sous-ensemble ckb_Arab",
+      "categorie": "Web à grande échelle",
+      "contenu": "352 126 documents et 472 365 085 tokens comptés avec le tokenizer Gemma 3. Six fichiers classés par score de qualité, avec provenance, identification de langue et texte. Le lien fichier est le manifeste des six téléchargements.",
+      "format": "Manifeste TXT → JSONL compressé en Zstandard, un document par ligne",
+      "licence": "CC0 pour les apports du projet, vérifier les droits des contenus web d’origine.",
+      "url": "https://hplt-project.org/datasets/v3.0",
+      "fichier": "https://data.hplt-project.org/three/sorted/ckb_Arab.map",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "KurdishCorpus-Clean, composante Sorani",
+      "categorie": "Agrégat de corpus",
+      "contenu": "595 877 documents sorani et 219 089 076 mots selon la fiche. Flux multivariété à filtrer sur dialect=Sorani. Recoupe des corpus web et Wikimedia déjà listés. Métadonnées de source, de licence, de langue et score de qualité. Le déposant renvoie au dépôt kurdish-tech/KurdishCorpus-clean pour la version maintenue.",
+      "format": "JSONL de 7,68 Go, toutes variétés",
+      "licence": "Conditions variables par document et par source. Lire le champ license. Certaines entrées ont un statut supposé par l’éditeur.",
+      "url": "https://huggingface.co/datasets/alanhasn/KurdishCorpus-Clean",
+      "fichier": "https://huggingface.co/datasets/alanhasn/KurdishCorpus-Clean/resolve/main/corpus_v2_open_release.jsonl",
+      "priorite": 3,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "KurCorpus 2B",
+      "categorie": "Agrégat multivariété",
+      "contenu": "Plus de deux milliards de tokens au total pour le sorani, le badini et le hawrami. Presse, réseaux sociaux et littérature. La notice signale le filtrage de mots-outils. Isoler la variété et inspecter la continuité des phrases avant indexation.",
+      "format": "Archive RAR de 4,83 Go, toutes variétés",
+      "licence": "CC BY 4.0 indiqué pour le dépôt. Examiner les droits des textes de tiers.",
+      "url": "https://data.mendeley.com/datasets/fb5xhhn6m5/1",
+      "fichier": "https://data.mendeley.com/public-files/datasets/fb5xhhn6m5/files/b3aac8bd-265e-4f5d-88e9-93fa10451ee6/file_downloaded",
+      "priorite": 3,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "CKL Corpus de Koya University",
+      "categorie": "Morphosyntaxe annotée",
+      "contenu": "3 612 phrases, 144 173 tokens, 20 articles universitaires en kurde central. Chaque token reçoit jusqu’à trois analyses. Jeu de 86 catégories grammaticales. Demande d’accès nécessaire.",
+      "format": "Données annotées et jeu d’étiquettes TSV. Fichiers sous accès restreint.",
+      "licence": "Annotations et documentation CC BY-NC-SA 4.0. Droits des textes d’origine réservés par leurs auteurs.",
+      "url": "https://zenodo.org/records/21320625",
+      "fichier": "",
+      "priorite": 3,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Bibliothèque numérique kurde de l’Institut kurde de Paris",
+      "categorie": "Archives et périodiques",
+      "contenu": "Livres, éditions critiques et revues numérisés. Catalogue multilingue et multivariété : vérifier la langue de chaque ouvrage et de chaque numéro. Des notices permettent la recherche dans les tables des matières.",
+      "format": "Catalogue, fac-similés et PDF selon l’ouvrage. OCR souvent nécessaire.",
+      "licence": "Consultation par l’institut. Droits par titre et édition.",
+      "url": "https://bnk.institutkurde.org/catalogue/pages.php?id=0&l=en",
+      "fichier": "",
+      "priorite": 3,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "Wikimedia — articles en sorani du 1ᵉʳ novembre 2023",
+      "categorie": "Encyclopédie",
+      "contenu": "52 024 entrées dans le Parquet public. Le lot local conserve 52 023 articles dont le texte est non vide, avec le titre et le lien de chaque article.",
+      "format": "Parquet de 43 Mo. Version locale en JSONL.",
+      "licence": "La fiche du lot 2023 indique CC BY-SA 3.0 et GFDL.",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ckb",
+      "fichier": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.ckb/train-00000-of-00001.parquet",
+      "priorite": 1,
+      "famille": "Livres et grands corpus"
+    },
+    {
+      "nom": "مەلا عەلی مامەجەڵەکەی — گالەو ڕێزمانی کوردی",
+      "categorie": "Grammaire rédigée en sorani",
+      "contenu": "Édition de 2016 hébergée par l’Université de Bingöl. Règles et exemples en sorani pour l’impératif, le passé et le non-passé, la dérivation, le pluriel et la détermination.",
+      "format": "PDF. Contrôler l’ordre des caractères après extraction.",
+      "licence": "Mention de droits dans le livre. Aucune licence ouverte identifiée.",
+      "url": "https://www.bingol.edu.tr/documents/Kurdish_Grammar_Sorani.pdf",
+      "fichier": "https://www.bingol.edu.tr/documents/Kurdish_Grammar_Sorani.pdf",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Idiom Detection in Sorani Kurdish Texts",
+      "categorie": "Expressions idiomatiques",
+      "contenu": "L’article décrit 101 expressions dans 10 580 phrases. Le lien du jeu de données annoncé par Kurdish-BLARK ne donne pas accès aux fichiers lors de la vérification.",
+      "format": "Article de recherche, PDF. Accès au corpus non confirmé.",
+      "licence": "Droits du corpus à clarifier.",
+      "url": "https://arxiv.org/abs/2501.14528",
+      "fichier": "https://arxiv.org/pdf/2501.14528",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Khalil Mohammadi — Comparative Dictionary of Proverbs",
+      "categorie": "Proverbes",
+      "contenu": "Environ 120 000 proverbes en plusieurs variétés et langues au total. L’application permet de filtrer par variété et de consulter le sens ou les équivalents.",
+      "format": "Application. Autorisation préalable à demander pour constituer un index.",
+      "licence": "Les conditions du projet réservent l’extraction substantielle et l’intégration dans une autre base à un accord écrit.",
+      "url": "https://github.com/Tecush/Comparative-Dictionary-of-Proverbs-Kurdish-Persian-Turkish-",
+      "fichier": "",
+      "priorite": 3,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "SIL Global — Kurdish Central",
+      "categorie": "Cours et exemples d’usage",
+      "contenu": "Leçons pour la vie quotidienne. Pronoms, verbes, temps, questions et écriture, avec des exemples présentés par thème.",
+      "format": "Site pédagogique",
+      "licence": "Lecture publique. Aucune licence générale de réutilisation établie ici.",
+      "url": "https://kurdishcentral.org/",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Grammaire et dictionnaires"
+    },
+    {
+      "nom": "Hamarashid et Saeed — Text Corpus and N-gram files for Kurdish Language",
+      "categorie": "Corpus monolingue",
+      "contenu": "Textes issus de sites et de livres, normalisés par les auteurs. Le nettoyage a supprimé des nombres et des symboles. Pour retrouver un contexte, choisir les textes suivis dans le dépôt.",
+      "format": "Textes et tables de n-grammes.",
+      "licence": "Le dépôt v3 indique CC BY 4.0. Les textes sources ont des provenances multiples.",
+      "url": "https://data.mendeley.com/datasets/sk8br67zh2/3",
+      "fichier": "",
+      "priorite": 2,
+      "famille": "Livres et grands corpus"
+    }
+  ],
+  "livres_vejin": [
+    {
+      "titre": "مەهدینامە",
+      "auteur": "Ibn-al-Haj",
+      "genre_annee_source": "Poems (1762)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/112",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/112"
+    },
+    {
+      "titre": "ئەحمەدی",
+      "auteur": "Sheikh Maruf of Nodê",
+      "genre_annee_source": "Poems (1830)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/206",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/206"
+    },
+    {
+      "titre": "دیوانی کوردی",
+      "auteur": "Kurdi",
+      "genre_annee_source": "Poems (1850)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/63",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/63"
+    },
+    {
+      "titre": "دیوانی ئەحمەدی کۆر",
+      "auteur": "Ehmed Kor",
+      "genre_annee_source": "Poems (1856)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/235",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/235"
+    },
+    {
+      "titre": "دیوانی سالم",
+      "auteur": "Salim",
+      "genre_annee_source": "Poems (1860)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/39",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/39"
+    },
+    {
+      "titre": "دیوانی نالی",
+      "auteur": "Nali",
+      "genre_annee_source": "Poems (1860)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/58",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/58"
+    },
+    {
+      "titre": "عەقیدەی مەرزیە",
+      "auteur": "Mawlawi Tawagozi",
+      "genre_annee_source": "Poems (1860)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/105",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/105"
+    },
+    {
+      "titre": "دیوانی حاجی قادری کۆیی",
+      "auteur": "Haji Qadir Koyi",
+      "genre_annee_source": "Poems (1876)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/33",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/33"
+    },
+    {
+      "titre": "ئاقیدەی شێخ سەمیع",
+      "auteur": "Sami",
+      "genre_annee_source": "Poems (1880)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/282",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/282"
+    },
+    {
+      "titre": "دیوانی شێخ ڕەزای تاڵەبانی",
+      "auteur": "Sheikh Riza Talabani",
+      "genre_annee_source": "Poems (1891)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/44",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/44"
+    },
+    {
+      "titre": "دیوانی مەحوی",
+      "auteur": "Mahwi",
+      "genre_annee_source": "Poems (1896)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/50",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/50"
+    },
+    {
+      "titre": "دیوان وفایی (اشعار فارسی)",
+      "auteur": "Wafayi",
+      "genre_annee_source": "Poems (1902)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 102.25,
+      "url": "https://books.vejin.net/ck/book/157",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/157"
+    },
+    {
+      "titre": "دیوانی وەفایی",
+      "auteur": "Wafayi",
+      "genre_annee_source": "Poems (1902)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/60",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/60"
+    },
+    {
+      "titre": "شێوەزاری کوردیی موکری",
+      "auteur": "Oskar Mann",
+      "genre_annee_source": "Poems (1906)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 88.33,
+      "url": "https://books.vejin.net/ck/book/133",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/133"
+    },
+    {
+      "titre": "دیوانی حەریق",
+      "auteur": "Hariq",
+      "genre_annee_source": "Poems (1909)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/34",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/34"
+    },
+    {
+      "titre": "دیوانی تاهیر بەگی جاف",
+      "auteur": "Tahir Bey of Jaff",
+      "genre_annee_source": "Poems (1918)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/30",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/30"
+    },
+    {
+      "titre": "ئینجیلی موقەدەس",
+      "auteur": "Ludvig Olsen Fossum",
+      "genre_annee_source": "Religious (1919)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/150",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/150"
+    },
+    {
+      "titre": "دیوانی مەلا حەسەنی دزڵی",
+      "auteur": "Mulla Hasen Dizli",
+      "genre_annee_source": "Poems (1919)",
+      "langues_source": "Gorani Kurdish, Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/53",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/53"
+    },
+    {
+      "titre": "لە خەوما",
+      "auteur": "Jamil Saeb",
+      "genre_annee_source": "Novella (1925)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/143",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/143"
+    },
+    {
+      "titre": "شیعرەکانی شوکری فەزڵی",
+      "auteur": "Shukri Fazli",
+      "genre_annee_source": "Poems (1925)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/75",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/75"
+    },
+    {
+      "titre": "دەستووری زمانی کوردی",
+      "auteur": "Taufiq Wahby",
+      "genre_annee_source": "Grammar (1929)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/146",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/146"
+    },
+    {
+      "titre": "بەرهەمەکانی مستەفا شەوقی",
+      "auteur": "Mistefa Şewqî",
+      "genre_annee_source": "Poems (1930)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/12",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/12"
+    },
+    {
+      "titre": "خولاسەیەکی تاریخی کورد و کوردستان (جڵدی ١)",
+      "auteur": "Muhammad Amin Zaki",
+      "genre_annee_source": "History (1931)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/252",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/252"
+    },
+    {
+      "titre": "خولاسەیەکی تاریخی کورد و کوردستان (جڵدی ٢)",
+      "auteur": "Muhammad Amin Zaki",
+      "genre_annee_source": "History (1931)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/259",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/259"
+    },
+    {
+      "titre": "دیوانی ئەدیب",
+      "auteur": "Edib",
+      "genre_annee_source": "Poems (1932)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/25",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/25"
+    },
+    {
+      "titre": "خوێندەواریی باو",
+      "auteur": "Taufiq Wahby",
+      "genre_annee_source": "Grammar (1933)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/158",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/158"
+    },
+    {
+      "titre": "دیوانی ناری",
+      "auteur": "Nari",
+      "genre_annee_source": "Poems (1934)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/57",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/57"
+    },
+    {
+      "titre": "دیوانی زێوەر",
+      "auteur": "Zewar",
+      "genre_annee_source": "Poems (1935)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/37",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/37"
+    },
+    {
+      "titre": "مەسەلەی ویژدان",
+      "auteur": "Ahmad Mukhtar Jaff",
+      "genre_annee_source": "Novella (1935)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 800.0,
+      "url": "https://books.vejin.net/ck/book/213",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/213"
+    },
+    {
+      "titre": "دوانزە سوارەی مەریوان",
+      "auteur": "Piramerd",
+      "genre_annee_source": "Short Stories (1935)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 80.0,
+      "url": "https://books.vejin.net/ck/book/160",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/160"
+    },
+    {
+      "titre": "دیوانی جەوهەری",
+      "auteur": "Jawhari",
+      "genre_annee_source": "Poems (1935)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/32",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/32"
+    },
+    {
+      "titre": "دیوانی ئەحمەد موختار جاف",
+      "auteur": "Ahmad Mukhtar Jaff",
+      "genre_annee_source": "Poems (1935)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/22",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/22"
+    },
+    {
+      "titre": "دیوانی حەمدی",
+      "auteur": "Hamdi",
+      "genre_annee_source": "Poems (1936)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/35",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/35"
+    },
+    {
+      "titre": "دیوانی ئەدەب",
+      "auteur": "Abdulla Bey of Misbah Diwan",
+      "genre_annee_source": "Poems (1936)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/223",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/223"
+    },
+    {
+      "titre": "دیوانی سەیفولقوزات",
+      "auteur": "Seyfulquzat",
+      "genre_annee_source": "Poems (1936)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/41",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/41"
+    },
+    {
+      "titre": "دیوانی بێخود",
+      "auteur": "Bekhud",
+      "genre_annee_source": "Poems (1939)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/27",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/27"
+    },
+    {
+      "titre": "فڕی فڕی قەل فڕی",
+      "auteur": "Melay Gewre",
+      "genre_annee_source": "Novella (1940)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/244",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/244"
+    },
+    {
+      "titre": "دیوانی موفتی پێنجوێنی",
+      "auteur": "Mufti Penjweni",
+      "genre_annee_source": "Poems (1941)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/48",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/48"
+    },
+    {
+      "titre": "دیوانی سافی هیرانی",
+      "auteur": "Safi Hirani",
+      "genre_annee_source": "Poems (1942)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/220",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/220"
+    },
+    {
+      "titre": "ئاڵەکۆک",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1944)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/6",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/6"
+    },
+    {
+      "titre": "دیوانی مەلا مارف کۆکەیی",
+      "auteur": "Mela Marif Kokeyi",
+      "genre_annee_source": "Poems (1945)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/265",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/265"
+    },
+    {
+      "titre": "شیعرەکانی شێخ مەحموود",
+      "auteur": "Sheikh Mahmud Barzanji",
+      "genre_annee_source": "Poems (1946)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/76",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/76"
+    },
+    {
+      "titre": "هەدیەی کوردستان",
+      "auteur": "Jawhari",
+      "genre_annee_source": "Poems (1947)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/281",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/281"
+    },
+    {
+      "titre": "یادداشتی ڕۆژانی دەربەدەری",
+      "auteur": "Zewar",
+      "genre_annee_source": "History (1948)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/272",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/272"
+    },
+    {
+      "titre": "دیوانی دڵدار",
+      "auteur": "Dildar",
+      "genre_annee_source": "Poems (1948)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/36",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/36"
+    },
+    {
+      "titre": "دیوانی فایق بێکەس",
+      "auteur": "Faeq Bekas",
+      "genre_annee_source": "Poems (1948)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/266",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/266"
+    },
+    {
+      "titre": "گەنجینەی مەردان",
+      "auteur": "Zewar",
+      "genre_annee_source": "History (1948)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/271",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/271"
+    },
+    {
+      "titre": "تەئریخی جاف",
+      "auteur": "Karim Bey of Jaff",
+      "genre_annee_source": "History (1949)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/17",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/17"
+    },
+    {
+      "titre": "گۆرانی",
+      "auteur": "Mohammad Mokri",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Persian, Southern Kurdish, Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/248",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/248"
+    },
+    {
+      "titre": "لەیلی و مەجنوون",
+      "auteur": "Kamali",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/169",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/169"
+    },
+    {
+      "titre": "گوڵاڵەی مەریوان",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/101",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/101"
+    },
+    {
+      "titre": "بەهەشت و یادگار",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/13",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/13"
+    },
+    {
+      "titre": "پەندەکانی پیرەمێرد",
+      "auteur": "Piramerd",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/245",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/245"
+    },
+    {
+      "titre": "دیوانی پیرەمێرد",
+      "auteur": "Piramerd",
+      "genre_annee_source": "Poems (1950)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/61",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/61"
+    },
+    {
+      "titre": "دیوانی بەختیار زێوەر",
+      "auteur": "Fayq Zewar",
+      "genre_annee_source": "Poems (1952)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/29",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/29"
+    },
+    {
+      "titre": "مێژووی ئەدەبی کوردی",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Articles (1952)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/85",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/85"
+    },
+    {
+      "titre": "چوارباخی پێنجوێن",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1953)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/93",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/93"
+    },
+    {
+      "titre": "دیوانی فانی",
+      "auteur": "Mulla Hussinn Fani",
+      "genre_annee_source": "Poems (1953)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/46",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/46"
+    },
+    {
+      "titre": "باخچەی کوردستان",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1953)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/8",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/8"
+    },
+    {
+      "titre": "ئاشتی",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1954)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/2",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/2"
+    },
+    {
+      "titre": "شاخی هەورامان",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1954)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/71",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/71"
+    },
+    {
+      "titre": "بارانی ڕەحمەت",
+      "auteur": "Abdul Karim Mudarris",
+      "genre_annee_source": "Poems (1954)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/9",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/9"
+    },
+    {
+      "titre": "دیوانی مەزڵووم",
+      "auteur": "Mazlum",
+      "genre_annee_source": "Poems (1955)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/51",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/51"
+    },
+    {
+      "titre": "دەشتی گەرمیان",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1955)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/66",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/66"
+    },
+    {
+      "titre": "ڕۆستەم و زۆراب",
+      "auteur": "Kamali",
+      "genre_annee_source": "Poems (1955)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/164",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/164"
+    },
+    {
+      "titre": "شیرین خوسرەو",
+      "auteur": "Kamali",
+      "genre_annee_source": "Poems (1955)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/166",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/166"
+    },
+    {
+      "titre": "دیوانی عارف عورفی",
+      "auteur": "Arif Urfi",
+      "genre_annee_source": "Poems (1956)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/45",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/45"
+    },
+    {
+      "titre": "شیرین و فه‌رهاد",
+      "auteur": "Kamali",
+      "genre_annee_source": "Poems (1956)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/170",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/170"
+    },
+    {
+      "titre": "یادداشتەکانی مناڵی و بەشێکی سەردەمی فەقێیەتی",
+      "auteur": "Muhammad Chirustani",
+      "genre_annee_source": "Autobiography (1956)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/273",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/273"
+    },
+    {
+      "titre": "ڕازی تەنیایی",
+      "auteur": "Ahmad Hardi",
+      "genre_annee_source": "Poems (1957)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/96",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/96"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ١)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1957)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/224",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/224"
+    },
+    {
+      "titre": "دیاری",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1957)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/20",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/20"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٢)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1957)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.36,
+      "url": "https://books.vejin.net/ck/book/225",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/225"
+    },
+    {
+      "titre": "نووسینی کوردی بە لاتینی",
+      "auteur": "Jamal Nebez",
+      "genre_annee_source": "Grammar (1957)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/165",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/165"
+    },
+    {
+      "titre": "گوڵاڵە سوورە",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1958)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/222",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/222"
+    },
+    {
+      "titre": "ئاگر و ژیلە",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1958)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/5",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/5"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٣)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1958)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/226",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/226"
+    },
+    {
+      "titre": "لالۆ کەریم",
+      "auteur": "Jamal Nebez",
+      "genre_annee_source": "Novella (1959)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 75.0,
+      "url": "https://books.vejin.net/ck/book/113",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/113"
+    },
+    {
+      "titre": "هەمیشە بەهار",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Novella (1960)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/132",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/132"
+    },
+    {
+      "titre": "خەیام بە کوردی",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1960)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/19",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/19"
+    },
+    {
+      "titre": "دیوانی ویساڵی",
+      "auteur": "Wisali",
+      "genre_annee_source": "Poems (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/59",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/59"
+    },
+    {
+      "titre": "لە کۆڕی خەباتا",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/83",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/83"
+    },
+    {
+      "titre": "دیوانی ئەسیری",
+      "auteur": "Asiri",
+      "genre_annee_source": "Poems (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/221",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/221"
+    },
+    {
+      "titre": "شازادەی بەختیار",
+      "auteur": "Goran",
+      "genre_annee_source": "Novella (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/242",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/242"
+    },
+    {
+      "titre": "دیوانی گۆران",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/111",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/111"
+    },
+    {
+      "titre": "شێوەزارناسیی کوردی",
+      "auteur": "D. N. MacKenzie",
+      "genre_annee_source": "Short Stories (1962)",
+      "langues_source": "Central Kurdish, Northern Kurdish",
+      "couverture_editeur_pct": 0.25,
+      "url": "https://books.vejin.net/ck/book/144",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/144"
+    },
+    {
+      "titre": "لاوک و پەیام",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1962)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/82",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/82"
+    },
+    {
+      "titre": "دیوانی مینە جاف",
+      "auteur": "Mine Jaff",
+      "genre_annee_source": "Poems (1965)",
+      "langues_source": "Central Kurdish, Gorani Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/49",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/49"
+    },
+    {
+      "titre": "پاشمەرگەی قانع",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1965)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/91",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/91"
+    },
+    {
+      "titre": "سروەی بەربەیان",
+      "auteur": "Qani",
+      "genre_annee_source": "Poems (1965)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/138",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/138"
+    },
+    {
+      "titre": "دیوانی عوسمان عوزێری",
+      "auteur": "Osman Ozeri",
+      "genre_annee_source": "Poems (1966)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/110",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/110"
+    },
+    {
+      "titre": "دیوانی ناتیق",
+      "auteur": "Natiq",
+      "genre_annee_source": "Poems (1967)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/249",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/249"
+    },
+    {
+      "titre": "دیوانی عاجز",
+      "auteur": "Ajez",
+      "genre_annee_source": "Poems (1967)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/148",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/148"
+    },
+    {
+      "titre": "فرمێسک و هونەر",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/79",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/79"
+    },
+    {
+      "titre": "سروشت و دەروون",
+      "auteur": "Goran",
+      "genre_annee_source": "Poems (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 103.23,
+      "url": "https://books.vejin.net/ck/book/69",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/69"
+    },
+    {
+      "titre": "ئاوات و ڕەنج",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/4",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/4"
+    },
+    {
+      "titre": "تریفەی هەڵبەست",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/16",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/16"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٤)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/227",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/227"
+    },
+    {
+      "titre": "فرمێسک و زەردەخەنە",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1968)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/247",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/247"
+    },
+    {
+      "titre": "کەژاوەی گریان",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1969)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/117",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/117"
+    },
+    {
+      "titre": "دیوانی ڕاجی",
+      "auteur": "Raji",
+      "genre_annee_source": "Poems (1969)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/162",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/162"
+    },
+    {
+      "titre": "دیوانی سابیری",
+      "auteur": "Sabiri",
+      "genre_annee_source": "Poems (1969)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/38",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/38"
+    },
+    {
+      "titre": "لاس و خەزاڵ (سوارە)",
+      "auteur": "Sware Ilkhanizade",
+      "genre_annee_source": "Novella (1970)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/81",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/81"
+    },
+    {
+      "titre": "چەکوشوەشێنی ڕۆڵەکوژراو",
+      "auteur": "Sware Ilkhanizade",
+      "genre_annee_source": "Play (1970)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/95",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/95"
+    },
+    {
+      "titre": "دیوانی شێخ نووری",
+      "auteur": "Shekh Nouri Shekh Salih",
+      "genre_annee_source": "Poems (1970)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 98.36,
+      "url": "https://books.vejin.net/ck/book/131",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/131"
+    },
+    {
+      "titre": "زەبری هۆنراوە",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1971)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/67",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/67"
+    },
+    {
+      "titre": "کاوەی ئاسنگەر",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Play (1971)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/99",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/99"
+    },
+    {
+      "titre": "سەرنجێ لە زمانی ئەدەبیی یەکگرتووی کوردی",
+      "auteur": "Ezaddin Mustafa Rasul",
+      "genre_annee_source": "Articles (1971)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/141",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/141"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٥)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1971)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/228",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/228"
+    },
+    {
+      "titre": "پێکەنینی گەدا",
+      "auteur": "Hasan Qizilji",
+      "genre_annee_source": "Short Stories (1972)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/204",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/204"
+    },
+    {
+      "titre": "ژانی گەل",
+      "auteur": "Ibrahim Ahmad",
+      "genre_annee_source": "Novel (1972)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/98",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/98"
+    },
+    {
+      "titre": "تاریک و ڕوون",
+      "auteur": "Hemin Mukriyani",
+      "genre_annee_source": "Poems (1974)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/14",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/14"
+    },
+    {
+      "titre": "تاپۆ و بوومەلێڵ",
+      "auteur": "Sware Ilkhanizade",
+      "genre_annee_source": "Articles (1974)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/15",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/15"
+    },
+    {
+      "titre": "من تینوێتیم بە گڕ ئەشکێ",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1974)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/118",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/118"
+    },
+    {
+      "titre": "کاروانی یار",
+      "auteur": "Jalal madhat khoshnaw",
+      "genre_annee_source": "Poems (1975)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/284",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/284"
+    },
+    {
+      "titre": "دیوانی عاسی",
+      "auteur": "Mulla Mustafa Asi",
+      "genre_annee_source": "Poems (1975)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/233",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/233"
+    },
+    {
+      "titre": "خەوە بەردینە",
+      "auteur": "Sware Ilkhanizade",
+      "genre_annee_source": "Poems (1976)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/18",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/18"
+    },
+    {
+      "titre": "زمانی یەکگرتووی کوردی",
+      "auteur": "Jamal Nebez",
+      "genre_annee_source": "Articles (1976)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 23.0,
+      "url": "https://books.vejin.net/ck/book/163",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/163"
+    },
+    {
+      "titre": "دیوانی شاهۆ",
+      "auteur": "Shaho",
+      "genre_annee_source": "Poems (1976)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/42",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/42"
+    },
+    {
+      "titre": "چوارینەکانی خەیام (وەرگێڕانی شاڵی)",
+      "auteur": "Ahmad Shali",
+      "genre_annee_source": "Poems (1977)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/167",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/167"
+    },
+    {
+      "titre": "ببن بە تیشک",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1977)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/251",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/251"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٦)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/229",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/229"
+    },
+    {
+      "titre": "خۆشخوانی",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Poems (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/103",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/103"
+    },
+    {
+      "titre": "کۆی بەرهەمی قزڵجی",
+      "auteur": "Hasan Qizilji",
+      "genre_annee_source": "Short Stories (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 66.67,
+      "url": "https://books.vejin.net/ck/book/289",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/289"
+    },
+    {
+      "titre": "ئاسک",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Play (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/1",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/1"
+    },
+    {
+      "titre": "دیوانی شاکەلی",
+      "auteur": "Sheikh Ehmed Shakeli",
+      "genre_annee_source": "Poems (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/263",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/263"
+    },
+    {
+      "titre": "کازیوە",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1978)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/119",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/119"
+    },
+    {
+      "titre": "ناڵەی جودایی",
+      "auteur": "Hemin Mukriyani",
+      "genre_annee_source": "Poems (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/87",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/87"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٧)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/230",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/230"
+    },
+    {
+      "titre": "وەنەوشە",
+      "auteur": "Muhammad-Seddiq Mahmudi",
+      "genre_annee_source": "Poems (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/90",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/90"
+    },
+    {
+      "titre": "شیعرەکانی مەلا ئاوارە",
+      "auteur": "Mulla Aware",
+      "genre_annee_source": "Poems (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/212",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/212"
+    },
+    {
+      "titre": "شیعر و هەڵوێست",
+      "auteur": "Mala Ali",
+      "genre_annee_source": "Poems (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/106",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/106"
+    },
+    {
+      "titre": "ئێمەیش لە خۆشەویستی دەزانین",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1979)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/255",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/255"
+    },
+    {
+      "titre": "ئەڵوەن",
+      "auteur": "Ahlam Mansour",
+      "genre_annee_source": "Novel (1980)",
+      "langues_source": "Central Kurdish, Southern Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/246",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/246"
+    },
+    {
+      "titre": "سەمای نێرگز",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/254",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/254"
+    },
+    {
+      "titre": "دوو سروودی کێوی",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/120",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/120"
+    },
+    {
+      "titre": "وەرگێڕانی مەم و زین",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/89",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/89"
+    },
+    {
+      "titre": "دیوانی خادیم (بەرگی ١)",
+      "auteur": "Khadem",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/264",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/264"
+    },
+    {
+      "titre": "چوارینەکانی زاری",
+      "auteur": "Zari",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/114",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/114"
+    },
+    {
+      "titre": "دیوانی کانی",
+      "auteur": "Abdul-Jabbar Agha Doghirmechi",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/232",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/232"
+    },
+    {
+      "titre": "دیوانی جەمیل ڕەنجبەر",
+      "auteur": "Jamil Ranjbar",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.68,
+      "url": "https://books.vejin.net/ck/book/283",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/283"
+    },
+    {
+      "titre": "ڕەنگاڵە",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/97",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/97"
+    },
+    {
+      "titre": "دیوانی خادیم (بەرگی ٢)",
+      "auteur": "Khadem",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/274",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/274"
+    },
+    {
+      "titre": "سەمفۆنیای وەنەوشە",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/253",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/253"
+    },
+    {
+      "titre": "دیوانی زاری",
+      "auteur": "Zari",
+      "genre_annee_source": "Poems (1980)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 99.64,
+      "url": "https://books.vejin.net/ck/book/236",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/236"
+    },
+    {
+      "titre": "چەپکێ لە گوڵاڵەسوورەی شارەزوور",
+      "auteur": "Ali Sharazouri",
+      "genre_annee_source": "Poems (1981)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/139",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/139"
+    },
+    {
+      "titre": "ڕشتەی مرواری (بەرگی ٨)",
+      "auteur": "Alaaddin Sajadi",
+      "genre_annee_source": "Short Stories (1982)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/231",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/231"
+    },
+    {
+      "titre": "خەزنەی جەواهێر",
+      "auteur": "Ahmad Qazi penjwini",
+      "genre_annee_source": "Poems (1983)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/286",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/286"
+    },
+    {
+      "titre": "دیوانی لوتفی",
+      "auteur": "Lutfi",
+      "genre_annee_source": "Poems (1984)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/47",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/47"
+    },
+    {
+      "titre": "دیوانی کەمالی",
+      "auteur": "Kamali",
+      "genre_annee_source": "Poems (1984)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 98.64,
+      "url": "https://books.vejin.net/ck/book/64",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/64"
+    },
+    {
+      "titre": "دیوانی ئەخۆل",
+      "auteur": "Akhol",
+      "genre_annee_source": "Poems (1984)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/24",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/24"
+    },
+    {
+      "titre": "ڕووبار",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1984)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/125",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/125"
+    },
+    {
+      "titre": "دیاریی مەهاباد",
+      "auteur": "Mala ghafour Dabaghi",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/147",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/147"
+    },
+    {
+      "titre": "کەشکۆڵی پێشمەرگە",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/122",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/122"
+    },
+    {
+      "titre": "چەند لێکۆڵینەوەیەک لە مێژووی بابان و سۆران و بۆتان",
+      "auteur": "Kawis Qaftan",
+      "genre_annee_source": "History (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/168",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/168"
+    },
+    {
+      "titre": "شاری وێران",
+      "auteur": "Ali Hasanyani",
+      "genre_annee_source": "Articles (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/216",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/216"
+    },
+    {
+      "titre": "دیوانی سامی عەوداڵ",
+      "auteur": "Sami Awdal",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/277",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/277"
+    },
+    {
+      "titre": "چەپکێ گوڵ و خونچە",
+      "auteur": "Ali Aref Agha",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/107",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/107"
+    },
+    {
+      "titre": "ئاشنایی و ڕۆشنایی",
+      "auteur": "Ali Aref Agha",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/109",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/109"
+    },
+    {
+      "titre": "دیوانی شێخ محەممەدی حیلمی",
+      "auteur": "Sheikh Muhammad Hilmi",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/43",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/43"
+    },
+    {
+      "titre": "دیوانی موخلیس",
+      "auteur": "Mukhles",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/240",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/240"
+    },
+    {
+      "titre": "کاروانی خەیاڵ",
+      "auteur": "Hedi",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/140",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/140"
+    },
+    {
+      "titre": "چوارینەکانی سامی",
+      "auteur": "Sami Awdal",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/280",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/280"
+    },
+    {
+      "titre": "داستانی هەڵۆی سوور",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/121",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/121"
+    },
+    {
+      "titre": "بەرهەمی خاوێن",
+      "auteur": "Ali Aref Agha",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/108",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/108"
+    },
+    {
+      "titre": "لە غوربەتا",
+      "auteur": "Mohammad Omar Osman",
+      "genre_annee_source": "Poems (1985)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/136",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/136"
+    },
+    {
+      "titre": "هەواری خاڵی",
+      "auteur": "Hemin Mukriyani",
+      "genre_annee_source": "Articles (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/262",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/262"
+    },
+    {
+      "titre": "هۆزەکانی کورد",
+      "auteur": "Hossein Ahmed Jaff",
+      "genre_annee_source": "History (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 4.0,
+      "url": "https://books.vejin.net/ck/book/171",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/171"
+    },
+    {
+      "titre": "ئاوێنە بچکۆلەکان",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/124",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/124"
+    },
+    {
+      "titre": "بارگەی یاران",
+      "auteur": "Hemin Mukriyani",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/267",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/267"
+    },
+    {
+      "titre": "شیعرەکانی کامەران موکری لە ڕۆژنامەکاندا",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/77",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/77"
+    },
+    {
+      "titre": "دیوانی محەمەد ساڵح دیلان",
+      "auteur": "Muhammad-Salih Dilan",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/219",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/219"
+    },
+    {
+      "titre": "چەند بەرهەمێکی بەرایی",
+      "auteur": "Hemin Mukriyani",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/269",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/269"
+    },
+    {
+      "titre": "گوڵ ئەستێرە",
+      "auteur": "Kameran Mukri",
+      "genre_annee_source": "Poems (1986)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/100",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/100"
+    },
+    {
+      "titre": "ڕۆحی مەولانا خالید",
+      "auteur": "Piramerd",
+      "genre_annee_source": "Poems (1987)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/156",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/156"
+    },
+    {
+      "titre": "داڵ",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1987)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/126",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/126"
+    },
+    {
+      "titre": "دیوانی کاکەی فەلاح",
+      "auteur": "Kakey Fallah",
+      "genre_annee_source": "Poems (1988)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/62",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/62"
+    },
+    {
+      "titre": "دیوانی حەقیقی",
+      "auteur": "Haqiqi",
+      "genre_annee_source": "Poems (1988)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/275",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/275"
+    },
+    {
+      "titre": "پەلکەزێڕینەش نامۆ مەکەن",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/256",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/256"
+    },
+    {
+      "titre": "تەم توومان",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/123",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/123"
+    },
+    {
+      "titre": "خەونی سەما دژەکان",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/257",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/257"
+    },
+    {
+      "titre": "شاری دڵ",
+      "auteur": "Kamel Emami",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/279",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/279"
+    },
+    {
+      "titre": "دیوانی ئەوڕەحمان بەگی بابان",
+      "auteur": "Abdurrahman Bey of Baban",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/26",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/26"
+    },
+    {
+      "titre": "عیشقی بێ نەخشان",
+      "auteur": "Dilshad Meriwani",
+      "genre_annee_source": "Poems (1989)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/258",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/258"
+    },
+    {
+      "titre": "قورئانی پیرۆز بە کوردی",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Religious (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/80",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/80"
+    },
+    {
+      "titre": "بەدیع و عەرووزی نامی",
+      "auteur": "Abdul Karim Mudarris",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/239",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/239"
+    },
+    {
+      "titre": "چوارێنەکانی خەییام",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/94",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/94"
+    },
+    {
+      "titre": "چوار نامیلکەی عەلی شەریعەتی",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/215",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/215"
+    },
+    {
+      "titre": "دەربەندی پەپوولە",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/65",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/65"
+    },
+    {
+      "titre": "پێنج ئەنگوست دەبنە یەک مست",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/214",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/214"
+    },
+    {
+      "titre": "دیوانی میرزا غەفوور",
+      "auteur": "Mirza ghafour",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/115",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/115"
+    },
+    {
+      "titre": "بۆ کوردستان",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/11",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/11"
+    },
+    {
+      "titre": "هەوارگەی دڵان",
+      "auteur": "Seyyed Taher Hashemi",
+      "genre_annee_source": "Poems (1991)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/88",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/88"
+    },
+    {
+      "titre": "دەروێش",
+      "auteur": "Ali Hasanyani",
+      "genre_annee_source": "Novel (1992)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/218",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/218"
+    },
+    {
+      "titre": "بزەی ژیان",
+      "auteur": "Ali Hasanyani",
+      "genre_annee_source": "Novel (1992)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/209",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/209"
+    },
+    {
+      "titre": "کارمامز",
+      "auteur": "Ali Hasanyani",
+      "genre_annee_source": "Novel (1992)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/208",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/208"
+    },
+    {
+      "titre": "گوناهـ",
+      "auteur": "Ali Hasanyani",
+      "genre_annee_source": "Poems (1992)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/211",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/211"
+    },
+    {
+      "titre": "لاس و خەزاڵ (فیدایی)",
+      "auteur": "Karim fidayi",
+      "genre_annee_source": "Poems (1993)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/287",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/287"
+    },
+    {
+      "titre": "ئافات",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1993)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/3",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/3"
+    },
+    {
+      "titre": "یادداشتی ماکەوێکی ڕەشپۆش",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1993)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/128",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/128"
+    },
+    {
+      "titre": "گرد و کۆ",
+      "auteur": "Nafe Mazhar",
+      "genre_annee_source": "Poems (1995)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/270",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/270"
+    },
+    {
+      "titre": "گەشەی ئەوین",
+      "auteur": "Zhila Hosseyni",
+      "genre_annee_source": "Poems (1995)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/102",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/102"
+    },
+    {
+      "titre": "مێرگی زام مێرگی هەتاو",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1996)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/84",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/84"
+    },
+    {
+      "titre": "چێشتی مجێور",
+      "auteur": "Hazhar",
+      "genre_annee_source": "Autobiography (1997)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/205",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/205"
+    },
+    {
+      "titre": "لە چوارینەکانی خەیام",
+      "auteur": "Awni",
+      "genre_annee_source": "Poems (1997)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/243",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/243"
+    },
+    {
+      "titre": "دیوانی عەونی",
+      "auteur": "Awni",
+      "genre_annee_source": "Poems (1997)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/241",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/241"
+    },
+    {
+      "titre": "بۆننامە",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1998)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/129",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/129"
+    },
+    {
+      "titre": "قەڵای ڕاز",
+      "auteur": "Zhila Hosseyni",
+      "genre_annee_source": "Poems and Short Stories (1998)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/217",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/217"
+    },
+    {
+      "titre": "دیوانی ئەمین ئوشنوویی",
+      "auteur": "Amin Oshnuyi",
+      "genre_annee_source": "Poems (1998)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/285",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/285"
+    },
+    {
+      "titre": "خاچ و مار و ڕۆژژمێری شاعیرێ",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1998)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/127",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/127"
+    },
+    {
+      "titre": "زەوی سەخت و ئاسمان دوور",
+      "auteur": "Maruf Aghayi",
+      "genre_annee_source": "Poems (1998)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/68",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/68"
+    },
+    {
+      "titre": "کەژاوەی دڵ",
+      "auteur": "Naser Aghabira",
+      "genre_annee_source": "Poems (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/153",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/153"
+    },
+    {
+      "titre": "چراکانی سەر هەڵەمووت",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/130",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/130"
+    },
+    {
+      "titre": "نسێ",
+      "auteur": "Sherko Bekas",
+      "genre_annee_source": "Poems (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/161",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/161"
+    },
+    {
+      "titre": "کڵپەی دەروون",
+      "auteur": "Mulla Abdulrahman fatehi",
+      "genre_annee_source": "Poems (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/152",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/152"
+    },
+    {
+      "titre": "زڕەی زنجیری وشە دیلەکان",
+      "auteur": "Jalal Malaksha",
+      "genre_annee_source": "Poems (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 90.83,
+      "url": "https://books.vejin.net/ck/book/154",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/154"
+    },
+    {
+      "titre": "شەوارە",
+      "auteur": "Mulla Karim Sarde Kosani",
+      "genre_annee_source": "Short Stories (1999)",
+      "langues_source": "Central Kurdish",
+      "couverture_editeur_pct": 100.0,
+      "url": "https://books.vejin.net/ck/book/261",
+      "url_notice_anglaise": "https://books.vejin.net/en/book/261"
+    }
+  ]
+}

@@ -9,9 +9,9 @@ into spoken (films, podcasts) and written (web, Wikipedia, other).
 """
 import difflib, json, os, re, sqlite3, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
-from norm import norm  # noqa: E402
+from norm import norm, corpora_dir  # noqa: E402
 
-DB = sqlite3.connect('file:' + os.path.expanduser('~/.hemu-ultra/kurdish-corpora/sorani.db') + '?mode=ro', uri=True)
+DB = sqlite3.connect('file:' + os.path.join(corpora_dir(), 'sorani.db') + '?mode=ro', uri=True)
 CACHE = {}
 
 

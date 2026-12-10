@@ -1,0 +1,58 @@
+Ressources pour un RAG en sorani • 9 décembre 2026
+
+Les fichiers du dossier index sont au format JSONL UTF-8. Chaque ligne représente un document et contient id, text, lang, source et license. Dans les histoires, fr et en donnent les traductions. Pour une recherche en français, indexer aussi fr avec le texte sorani correspondant. Les livres de VejinBooks figurent sous forme de liens dans catalogue-ressources.json.
+
+DIALOGUES DE FILMS ET DE SÉRIES
+index/dialogues-films.jsonl contient 38 328 passages et 186 126 lignes de transcription. Chaque passage conserve jusqu’à cinq répliques successives d’une même œuvre, sans recouvrement. Une pause supérieure à huit secondes ou un retour en arrière de l’horodatage ouvre un nouveau passage. Le regroupement est automatique. Une nouvelle ligne représente un segment de transcription, sans identification automatique des interlocuteurs. Le champ production_city reprend le classement régional de la production. Certains horodatages du corpus sont approximatifs.
+catalogue-films.jsonl associe chaque numéro au titre, à l’épisode, au type, à la ville de production et aux nombres de répliques et de passages. Les 305 fichiers .srt sont placés dans originaux/sous-titres. Les auteurs décrivent 311 œuvres et épisodes et 186 038 énoncés. Les totaux du lot proviennent des 305 transcriptions JSON publiées. Les six autres notices sont signalées dans le catalogue. Le TSV de 300 répliques parallèles permet de comparer l’anglais, le sorani standard et quatre variétés locales. Si ces phrases servent à une évaluation, les isoler aussi de l’index de dialogues.
+Source et attribution : Sina Ahmadi, Daban Q. Jaff, Md Mahfuz Ibn Alam et Antonios Anastasopoulos, avec les transcripteurs crédités dans originaux/CORDI-README.md. « Language and Speech Technology for Central Kurdish Varieties », 2024. Transcriptions mises en passages sous CC BY-SA 4.0. Les SRT sont reproduits tels quels.
+https://aclanthology.org/2024.lrec-main.877/
+https://github.com/sinaahmadi/CORDI/tree/05f053849214e9703726d69c94b5d669440a30eb
+https://creativecommons.org/licenses/by-sa/4.0/
+
+PAROLE EN PODCAST ET À LA TÉLÉVISION
+index/sorani-parle-zainab.jsonl contient 11 921 transcriptions distinctes tirées de 12 367 clips. Les textes identiques après retrait des espaces de début et de fin sont regroupés. Le champ clips conserve chaque identifiant, nom de fichier audio, durée déclarée et étiquette single ou dialogue. Les 18 archives WAV sont accessibles sur Mendeley. Le classeur original et le README sont inclus dans originaux/Zainab. La somme des durées du classeur est de 28,89 heures. Il compte 11 674 extraits à un seul locuteur et 693 extraits de dialogue. Les clips durent de 5 à 10 secondes selon le classeur. Il ne contient aucun identifiant d’émission ou de locuteur permettant de reconstituer un débat.
+Attribution : Zainab Salih Ageed et Sarkar Hasan Ahmed (crédits du README), Zainab Sorani Kurdish Speech Corpus, Mendeley Data, version 1 du 23 juillet 2026. CC BY 4.0 pour les données et cette mise en JSONL.
+https://doi.org/10.17632/75vzr9vpg4.1
+https://creativecommons.org/licenses/by/4.0/
+
+HISTOIRES EN FRANÇAIS, SORANI ET ANGLAIS
+Les 40 histoires de Storybooks Canada / African Storybook donnent 420 passages alignés d’après leurs pages. L’auteur, les traducteurs et les adresses des trois versions figurent dans chaque ligne. Les deux fichiers distinguent les 29 histoires CC BY et les 11 histoires CC BY-NC. Les licences originales, y compris leurs versions 3.0 ou 4.0, s’appliquent aux textes extraits. Les illustrations et les enregistrements se trouvent sur le site.
+https://storybookscanada.ca/stories/ckb/
+
+VOCABULAIRE, GRAMMAIRE ET CONJUGAISON
+index/lexique-kurdnet.jsonl contient 4 655 groupes de sens avec définition en sorani. Certains ont aussi des lemmes associés. Les experts ont traduit les définitions et le projet a relié les lemmes de façon semi-automatique. Purya Aliabadi, Sina Ahmadi, Shahin Salavati et Kyumars Sheykh, « Towards Building KurdNet, the Kurdish WordNet », 2014. Les notices regroupées gardent la licence CC BY-SA 4.0. Les fichiers sources et la licence se trouvent dans originaux/KurdNet.
+https://github.com/sinaahmadi/kurdnet
+https://creativecommons.org/licenses/by-sa/4.0/
+
+index/flexions-unimorph.jsonl regroupe 995 formes dont les trois champs sont exploitables, sous 806 lemmes. Le champ features conserve les étiquettes grammaticales. Le jeu de référence comprend plusieurs catégories de mots. Les lignes 200, 299 et 950 du TSV ont un nombre irrégulier de colonnes et restent consultables dans la copie source. originaux/flexions contient le jeu de référence complet en écriture arabo-kurde, le jeu élargi dit « silver », les exemples en contexte dans le format fourni et la documentation des étiquettes. La page du dépôt donne les versions équivalentes en graphie latine. Sina Ahmadi et Aso Mahmudi, UniMorph ckb révisé en 2023, CC BY-SA 3.0 pour les données et le regroupement. Leur article se trouve dans originaux/grammaire, en PDF, sous CC BY 4.0.
+https://github.com/unimorph/ckb/tree/1ac5d679d8c332200c4a5be2ceddbf5b842a8122
+https://creativecommons.org/licenses/by-sa/3.0/
+https://aclanthology.org/2023.sigmorphon-1.5/
+https://aclanthology.org/faq/copyright/
+
+index/valence-mukri.jsonl contient 130 exemples de Mansour Amadeh, locuteur de Mahabad, recueillis pour BivalTyp. Le mukri figure en transcription latine, avec traduction anglaise, gloses et structure des arguments. Le tableau source, à colonnes tabulées, est inclus dans originaux/grammaire. Données CC0 1.0.
+https://www.bivaltyp.info/languages/descriptions/Kurdish_Sorani.html
+https://github.com/macleginn/bivaltyp
+https://creativecommons.org/publicdomain/zero/1.0/
+
+originaux/grammaire contient aussi les 100 phrases de référence annotées manuellement par le projet Darbest, de Ghazi Abdullah et Rebwar Nabi. Fichier CoNLL-U inchangé, CC BY 4.0 d’après le dépôt v1. La fiche francophone « Le kurde (sorani) » du projet Langues et grammaires est reproduite en PDF avec ses crédits. Le site indique CC BY-NC-SA 4.0 sauf mention contraire.
+https://data.mendeley.com/datasets/msy32gzj9j/1
+https://lgmef.huma-num.fr/doku.php?id=kurde-sorani
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+LIVRES SCOLAIRES ET ARTICLES
+originaux/KTC-manuels-non-commercial.zip est l’archive du Kurdish Textbooks Corpus de Roshna Omer Abdulrahman, Hossein Hassani et Sina Ahmadi. Elle contient 417 fichiers TXT issus de 31 manuels. Les 86 fichiers du dossier kurdish sont consacrés à la matière « kurde ». Les noms de chapitres et le classement par matière facilitent le découpage. Archive inchangée, CC BY-NC-SA 4.0.
+https://github.com/KurdishBLARK/KTC
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+index/wikipedia-20231101.jsonl reprend le texte des 52 023 articles non vides du lot Wikimedia du 1ᵉʳ novembre 2023 en kurde central. Les auteurs sont les contributeurs de l’article dont le lien figure dans source. L’historique de cette page permet de consulter les contributions. Le champ title sert à rattacher chaque passage à son article lors du découpage. La fiche du jeu 2023 indique CC BY-SA 3.0 et GFDL. Le catalogue fournit aussi le lien vers les dumps actualisés de Wikimedia.
+https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ckb
+https://huggingface.co/datasets/wikimedia/wikipedia
+https://creativecommons.org/licenses/by-sa/3.0/
+
+UTILISATION
+Pour une demande de formulation familière, chercher d’abord dans dialogues-films et histoires. Pour vérifier une forme, associer la fiche d’un lemme à la règle et à un exemple en phrase. Pour répondre à une question de fond, chercher dans les chapitres ou les articles en conservant le titre et la source. Une recherche combinant lemmes, correspondances lexicales et similarité sémantique permet de tester quels exemples le modèle retrouve. Garder la graphie originale dans le passage montré au modèle. Réserver un ensemble indépendant de questions à des locuteurs de la variété visée pour évaluer la correction et le naturel des réponses.
+
+Le catalogue indique la licence publiée ou le statut d’accès de chaque ressource. Les licences varient suivant les collections. Les documents originaux et leurs représentations en JSONL peuvent se recouper.

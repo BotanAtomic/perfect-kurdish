@@ -1,5 +1,5 @@
 import json,random,sys,urllib.request,os
-B=os.path.expanduser('~/.hemu-ultra/kurdish-base/')
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 URL='http://127.0.0.1:8091/v1/chat/completions'
 SYS='تۆ یاریدەدەرێکی زیرەک و بەتوانایت کە بە کوردیی سۆرانیی ستاندارد و ڕوون وەڵام دەدەیتەوە.'
 def ask(user,max_tokens=300,temp=0.2):

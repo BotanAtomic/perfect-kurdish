@@ -2,8 +2,8 @@
 """Build the Soranî search index (SQLite FTS5) from the corpora kept outside git.
 
 Usage: build_index.py [--skip-web]
-Reads  ~/.hemu-ultra/kurdish-corpora/ (see corpora/MANIFEST.md)
-Writes ~/.hemu-ultra/kurdish-corpora/sorani.db
+Reads  corpora-local/ (see corpora/MANIFEST.md)
+Writes corpora-local/sorani.db
 
 Only sources whose licence allows commercial use are indexed. The 300 CORDI
 parallel lines are the spoken-register test set: they and every film passage
@@ -11,12 +11,13 @@ containing one of them are left out.
 """
 import json, os, re, sqlite3, sys
 
-HOME = os.path.expanduser('~/.hemu-ultra/kurdish-corpora')
 CAT = HOME + '/catalogue-2026-12-09'
 DB = HOME + '/sorani.db'
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from norm import norm  # noqa: E402
+from norm import norm, corpora_dir  # noqa: E402
+
+HOME = corpora_dir()
 
 
 def cordi_test_lines():

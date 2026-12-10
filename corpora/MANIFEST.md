@@ -1,6 +1,6 @@
 # Corpora behind `tools/corpus.py`
 
-The texts live outside git in `~/.hemu-ultra/kurdish-corpora/` (8.5 GB index `sorani.db`, rebuilt by `tools/build_index.py`). hemû is commercial: only sources whose licence allows commercial use are indexed.
+The texts live in the git-ignored folder `corpora-local/` (8.5 GB index `sorani.db`, rebuilt by `tools/build_index.py`). hemû is commercial: only sources whose licence allows commercial use are indexed.
 
 | Source (tag) | Register | Rows | Licence | Origin |
 |---|---|---|---|---|
@@ -14,4 +14,4 @@ The texts live outside git in `~/.hemu-ultra/kurdish-corpora/` (8.5 GB index `so
 
 Left out on purpose: non-commercial material (KTC textbooks, LGMEF grammar sheet, CC BY-NC stories, KurdishBLARK), subtitles with unclear rights (OpenSubtitles, KurdishSubscene), Awta (no licence).
 
-Test set kept out of the index: the 300 CORDI parallel lines (English, standard, Silêmanî, Hewlêr, Mehabad, Sine) and the 71 film passages that contain one of them. Source catalogue: `~/Documents/Codex/2026-12-09/trouve-moi-tous-les-documents-qui/outputs/Catalogue-sorani.html`.
+Test set kept out of the index: the 300 CORDI parallel lines (English, standard, Silêmanî, Hewlêr, Mehabad, Sine) and the 71 film passages that contain one of them. Source catalogue: `sources/catalogue-2026-12-09/` (the full archive is unpacked in `corpora-local/catalogue-2026-12-09/`).

@@ -38,3 +38,10 @@ Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish te
 Spoken-register rules and examples, server notification texts, store pages, ad copy,
 film voice lines, the hemu.krd review, the December price-unit wording, Kurmancî rules,
 and a blind test that measures the base against the reviewer.
+
+## Where things are
+
+- This repository: `~/dev/perfect-kurdish` (local git, not pushed). The old path `~/.hemu-ultra/kurdish-base` is a link to it.
+- `corpora-local/` (git-ignored, ~11 GB): the corpus index `sorani.db`, the KurdishCorpus Soranî part and the unpacked Soranî catalogue archive. Rebuild the index with `python3 -I tools/build_index.py`.
+- `sources/catalogue-2026-12-09/`: the catalogue of Soranî resources (83 entries, licences) that the corpora come from.
+- The hidden test sets and their answers live outside, in `~/.hemu-ultra/kurdish-eval/`, so that an agent working from this repository cannot read them.
