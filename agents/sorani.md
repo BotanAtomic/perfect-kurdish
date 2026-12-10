@@ -26,7 +26,8 @@ Only a string marked `[reviewed]` is a precedent; `[unreviewed]` strings may hol
 
 ## House rules (the owner's, not negotiable)
 
-- Kurdish words, not Arabic loanwords, wherever a natural Kurdish word exists. A listing is «ڕیکلام», never «ئیعلان».
+- Written text (app, notifications, website, store pages): Kurdish words, not Arabic loanwords, wherever a natural Kurdish word exists. A listing is «ڕیکلام», never «ئیعلان», in every kind of text.
+- Spoken lines (studio films, ad voice-overs, any character's dialogue): the words people really say, everyday loanwords included («سەیارە», «ئیش», «تەجروبە», «عاجز»). Never swap them for a purist word nobody says (owner, 2026-12-10: « il faut qu'ils parlent naturellement »).
 - Soranî digits (٠١٢٣٤٥٦٧٨٩) in Soranî text. Kurdish letters only (ک ی ە, never ك ي ة).
 - The brand is always «hemû» in Latin letters, in every kind of text, spoken lines included. Never «هەموو» for the brand. Placeholders like `{{name}}` stay exactly as given.
 - Never mention AI. Never write a promise or privacy statement that is not true.
