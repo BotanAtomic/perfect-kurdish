@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """Freeze a hidden test set and build a copy of the base without it.
 
-Usage: make_heldout.py <out_dir>
+Usage: make_heldout.py <out_dir> <seed> [<lot name to record in used-keys.json>]
 (Corpora are independent text, not the reviewer's decisions: they are not scrubbed.)
 Writes <out_dir>/base/      the base with every test row removed (what the agent may read)
        <out_dir>/items.json the test texts to review (id, en, text)
+       <out_dir>/items-with-keys.json the same plus the string key (where it appears)
        <out_dir>/key.json   the answers (never shown to the agent)
 
 Test = 60 corrections the reviewer made (target = final text) + 40 strings he
-kept as they were, none of them in the earlier 50-text test. Fixed seed, so the
-same set comes back every time.
+kept as they were, none of them used by an earlier test (evals/used-keys.json). The seed fixes
+the set; a recorded lot is excluded from every later lot.
 """
 import json, os, random, re, shutil, sys
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.abspath(sys.argv[1])
-random.seed(20261210)
+random.seed(int(sys.argv[2]))
+record = sys.argv[3] if len(sys.argv) > 3 else None
 
 corr = [json.loads(l) for l in open(B + '/data/corrections.jsonl')]
 app = [json.loads(l) for l in open(B + '/data/app-sorani.jsonl')]
@@ -52,7 +54,7 @@ def taught_by_dev(line):
 
 if os.path.exists(out):
     shutil.rmtree(out)
-shutil.copytree(B, out + '/base', ignore=shutil.ignore_patterns('.git', 'evals', 'requests', 'BRIEF.md'))
+shutil.copytree(B, out + '/base', ignore=shutil.ignore_patterns('.git', 'evals', 'requests', 'BRIEF.md', 'agents', 'corpora-local', '__pycache__'))
 base = out + '/base'
 with open(base + '/data/app-sorani.jsonl', 'w') as f:
     for r in app:
@@ -87,7 +89,17 @@ for root, _, files in os.walk(base):
                 keep.append(line)
         open(path, 'w', encoding='utf-8').write('\n'.join(keep))
 
+# Blind base: the meaning search must never show hemû's own strings (they hold the answers).
+sem = base + '/tools/semantic.py'
+src = open(sem).read()
+assert '    a = p.parse_args()\n' in src
+open(sem, 'w').write(src.replace('    a = p.parse_args()\n', '    a = p.parse_args()\n    a.no_app = True  # blind test\n', 1))
 json.dump([{'id': r['id'], 'en': r['en'], 'text': r['input']} for r in rows], open(out + '/items.json', 'w'), ensure_ascii=False, indent=1)
+json.dump([{'id': r['id'], 'key': r['key'], 'en': r['en'], 'text': r['input']} for r in rows], open(out + '/items-with-keys.json', 'w'), ensure_ascii=False, indent=1)
+if record:
+    used = json.load(open(B + '/evals/used-keys.json'))
+    used[record] = sorted(test_keys)
+    json.dump(used, open(B + '/evals/used-keys.json', 'w'), indent=1)
 json.dump(rows, open(out + '/key.json', 'w'), ensure_ascii=False, indent=1)
 print(f'test: {len(test_changed)} changed + {len(test_kept)} kept; scrubbed {len(scrubbed)} lines')
 for s in scrubbed:
