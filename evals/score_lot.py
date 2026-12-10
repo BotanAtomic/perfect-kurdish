@@ -10,7 +10,14 @@ import glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/tools')
 from score_translation import chrf, chrf_stats, sentence_chrf, VARIANTS  # noqa: E402
-from norm import norm  # noqa: E402
+from norm import norm as _norm
+
+_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+
+
+def norm(s):
+    """Scoring only: also map Soranî and Persian digits to Latin, so a digit style never counts as an error."""
+    return _norm(s).translate(_DIGITS)  # noqa: E402
 
 lot = sys.argv[1]
 runs = sys.argv[2:] or ['opus', 'agent']

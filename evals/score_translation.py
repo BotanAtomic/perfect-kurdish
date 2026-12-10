@@ -11,7 +11,14 @@ import json, os, sys
 from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
-from norm import norm  # noqa: E402
+from norm import norm as _norm
+
+_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+
+
+def norm(s):
+    """Scoring only: also map Soranî and Persian digits to Latin, so a digit style never counts as an error."""
+    return _norm(s).translate(_DIGITS)  # noqa: E402
 
 VARIANTS = ('Standard', 'Silêmanî', 'Hewlêr', 'Mehabad', 'Sine')
 
