@@ -37,4 +37,8 @@ Many Tatoeba sentences are also Common Voice prompts, so they are in the index: 
 | opus100 | Hugging Face nazimali/kurdish-english-opus-100, Arabic-script pairs only | OPUS-100 terms | 76,666 |
 
 Filtered: Arabic-script Soranî side, Latin English side, length ratio 0.5–2.5, deduplicated, old spelling modernised for display.
+| conv | Hugging Face Karzan/en-ku-12k (short conversation sentences, human) | Apache 2.0 | added with `--add conv` |
+| subtitles | OPUS OpenSubtitles v2024 en-ku, Soranî lines only (fan subtitles) | OpenSubtitles terms | added with `--add subtitles` |
+| ted | OPUS TED2020 v1 en-ku (volunteer translations of TED talks) | CC BY-NC-ND; owner 2026-12-10: treat as usable for now, he will ask TED for an agreement | added with `--add ted` |
+
 Not taken: aranemini/kuvost (gated, needs the owner's Hugging Face access request), Karzan/wmt_t2t_ckb (gated), shiima/* (back-translated, synthetic), bianet (Kurmanji).

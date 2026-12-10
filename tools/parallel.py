@@ -3,7 +3,10 @@
 
 Usage: parallel.py "<English sentence>" [--max 5] [--source cordi|tatoeba|flores]
        parallel.py --batch <items.json> [--max 3]     (items: [{"id", "en"}, ...])
-       parallel.py --build                            (rebuild corpora-local/parallel.db)
+       parallel.py --build                            (rebuild corpora-local/parallel.db; this also
+                                                       drops the meaning vectors: rerun parallel_vec.py --build)
+       parallel.py --add conv|subtitles|ted               (append a source, keeping the vectors)
+       add --keywords to skip the meaning search (otherwise used when the vectors are complete)
 
 Sources (see corpora/MANIFEST.md), best first:
   cordi     — film dialogue, standard spoken Soranî
@@ -12,7 +15,10 @@ Sources (see corpora/MANIFEST.md), best first:
   tico      — health and COVID texts, professional translators
   medicine  — medicine leaflets
   wikimedia — Wikipedia articles translated by editors
+  conv      — short everyday conversation sentences, human translations (Karzan/en-ku-12k)
   ui        — software interface strings (translatewiki, Ubuntu): buttons, menus, messages
+  ted       — TED talks (volunteer translators): spoken, first person, explanatory
+  subtitles — film and series subtitles (OpenSubtitles, fan translations): real dialogue, uneven spelling
   news      — Kurdish news and other web texts with an English version (loose, some religious text)
   opus100   — mixed web pairs, many Quran commentaries (loose)
 Lower sources rank lower. Use the hits for word choice and turns of phrase; they are not always
@@ -35,8 +41,8 @@ def key(s):
     return re.sub(r'\W+', ' ', (s or '').lower()).strip()
 
 
-TIER = {'cordi': 1, 'tatoeba': 1, 'flores': 1, 'tico': 1, 'medicine': 1, 'wikimedia': 1,
-        'ui': 2, 'news': 3, 'opus100': 3}
+TIER = {'cordi': 1, 'tatoeba': 1, 'flores': 1, 'tico': 1, 'medicine': 1, 'wikimedia': 1, 'conv': 1,
+        'ui': 2, 'subtitles': 2, 'ted': 2, 'news': 3, 'opus100': 3}
 WEIGHT = {1: 1.0, 2: 0.85, 3: 0.55}
 AR = re.compile('[\u0600-\u06FF]')
 LAT = re.compile('[A-Za-z]')
@@ -103,8 +109,9 @@ def build():
         seen.add(k)
         keep.append((en.strip(), ckb, s, TIER[s]))
         per[s] = per.get(s, 0) + 1
-    if os.path.exists(DB):
-        os.remove(DB)
+    for f in (DB, corpora_dir() + '/parallel-vec.f32'):
+        if os.path.exists(f):
+            os.remove(f)
     db = sqlite3.connect(DB)
     db.execute("create virtual table p using fts5(en, ckb unindexed, source unindexed, tier unindexed, tokenize='porter unicode61')")
     db.executemany('insert into p values (?,?,?,?)', keep)
@@ -112,28 +119,104 @@ def build():
     print(len(keep), 'pairs indexed in', DB, per)
 
 
-def search(db, text, n, source=None, excl=frozenset()):
+def extra_rows(name):
+    """Sources added after the first build (parallel.py --add <name>)."""
+    D = corpora_dir() + '/downloads-2026-12-10/'
+    if name == 'conv':
+        for r in json.load(open(D + 'hf-en-ku-12k/en-ku-12k.json')):
+            for t in r.get('translations') or []:
+                yield 'conv', r['sentence'], t
+    elif name == 'subtitles':
+        F = D + 'opus-OpenSubtitles/OpenSubtitles.en-ku.'
+        for en, ckb in zip(open(F + 'en').read().splitlines(), open(F + 'ku').read().splitlines()):
+            if re.search('[ڕڵێۆە]', ckb):  # Soranî lines only (the set also holds Kurmancî)
+                yield 'subtitles', en, ckb
+    elif name == 'ted':
+        F = D + 'opus-TED2020/TED2020.en-ku.'
+        for en, ckb in zip(open(F + 'en').read().splitlines(), open(F + 'ku').read().splitlines()):
+            if re.search('[ڕڵێۆە]', ckb):
+                yield 'ted', en, ckb
+
+
+def add(name):
+    """Append a source to the memory, keeping the meaning vectors: new English goes to the end of
+    table u, so parallel_vec.py --build only embeds the new sentences."""
+    db = sqlite3.connect(DB)
+    seen = {(key(en), norm(ckb)) for en, ckb in db.execute('select en, ckb from p')}
+    keep = []
+    for s_, en, ckb in extra_rows(name):
+        ckb = modern(ckb or '')
+        k = (key(en), norm(ckb))
+        if k in seen or not good(en, ckb):
+            continue
+        seen.add(k)
+        keep.append((en.strip(), ckb, s_, TIER[s_]))
+    db.executemany('insert into p values (?,?,?,?)', keep)
+    if db.execute("select 1 from sqlite_master where name='u'").fetchone():
+        db.executemany('insert or ignore into u(en) values (?)', [(k[0],) for k in keep])
+        db.executemany('insert into pp select ?, ?, ?, ?, id from u where en = ?', [(e, c, s_, t, e) for e, c, s_, t in keep])
+    db.commit()
+    print(len(keep), name, 'pairs added; run parallel_vec.py --build to embed the new English')
+
+
+def keyword_hits(db, text, k, source=None):
     words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP]
     if not words:
         return []
     q = ' OR '.join(f'"{w}"' for w in dict.fromkeys(words))
     sql = 'select en, ckb, source, tier, bm25(p) from p where p match ?' + (' and source = ?' if source else '') + ' order by bm25(p) limit ?'
-    args = [q] + ([source] if source else []) + [n * 12 + len(excl and [1]) * 0]
-    hits = sorted(db.execute(sql, args).fetchall(), key=lambda h: h[4] * WEIGHT[int(h[3])])
+    rows = db.execute(sql, [q] + ([source] if source else []) + [k]).fetchall()
+    return [r[:4] for r in sorted(rows, key=lambda h: h[4] * WEIGHT[int(h[3])])]
+
+
+def meaning_hits(db, idx, vec, k, source=None):
     out = []
-    for en, ckb, src, _, _ in hits:
-        if key(en) in excl or norm(ckb) in excl or key(en) == key(text):
-            continue
-        out.append((en, ckb, src))
-        if len(out) == n:
-            break
+    for score, uid in idx.top(vec, k):
+        for en, ckb, src, tier in db.execute('select en, ckb, source, tier from pp where u = ? order by tier', (uid,)):
+            if not source or src == source:
+                out.append((en, ckb, src, tier))
     return out
+
+
+def search(db, text, n, source=None, excl=frozenset(), idx=None, vec=None):
+    """Keyword hits, fused with meaning hits when the vectors exist (reciprocal rank, weighted by source trust)."""
+    lists = [keyword_hits(db, text, n * 12, source)]
+    if idx is not None and vec is not None:
+        lists.append(meaning_hits(db, idx, vec, n * 12, source))
+    score, pair = {}, {}
+    for hits in lists:
+        for rank, (en, ckb, src, tier) in enumerate(hits):
+            k = (key(en), norm(ckb))
+            if key(en) in excl or norm(ckb) in excl or key(en) == key(text):
+                continue
+            score[k] = score.get(k, 0) + WEIGHT[int(tier)] / (20 + rank)
+            pair[k] = (en, ckb, src)
+    return [pair[k] for k in sorted(score, key=score.get, reverse=True)[:n]]
+
+
+def meaning_index(texts, use):
+    """(Index, vectors for texts) when the meaning vectors are complete and wanted, else (None, [None]*len)."""
+    none = (None, [None] * len(texts))
+    if not use:
+        return none
+    try:
+        import parallel_vec as pv
+        db = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
+        total = db.execute('select max(id) from u').fetchone()[0]
+        if not os.path.exists(pv.VEC) or os.path.getsize(pv.VEC) // (4 * pv.DIMS) < total:
+            return none
+        return pv.Index(), pv.embed(pv.client(), texts)
+    except Exception as e:  # no network or no key: keywords only, and say so
+        print(f'# meaning search unavailable ({type(e).__name__}); keyword hits only', file=sys.stderr)
+        return none
 
 
 def main():
     a = sys.argv[1:]
     if a[:1] == ['--build']:
         return build()
+    if a[:1] == ['--add']:
+        return add(a[1])
     n = int(a[a.index('--max') + 1]) if '--max' in a else None
     source = a[a.index('--source') + 1] if '--source' in a else None
     excl = set()
@@ -142,13 +225,17 @@ def main():
             excl.add(key(s))
             excl.add(norm(s))
     db = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
+    use = '--keywords' not in a
     if a[0] == '--batch':
-        for it in json.load(open(a[1])):
+        items = json.load(open(a[1]))
+        idx, vecs = meaning_index([it['en'] for it in items], use)
+        for it, vec in zip(items, vecs):
             print(f"## {it['id']} | {it['en']}")
-            for en, ckb, src in search(db, it['en'], n or 3, source, excl):
+            for en, ckb, src in search(db, it['en'], n or 3, source, excl, idx, vec):
                 print(f'  [{src}] {en} => {ckb}')
         return
-    for en, ckb, src in search(db, a[0], n or 5, source, excl):
+    idx, vecs = meaning_index([a[0]], use)
+    for en, ckb, src in search(db, a[0], n or 5, source, excl, idx, vecs[0]):
         print(f'- [{src}] {en} => {ckb}')
 
 
