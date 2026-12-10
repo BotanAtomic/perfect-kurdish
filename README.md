@@ -45,3 +45,11 @@ and a blind test that measures the base against the reviewer.
 - `corpora-local/` (git-ignored, ~11 GB): the corpus index `sorani.db`, the KurdishCorpus Soranî part and the unpacked Soranî catalogue archive. Rebuild the index with `python3 -I tools/build_index.py`.
 - `sources/catalogue-2026-12-09/`: the catalogue of Soranî resources (83 entries, licences) that the corpora come from.
 - The hidden test sets and their answers live outside, in `~/.hemu-ultra/kurdish-eval/`, so that an agent working from this repository cannot read them.
+- `agents/sorani.md`: the agent definition (installed in `~/dev/hemu/.claude/agents/sorani.md`).
+
+## Benchmark
+
+- Build a hidden lot: `python3 -I evals/make_heldout.py ~/.hemu-ultra/kurdish-eval/<lot> <seed> <lot>` (records its keys in `evals/used-keys.json`, so later lots never reuse them). Each run gets its own folder; tell the agent to write only there.
+- Score: `python3 -I <lot>/score.py <run>/answers.json` (detected, identical to the reviewer, false alarms). Lead with identical and false alarms; run every variant twice and compare item by item.
+- Disagreements: `evals/adjudicate.py` then `evals/corpus_verdict.py`, plus a blind A/B jury of gpt-6.2-astra and gpt-6.2-sol at max effort, run with the ChatGPT app's signed-in Codex (`/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex --no-daemon exec --ephemeral …`; the old Personal profile was archived on 2026-12-10). The jury is unreliable on Arabic loanwords: never let it overrule a house rule.
+- Lots: A (`heldout-2026-12-10`) is now a development set; B (`lot-b-2026-12-10`) is the test. Never study B's misses: tune on A, score on B.
