@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Translation bench from CORDI's 300 parallel film lines (native reference translations).
 
-Usage: make_cordi_bench.py <out_dir> <seed> [n=100]
+Usage: make_cordi_bench.py <out_dir> <seed> [n=100] [--avoid <key.json of another bench>]
 Writes <out_dir>/items.json  [{"id", "en"}]          (what the model sees)
        <out_dir>/key.json    [{"id", "en", "Standard", "Silêmanî", "Hewlêr", "Mehabad", "Sine"}]
        <out_dir>/base/       a copy of the base whose meaning search drops any hit
@@ -15,10 +15,12 @@ sys.path.insert(0, B + '/tools')
 from norm import norm, corpora_dir  # noqa: E402
 
 out, seed = os.path.abspath(sys.argv[1]), int(sys.argv[2])
-n = int(sys.argv[3]) if len(sys.argv) > 3 else 100
+args = [x for x in sys.argv[3:] if not x.startswith('--')]
+n = int(args[0]) if args and args[0].isdigit() else 100
+avoid = {k['en'] for k in json.load(open(sys.argv[sys.argv.index('--avoid') + 1]))} if '--avoid' in sys.argv else set()
 rows = list(csv.DictReader(open(corpora_dir() + '/catalogue-2026-12-09/originaux/CORDI-alignements-300.tsv'), delimiter='\t'))
 random.seed(seed)
-pick = random.sample(rows, n)
+pick = random.sample([r for r in rows if r['English'] not in avoid], n)
 key = [dict(id=i, en=r['English'], **{v: r[v] for v in ('Standard', 'Silêmanî', 'Hewlêr', 'Mehabad', 'Sine')})
        for i, r in enumerate(pick, 1)]
 
@@ -64,6 +66,8 @@ old = "    rows = db.execute(sql + ' limit ?', args + [limit]).fetchall()\n"
 assert old in src
 src = src.replace(old, "    rows = [r for r in db.execute(sql + ' limit ?', args + [limit * 10]).fetchall() if not leaks(r[0])][:limit]\n", 1)
 open(cor, 'w').write(src)
+json.dump([k[v] for k in key for v in ('en', 'Standard', 'Silêmanî', 'Hewlêr', 'Mehabad', 'Sine')],
+          open(out + '/base/tools/.parallel-exclude.json', 'w'), ensure_ascii=False)
 json.dump([{'id': k['id'], 'en': k['en']} for k in key], open(out + '/items.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(key, open(out + '/key.json', 'w'), ensure_ascii=False, indent=1)
 print(f'{n} items; {len(blocked)} reference lines blocked in the meaning search')
