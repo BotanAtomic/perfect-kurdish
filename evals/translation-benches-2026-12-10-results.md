@@ -4,11 +4,11 @@ Three held-out benches of 100 sentences each, scored with chrF++ (`score_transla
 CORDI (film lines, standard spoken reference), FLORES-200 devtest (news and encyclopedia), Tatoeba (everyday sentences absent from sorani.db).
 Tuning was done on separate dev benches (`dev-cordi`, `dev-flores` = FLORES dev, `dev-tatoeba`) with no shared items.
 
-| Bench | Opus alone | Agent, no memory | Agent + memory (`parallel.py`) |
-|---|---|---|---|
-| CORDI | 36.0 / 35.8 | 34.5 / 34.5 | 35.8 / 34.8 |
-| FLORES | 44.6 | 44.3 | 45.5 / 44.9 |
-| Tatoeba | 66.4 (21 exact) | 65.5 (20 exact) | 70.0 (29 exact) / 67.7 (28 exact) |
+| Bench | Opus alone | Agent, no memory | Agent + 14k-pair memory | Agent + 468k-pair memory |
+|---|---|---|---|---|
+| CORDI | 36.0 / 35.8 | 34.5 / 34.5 | 35.8 / 34.8 | 36.6 / 36.0 |
+| FLORES | 44.6 | 44.3 | 45.5 / 44.9 | 46.0 / 45.5 |
+| Tatoeba | 66.4 (21 exact) | 65.5 (20 exact) | 70.0 (29) / 67.7 (28) | 69.8 (27) / 69.2 (26) |
 
 Dev benches (Opus alone → agent + memory): CORDI 34.9 → 35.3, FLORES 45.7 → 46.6 (memory could still show same-article neighbours there), Tatoeba 63.2 → 66.0 (12 → 17 exact).
 
