@@ -49,3 +49,7 @@ less sure than my Soranî, and the owner does not read Kurmancî.
   favorites.emptyBody «reklamekê»).
 - `search.notifyMe` («ئاگادارم بکەرەوە») was added after the 2026-11-29 review and has not
   been reviewed; it looks right and matches the corpus.
+
+## Outcome
+
+2026-12-09: the owner approved the recommended versions (not the short alternative) in the Tech session; merged verbatim in hemu-mobile #642 (reported by Tech 2026-12-10).
