@@ -5,7 +5,7 @@
 
 Source: 195 corrections by a native Soranî reviewer (175 kept, 12 adjusted by the owner, 8 refused), plus the owner's rules (`sources/owner-rules-2026-11.md`). Every example below is `before → final` (the text that shipped), cited by key. "Strength" counts the rows that show the pattern.
 
-There are 21 numbered patterns. The two closing sections (owner adjustments and refusals) are guardrails, not patterns.
+There are 24 numbered patterns (22–24 are calibration rules added on 2026-12-10). The two closing sections (owner adjustments and refusals) are guardrails, not patterns.
 
 How to read the strength labels: **strong** means 8 or more rows with no counter-example. **Medium** means 3–7 rows. **Weak/mixed** means the data goes both ways, so follow the stated tie-breaker.
 
@@ -119,7 +119,7 @@ Tie-breaker: meaning, not verb length.
 - settings.loadingNotifications: «بارکردنی ڕێکخستنەکانی ئاگادارکردنەوە» → «ڕێکخستنەکانی ئاگادارکردنەوە بار دەکرێن» (not a noun phrase).
 
 ### 13. Buttons: imperative or verbal noun — follow the sibling strings (weak/mixed, ~11 rows)
-The data goes both ways, even inside one menu. The reasons always cite "match the neighbours". With no neighbours, use an imperative for a primary action button and a verbal noun for a title or help topic. Never leave a bare noun stem or a «‑بوون» state noun as a button.
+The data goes both ways, even inside one menu. The reasons always cite "match the neighbours". **Default (2026-12-10 calibration): a button that does something when tapped is an imperative** (like «وێنە زیاد بکە», «بەردەوام بە» above); keep a verbal noun only when its reviewed siblings in the same menu are verbal nouns, and for titles and help topics. Never leave a bare noun stem or a «‑بوون» state noun as a button.
 - Toward imperative:
   - upgrade.action: «نوێکردنەوەی hemû» → «hemû نوێ بکەرەوە» ("Update hemû")
   - common.continue: «بەردەوامبوون» → «بەردەوام بە» ("Continue")
@@ -150,6 +150,7 @@ The data goes both ways, even inside one menu. The reasons always cite "match th
 - auth.errors.noConnection: «کۆد نەنێردرا» → «کۆدەکە نەنێردرا» ("The code couldn't be sent"); also auth.errors.verifyFailed.
 - A singular specific item takes «ـەکە»: «لابردنی گۆڕانکارییەکە», «بلۆکەکە لانەبرا».
 - Drop «ـێک/ـەیەک» where it adds nothing: sell.takePhoto «وێنەیەک بگرە» → «وێنە بگرە»; settings.helpPostListing «بڵاوکردنەوەی ڕیکلامێک» → «بڵاوکردنەوەی ڕیکلام».
+- A thing both people can see on the screen is specific: the listing, the offer, the code just sent («ڕیکلامەکە», «پێشنیارەکە», «کۆدەکە»). Add «ـەکە» when the English says "the" or "this" about it (2026-12-10 calibration).
 - Counter-case: settings.reportReviewed dropped «ـەکە» («ڕاپۆرت پێداچوونەوەی بۆ کرا»).
 - An app name takes the singular: «لە نەخشەکاندا» → «لە نەخشەدا» ("in Maps").
 
@@ -192,6 +193,19 @@ The data goes both ways, even inside one menu. The reasons always cite "match th
 - Quote a UI label used inside a sentence: «بە نیشانەی «فرۆشراو»».
 
 ---
+
+## E. Calibration rules (2026-12-10)
+
+Added after comparing the agent's reviews with the native reviewer and a blind jury. They mark where the agent strayed most.
+
+### 22. Prefer the common, precise word over a vague or bookish one
+When two words fit, take the one people say for this exact thing and that names it precisely: a short exact verb or adjective over a roundabout phrase, the everyday name of an object over a generic or technical one. Check with `corpus.py --spoken` when unsure which is everyday.
+
+### 23. Leave a correct long sentence alone
+In a sentence of more than about eight words, change only the phrase that is wrong. Do not reorder its words, swap a correct verb for a synonym, or rephrase it in your own style: each such change was judged worse than the original more often than better. If nothing is wrong, keep it as is.
+
+### 24. The brand is always «hemû» in Latin letters
+Also in spoken lines and ad copy. «هەموو» means "all" and reads as "the All app"; never write the brand in Kurdish letters.
 
 ## Guardrails from the owner's 12 adjustments (what over-applying looks like)
 - **Decided term beats a fresh Kurdish synonym.** chat.v2.acceptAmount: the reviewer proposed «ڕازیبوون بە»; the final is «پەسەند کردنی {{amount}}».
