@@ -14,6 +14,7 @@ Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish te
    changed and why, and which of its proposals were refused and why.
 4. Check real usage of each important word or turn of phrase: `python3 -I tools/find.py "<text>"`
    (app strings, corrections, 15,644 real sentences) and its sense: `python3 -I tools/dict.py <word>`.
+- `python3 -I tools/corpus.py "<words>" [--spoken] [--variety Hewlêr] [--count]` — real usage in 8 M pieces of film dialogue, podcasts, web and Wikipedia; each hit tagged with its register (see `corpora/MANIFEST.md`).
 5. Read the grammar notes in `grammar/` when a form is in doubt.
 6. Run `python3 -I tools/lint.py --text "<text>"`.
 7. Give the owner a Latin transliteration and the French meaning when he must choose.
