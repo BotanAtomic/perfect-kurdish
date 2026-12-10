@@ -2,7 +2,7 @@
 """chrF++ of Soranî translations against native references.
 
 Usage: score_translation.py <key.json> <answers.json>...
-answers: [{"id", "ckb"}]. Prints, per run: chrF++ against the Standard line, and the
+answers: [{"id", "ckb"}]. key: CORDI rows (five variants) or [{"id", "en", "ref"}]. Prints, per run: chrF++ against the Standard line, and the
 best chrF++ against any of the five variants (a fairer score for a natural line that
 happens to match a regional wording). Text is normalised first (tools/norm.py), so
 spelling variants of the same letter do not count as errors.
@@ -54,10 +54,10 @@ def main():
         std, best = [], []
         for i, k in key.items():
             h = ans.get(i, '')
-            std.append(chrf_stats(h, norm(k['Standard'])))
-            refs = [norm(k[v]) for v in VARIANTS if k.get(v)]
+            std.append(chrf_stats(h, norm(k.get('Standard') or k['ref'])))
+            refs = [norm(k[v]) for v in VARIANTS if k.get(v)] or [norm(k['ref'])]
             best.append(chrf_stats(h, max(refs, key=lambda r: sentence_chrf(h, r))))
-        exact = sum(ans.get(i, '') == norm(k['Standard']) for i, k in key.items())
+        exact = sum(ans.get(i, '') == norm(k.get('Standard') or k['ref']) for i, k in key.items())
         print(f"{os.path.relpath(path):48} chrF++ vs Standard {chrf(std):5.1f} | best of 5 variants {chrf(best):5.1f} | exact {exact}/{len(key)}")
 
 
