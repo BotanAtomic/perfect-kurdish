@@ -49,7 +49,10 @@ shutil.copytree(B, out + '/base', ignore=shutil.ignore_patterns(
 sem = out + '/base/tools/semantic.py'
 src = open(sem).read()
 open(sem, 'w').write(src.replace("    a = p.parse_args()\n", "    a = p.parse_args()\n    a.no_app = True\n", 1))
-json.dump([k[v] for k in key for v in ('en', 'ref')], open(out + '/base/tools/.parallel-exclude.json', 'w'), ensure_ascii=False)
+# FLORES sentences come in whole articles: hide the entire split so that neighbouring
+# sentences of the same article (same names and terms) never reach the memory.
+hidden = [x for en, ckb in pairs for x in (en, ckb)] if kind.startswith('flores') else [k[v] for k in key for v in ('en', 'ref')]
+json.dump(hidden, open(out + '/base/tools/.parallel-exclude.json', 'w'), ensure_ascii=False)
 json.dump([{'id': k['id'], 'en': k['en']} for k in key], open(out + '/items.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(key, open(out + '/key.json', 'w'), ensure_ascii=False, indent=1)
 print(kind, len(key), 'items')
