@@ -1,0 +1,302 @@
+[
+ {
+  "id": 1,
+  "final": "کەرەستەیەکی تر",
+  "changed": true,
+  "why": "This uses the Kurdish word for the material an item is made of."
+ },
+ {
+  "id": 2,
+  "final": "٧٥ ئینچ یان زیاتر",
+  "changed": true,
+  "why": "Spelling out the range makes clear that 75 inches is included."
+ },
+ {
+  "id": 3,
+  "final": "عەیار",
+  "changed": true,
+  "why": "This is the familiar Sorani spelling of the gold purity term."
+ },
+ {
+  "id": 4,
+  "final": "ڕاپۆرتکردنی ڕیکلام",
+  "changed": false,
+  "why": "The verbal noun works naturally as a short menu action."
+ },
+ {
+  "id": 5,
+  "final": "پرۆفایلەکە ببینە",
+  "changed": true,
+  "why": "The definite form points to the particular profile the user can open."
+ },
+ {
+  "id": 6,
+  "final": "چ جۆرە شوێنێکە؟",
+  "changed": false,
+  "why": "This is a natural conversational question about the type of place."
+ },
+ {
+  "id": 7,
+  "final": "نرخ: لە نزمەوە بۆ بەرز",
+  "changed": true,
+  "why": "Low and high are natural terms for ordering prices."
+ },
+ {
+  "id": 8,
+  "final": "وا دیارە لە دەرەوەی کوردستانیت",
+  "changed": false,
+  "why": "The opening phrase gently conveys uncertainty about the user's location."
+ },
+ {
+  "id": 9,
+  "final": "کۆدێکمان نارد بۆ",
+  "changed": false,
+  "why": "The recipient can follow the final preposition naturally."
+ },
+ {
+  "id": 10,
+  "final": "هێشتا هیچ ڕیکلامێک نییە ئاماژەی پێ بکەیت",
+  "changed": true,
+  "why": "The verb phrase clearly links the act of mentioning to the listing."
+ },
+ {
+  "id": 11,
+  "final": "کەلوپەلی لاوەکیی تر",
+  "changed": true,
+  "why": "This uses a Kurdish phrase for accessories that works across product categories."
+ },
+ {
+  "id": 12,
+  "final": "کۆد بە ئیمەیڵ بنێرە",
+  "changed": false,
+  "why": "The button clearly names the action and the delivery method."
+ },
+ {
+  "id": 13,
+  "final": "پاشەکەوت دەکرێت…",
+  "changed": false,
+  "why": "The verb and ellipsis naturally convey that saving is under way."
+ },
+ {
+  "id": 14,
+  "final": "شوێنی ئەو فرۆشیارانە بکەوە کە حەزت لێیانە",
+  "changed": false,
+  "why": "This uses everyday phrasing for following sellers you like."
+ },
+ {
+  "id": 15,
+  "final": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت.",
+  "changed": false,
+  "why": "The sentence clearly limits code delivery to a mobile number."
+ },
+ {
+  "id": 16,
+  "final": "مۆدا و شێوازی پۆشین",
+  "changed": true,
+  "why": "The second phrase captures personal style in how someone dresses."
+ },
+ {
+  "id": 17,
+  "final": "وردەکارییەکان بنووسە",
+  "changed": true,
+  "why": "This invites the seller to write the details in plain Kurdish."
+ },
+ {
+  "id": 18,
+  "final": "نەمانتوانی دڵخوازەکانت بار بکەین",
+  "changed": true,
+  "why": "The active wording gives the loading error a more conversational tone."
+ },
+ {
+  "id": 19,
+  "final": "سوپاس. بەم پرۆفایلەدا دەچینەوە.",
+  "changed": true,
+  "why": "The shorter verb phrase is an idiomatic way to promise a review."
+ },
+ {
+  "id": 20,
+  "final": "کەرەستەکە نادیارە",
+  "changed": true,
+  "why": "The definite noun naturally identifies the item's material as unknown."
+ },
+ {
+  "id": 21,
+  "final": "شوقە",
+  "changed": false,
+  "why": "This is the everyday word for an apartment in Iraqi Kurdistan."
+ },
+ {
+  "id": 22,
+  "final": "کەرەستە",
+  "changed": true,
+  "why": "This is a short Kurdish label for what an item is made of."
+ },
+ {
+  "id": 23,
+  "final": "ژمارەی تەلەفۆن",
+  "changed": true,
+  "why": "This preserves the general meaning of phone number."
+ },
+ {
+  "id": 24,
+  "final": "سەیری ئیمەیڵە هاتووەکانت بکە",
+  "changed": true,
+  "why": "This directs the user straight to their incoming email."
+ },
+ {
+  "id": 25,
+  "final": "دیناری عێراقی",
+  "changed": false,
+  "why": "This is the standard Sorani name for the currency."
+ },
+ {
+  "id": 26,
+  "final": "ملپێچ و شاڵ",
+  "changed": true,
+  "why": "This names both scarves and shawls."
+ },
+ {
+  "id": 27,
+  "final": "نووسینگە",
+  "changed": true,
+  "why": "This is the familiar Kurdish word for an office."
+ },
+ {
+  "id": 28,
+  "final": "دەتوانیت بەتاڵی بهێڵیتەوە و بەردەوام بیت.",
+  "changed": true,
+  "why": "One short sentence tells the user they can leave the field blank and continue."
+ },
+ {
+  "id": 29,
+  "final": "پەیامناردن بەردەست نییە",
+  "changed": false,
+  "why": "This clearly identifies messaging as the unavailable feature."
+ },
+ {
+  "id": 30,
+  "final": "لە hemû بچۆرە ناو هەژمارەکەت.",
+  "changed": true,
+  "why": "The sign-in verb leads naturally into the user's account."
+ },
+ {
+  "id": 31,
+  "final": "ئامێری ئەلیکترۆنی و ئامێری ماڵەوە",
+  "changed": true,
+  "why": "This names electronic devices and household appliances with familiar Kurdish noun phrases."
+ },
+ {
+  "id": 32,
+  "final": "ئاگادارکردنەوەی سەر مۆبایل",
+  "changed": true,
+  "why": "This identifies push as the notification channel on the phone."
+ },
+ {
+  "id": 33,
+  "final": "ڕێگە بدە ئاگادارکردنەوەکان لەسەر ئەم ئامێرە پێت بگەن",
+  "changed": true,
+  "why": "This expresses the permission and its purpose without naming notifications twice."
+ },
+ {
+  "id": 34,
+  "final": "پەیوەندی نییە. کۆدەکە نەنێردرا.",
+  "changed": true,
+  "why": "The definite form refers to the code the user just requested."
+ },
+ {
+  "id": 35,
+  "final": "کاڵای قەدەغەکراو دەفرۆشێت",
+  "changed": false,
+  "why": "The collective noun is natural for prohibited goods."
+ },
+ {
+  "id": 36,
+  "final": "هێشتا هیچ نەفرۆشراوە",
+  "changed": false,
+  "why": "This says naturally and briefly that nothing has sold so far."
+ },
+ {
+  "id": 37,
+  "final": "بلۆکەکە لانەبرا. دووبارە هەوڵ بدەرەوە.",
+  "changed": true,
+  "why": "The first sentence states the failure directly before the retry prompt."
+ },
+ {
+  "id": 38,
+  "final": "ڕێگە بە hemû بدە ئاگادارت بکاتەوە",
+  "changed": true,
+  "why": "The permission phrase has natural word order and addresses the user directly."
+ },
+ {
+  "id": 39,
+  "final": "کەرەستەیەکی تری خشڵ",
+  "changed": true,
+  "why": "Placing the modifier next to the material makes clear what differs."
+ },
+ {
+  "id": 40,
+  "final": "نەمانتوانی زیاتر بار بکەین.",
+  "changed": true,
+  "why": "The active phrasing reads naturally as a brief message from the app."
+ },
+ {
+  "id": 41,
+  "final": "واز لە گۆڕانکارییەکە بهێنە",
+  "changed": true,
+  "why": "The button directly asks the user to discard the current edit."
+ },
+ {
+  "id": 42,
+  "final": "هەموو مارکەکان",
+  "changed": false,
+  "why": "This uses the familiar marketplace term for vehicle makes."
+ },
+ {
+  "id": 43,
+  "final": "نوێ، تاگەکەی پێوەیە",
+  "changed": true,
+  "why": "This makes clear that the item's tag is still attached."
+ },
+ {
+  "id": 44,
+  "final": "کەلوپەلی ماڵ، دیکۆر، ئامراز و ڕووناکی",
+  "changed": false,
+  "why": "All four categories have familiar, compact labels."
+ },
+ {
+  "id": 45,
+  "final": "هیچ نەدۆزرایەوە",
+  "changed": false,
+  "why": "This is a natural message when a search finds nothing."
+ },
+ {
+  "id": 46,
+  "final": "بە Facebook بەردەوام بە",
+  "changed": false,
+  "why": "This concisely identifies Facebook as the sign-in method."
+ },
+ {
+  "id": 47,
+  "final": "کڕیار و فرۆشیاران بەم شێوەیە دەتبینن.",
+  "changed": false,
+  "why": "The sentence naturally describes how buyers and sellers see the user."
+ },
+ {
+  "id": 48,
+  "final": "شارە نزیکەکان زیاد بکە",
+  "changed": false,
+  "why": "The imperative clearly tells the user to add nearby cities."
+ },
+ {
+  "id": 49,
+  "final": "وێنەیەک بگرە",
+  "changed": false,
+  "why": "This is the usual Sorani expression for taking a photo."
+ },
+ {
+  "id": 50,
+  "final": "کاڵای ئەم ڕیکلامە فرۆشراوە",
+  "changed": true,
+  "why": "This makes clear that the advertised item has sold."
+ }
+]

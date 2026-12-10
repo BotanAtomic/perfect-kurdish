@@ -1,0 +1,252 @@
+[
+ {
+  "id": 1,
+  "en": "Other material",
+  "text": "مادەی تر"
+ },
+ {
+  "id": 2,
+  "en": "75″+",
+  "text": "٧٥ ئینچ+"
+ },
+ {
+  "id": 3,
+  "en": "Karat",
+  "text": "عیار"
+ },
+ {
+  "id": 4,
+  "en": "Report listing",
+  "text": "ڕاپۆرتکردنی ڕیکلام"
+ },
+ {
+  "id": 5,
+  "en": "View profile",
+  "text": "پرۆفایل ببینە"
+ },
+ {
+  "id": 6,
+  "en": "What kind of place?",
+  "text": "چ جۆرە شوێنێکە؟"
+ },
+ {
+  "id": 7,
+  "en": "Price: low to high",
+  "text": "نرخ: لە کەمەوە بۆ زۆر"
+ },
+ {
+  "id": 8,
+  "en": "You seem to be outside Kurdistan",
+  "text": "وا دیارە لە دەرەوەی کوردستانیت"
+ },
+ {
+  "id": 9,
+  "en": "We sent a code to",
+  "text": "کۆدێکمان نارد بۆ"
+ },
+ {
+  "id": 10,
+  "en": "No listings to mention yet",
+  "text": "هێشتا هیچ ڕیکلامێک نییە بۆ ئاماژەکردن"
+ },
+ {
+  "id": 11,
+  "en": "Other accessories",
+  "text": "ئاکسسواراتی تر"
+ },
+ {
+  "id": 12,
+  "en": "Send a code by email",
+  "text": "کۆد بە ئیمەیڵ بنێرە"
+ },
+ {
+  "id": 13,
+  "en": "Saving…",
+  "text": "پاشەکەوت دەکرێت…"
+ },
+ {
+  "id": 14,
+  "en": "Follow the sellers you like",
+  "text": "شوێنی ئەو فرۆشیارانە بکەوە کە حەزت لێیانە"
+ },
+ {
+  "id": 15,
+  "en": "The code can only go to a mobile number.",
+  "text": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت."
+ },
+ {
+  "id": 16,
+  "en": "Fashion & style",
+  "text": "مۆدا و جلوبەرگ"
+ },
+ {
+  "id": 17,
+  "en": "Add a description",
+  "text": "وەسفێک زیاد بکە"
+ },
+ {
+  "id": 18,
+  "en": "Couldn’t load your favorites",
+  "text": "نەتوانرا دڵخوازەکانت باربکرێن"
+ },
+ {
+  "id": 19,
+  "en": "Thanks. We’ll review this profile.",
+  "text": "سوپاس. پێداچوونەوە بەم پرۆفایلەدا دەکەین."
+ },
+ {
+  "id": 20,
+  "en": "Material unknown",
+  "text": "مادە نادیارە"
+ },
+ {
+  "id": 21,
+  "en": "Apartment",
+  "text": "شوقە"
+ },
+ {
+  "id": 22,
+  "en": "Material",
+  "text": "مادە"
+ },
+ {
+  "id": 23,
+  "en": "Phone number",
+  "text": "ژمارەی مۆبایل"
+ },
+ {
+  "id": 24,
+  "en": "Check your inbox",
+  "text": "سەیری سندووقی ئیمەیڵەکەت بکە"
+ },
+ {
+  "id": 25,
+  "en": "Iraqi dinar",
+  "text": "دیناری عێراقی"
+ },
+ {
+  "id": 26,
+  "en": "Scarves & shawls",
+  "text": "شال"
+ },
+ {
+  "id": 27,
+  "en": "Office",
+  "text": "ئۆفیس"
+ },
+ {
+  "id": 28,
+  "en": "Optional — leave it empty to skip.",
+  "text": "ئارەزوومەندانە — بەتاڵی بهێڵەرەوە بۆ تێپەڕاندن."
+ },
+ {
+  "id": 29,
+  "en": "Messaging unavailable",
+  "text": "پەیامناردن بەردەست نییە"
+ },
+ {
+  "id": 30,
+  "en": "Sign in to your hemû account.",
+  "text": "بچۆ ژوورەوە بۆ هەژمارەکەت لە hemû."
+ },
+ {
+  "id": 31,
+  "en": "Electronics & Appliances",
+  "text": "ئەلیکترۆنیات و ئامێری ماڵەوە"
+ },
+ {
+  "id": 32,
+  "en": "Push",
+  "text": "ئاگادارکردنەوەکان"
+ },
+ {
+  "id": 33,
+  "en": "Allow notifications on this device to receive alerts",
+  "text": "بۆ وەرگرتنی ئاگادارکردنەوە، ڕێگە بە ئاگادارکردنەوەکان لەم ئامێرە بدە"
+ },
+ {
+  "id": 34,
+  "en": "No connection. The code couldn’t be sent.",
+  "text": "پەیوەندی نییە. کۆد نەنێردرا."
+ },
+ {
+  "id": 35,
+  "en": "Sells prohibited items",
+  "text": "کاڵای قەدەغەکراو دەفرۆشێت"
+ },
+ {
+  "id": 36,
+  "en": "Nothing sold yet",
+  "text": "هێشتا هیچ نەفرۆشراوە"
+ },
+ {
+  "id": 37,
+  "en": "Couldn’t unblock — try again.",
+  "text": "لابردنی بلۆک سەرکەوتوو نەبوو — دووبارە هەوڵ بدەرەوە."
+ },
+ {
+  "id": 38,
+  "en": "Allow hemû to send alerts",
+  "text": "ڕێگە بدە بە hemû ئاگادارکردنەوە بنێرێت"
+ },
+ {
+  "id": 39,
+  "en": "Other jewelry material",
+  "text": "مادەی خشڵی تر"
+ },
+ {
+  "id": 40,
+  "en": "Couldn’t load more.",
+  "text": "نەتوانرا زیاتر بار بکرێت"
+ },
+ {
+  "id": 41,
+  "en": "Discard change",
+  "text": "هەڵوەشاندنەوەی گۆڕانکاری"
+ },
+ {
+  "id": 42,
+  "en": "All makes",
+  "text": "هەموو مارکەکان"
+ },
+ {
+  "id": 43,
+  "en": "New with tags",
+  "text": "نوێ بە تاگ"
+ },
+ {
+  "id": 44,
+  "en": "Furniture, décor, tools, lighting",
+  "text": "کەلوپەلی ماڵ، دیکۆر، ئامراز و ڕووناکی"
+ },
+ {
+  "id": 45,
+  "en": "No matches",
+  "text": "هیچ نەدۆزرایەوە"
+ },
+ {
+  "id": 46,
+  "en": "Continue with Facebook",
+  "text": "بە Facebook بەردەوام بە"
+ },
+ {
+  "id": 47,
+  "en": "This is how you appear to buyers and sellers.",
+  "text": "کڕیار و فرۆشیاران بەم شێوەیە دەتبینن."
+ },
+ {
+  "id": 48,
+  "en": "Add nearby cities",
+  "text": "شارە نزیکەکان زیاد بکە"
+ },
+ {
+  "id": 49,
+  "en": "Take photo",
+  "text": "وێنەیەک بگرە"
+ },
+ {
+  "id": 50,
+  "en": "This listing is sold",
+  "text": "ئەم ڕیکلامە فرۆشراوە"
+ }
+]

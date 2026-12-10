@@ -1,0 +1,302 @@
+[
+ {
+  "id": 1,
+  "final": "پێکهاتەی تر",
+  "changed": true,
+  "why": "This uses a natural Kurdish term for the material an item is made of."
+ },
+ {
+  "id": 2,
+  "final": "٧٥ ئینچ+",
+  "changed": false,
+  "why": "The size label is clear and uses Sorani digits."
+ },
+ {
+  "id": 3,
+  "final": "عیار",
+  "changed": false,
+  "why": "This is the standard label for gold purity."
+ },
+ {
+  "id": 4,
+  "final": "ڕاپۆرتکردنی ڕیکلام",
+  "changed": false,
+  "why": "This is a short, natural label for reporting a listing."
+ },
+ {
+  "id": 5,
+  "final": "پرۆفایل ببینە",
+  "changed": false,
+  "why": "The button text is direct and idiomatic."
+ },
+ {
+  "id": 6,
+  "final": "چ جۆرە شوێنێکە؟",
+  "changed": false,
+  "why": "This is a natural way to ask what kind of place it is."
+ },
+ {
+  "id": 7,
+  "final": "نرخ: لە نزمەوە بۆ بەرز",
+  "changed": true,
+  "why": "This uses the usual Sorani terms for low and high prices."
+ },
+ {
+  "id": 8,
+  "final": "وا دیارە لە دەرەوەی کوردستانیت",
+  "changed": false,
+  "why": "The wording sounds natural and conveys uncertainty about the user's location."
+ },
+ {
+  "id": 9,
+  "final": "کۆدێکمان نارد بۆ",
+  "changed": false,
+  "why": "The wording works naturally before a phone number or email address."
+ },
+ {
+  "id": 10,
+  "final": "هێشتا ڕیکلامێک نییە کە ئاماژەی پێ بکەیت",
+  "changed": true,
+  "why": "The relative clause makes it clear that the listing is what the user can mention."
+ },
+ {
+  "id": 11,
+  "final": "ئاکسسواری تر",
+  "changed": true,
+  "why": "Dropping the Arabic plural ending gives a natural Sorani category label."
+ },
+ {
+  "id": 12,
+  "final": "کۆد بە ئیمەیڵ بنێرە",
+  "changed": false,
+  "why": "The instruction is short and clear about sending the code by email."
+ },
+ {
+  "id": 13,
+  "final": "پاشەکەوت دەکرێت…",
+  "changed": false,
+  "why": "This naturally describes a save in progress."
+ },
+ {
+  "id": 14,
+  "final": "شوێنی ئەو فرۆشیارانە بکەوە کە پێت خۆشن",
+  "changed": true,
+  "why": "The prompt uses an everyday Kurdish expression for liking someone."
+ },
+ {
+  "id": 15,
+  "final": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت.",
+  "changed": false,
+  "why": "The sentence clearly limits code delivery to a mobile number."
+ },
+ {
+  "id": 16,
+  "final": "مۆدا و شێواز",
+  "changed": true,
+  "why": "The label covers personal style as well as fashion."
+ },
+ {
+  "id": 17,
+  "final": "ڕوونکردنەوەیەک زیاد بکە",
+  "changed": true,
+  "why": "This uses a natural Kurdish term for a description field."
+ },
+ {
+  "id": 18,
+  "final": "نەمانتوانی دڵخوازەکانت بار بکەین",
+  "changed": true,
+  "why": "The active phrasing makes the loading error sound conversational."
+ },
+ {
+  "id": 19,
+  "final": "سوپاس. پێداچوونەوە بەم پرۆفایلەدا دەکەین.",
+  "changed": false,
+  "why": "The thank-you and promise to review the profile read naturally."
+ },
+ {
+  "id": 20,
+  "final": "پێکهاتەکە دیار نییە",
+  "changed": true,
+  "why": "This uses the same Kurdish material term and states plainly that it is unknown."
+ },
+ {
+  "id": 21,
+  "final": "ئاپارتمان",
+  "changed": true,
+  "why": "This is a familiar Sorani real-estate term for an apartment."
+ },
+ {
+  "id": 22,
+  "final": "پێکهاتە",
+  "changed": true,
+  "why": "This is a short Kurdish label for what the item is made of."
+ },
+ {
+  "id": 23,
+  "final": "ژمارەی تەلەفۆن",
+  "changed": true,
+  "why": "The general term for a phone number matches the English label."
+ },
+ {
+  "id": 24,
+  "final": "سەیری ئیمەیڵە هاتووەکانت بکە",
+  "changed": true,
+  "why": "This points the user to their incoming email in everyday Sorani."
+ },
+ {
+  "id": 25,
+  "final": "دیناری عێراقی",
+  "changed": false,
+  "why": "This is the standard Sorani name for the currency."
+ },
+ {
+  "id": 26,
+  "final": "ملپێچ و شال",
+  "changed": true,
+  "why": "The category names both scarves and shawls."
+ },
+ {
+  "id": 27,
+  "final": "نووسینگە",
+  "changed": true,
+  "why": "This is the everyday Kurdish term for an office."
+ },
+ {
+  "id": 28,
+  "final": "دەتوانیت بەتاڵ بیهێڵیتەوە و تێپەڕیت.",
+  "changed": true,
+  "why": "This plainly tells the user how to skip the optional field."
+ },
+ {
+  "id": 29,
+  "final": "ناتوانیت پەیام بنێریت",
+  "changed": true,
+  "why": "This tells the user directly that they cannot send messages."
+ },
+ {
+  "id": 30,
+  "final": "بچۆ ناو هەژمارەکەت لە hemû.",
+  "changed": true,
+  "why": "This uses natural Sorani phrasing for signing in to an account."
+ },
+ {
+  "id": 31,
+  "final": "ئامێری ئەلیکترۆنی و ئامێری ماڵەوە",
+  "changed": true,
+  "why": "The wording names electronic devices and home appliances in natural Sorani."
+ },
+ {
+  "id": 32,
+  "final": "ئاگادارکردنەوەکانی ئامێر",
+  "changed": true,
+  "why": "This identifies the device notification channel."
+ },
+ {
+  "id": 33,
+  "final": "لەم ئامێرەدا ڕێگە بە ئاگادارکردنەوەکان بدە",
+  "changed": true,
+  "why": "One short instruction covers allowing alerts on this device."
+ },
+ {
+  "id": 34,
+  "final": "ئینتەرنێت نییە. نەمانتوانی کۆدەکە بنێرین.",
+  "changed": true,
+  "why": "This names the connection problem and clearly explains why the code could not be sent."
+ },
+ {
+  "id": 35,
+  "final": "کاڵای قەدەغەکراو دەفرۆشێت",
+  "changed": false,
+  "why": "This clearly describes selling prohibited goods."
+ },
+ {
+  "id": 36,
+  "final": "هێشتا هیچ نەفرۆشراوە",
+  "changed": false,
+  "why": "This is a short, idiomatic way to say that nothing has sold yet."
+ },
+ {
+  "id": 37,
+  "final": "بلۆکەکە لانەبرا — دووبارە هەوڵ بدە.",
+  "changed": true,
+  "why": "This states what failed and gives a short retry instruction."
+ },
+ {
+  "id": 38,
+  "final": "ڕێگە بە hemû بدە ئاگادارکردنەوە بنێرێت",
+  "changed": true,
+  "why": "The word order makes it clear that hemû sends the alerts."
+ },
+ {
+  "id": 39,
+  "final": "پێکهاتەی تری خشڵ",
+  "changed": true,
+  "why": "The word order makes it clear that 'other' describes the material."
+ },
+ {
+  "id": 40,
+  "final": "نەمانتوانی زیاتر بار بکەین.",
+  "changed": true,
+  "why": "The active phrasing reads naturally as a short error message."
+ },
+ {
+  "id": 41,
+  "final": "واز لە گۆڕانکارییەکە بهێنە",
+  "changed": true,
+  "why": "This is an everyday way to tell the user to abandon the edit."
+ },
+ {
+  "id": 42,
+  "final": "هەموو مارکەکان",
+  "changed": false,
+  "why": "The label uses the familiar Sorani term for vehicle makes."
+ },
+ {
+  "id": 43,
+  "final": "نوێ، تاگی پێوەیە",
+  "changed": true,
+  "why": "This makes it clear that the tag is still attached."
+ },
+ {
+  "id": 44,
+  "final": "کەلوپەلی ماڵ، دیکۆر، ئامراز و ڕووناکی",
+  "changed": false,
+  "why": "These are familiar terms for the four home categories."
+ },
+ {
+  "id": 45,
+  "final": "هیچ نەدۆزرایەوە",
+  "changed": false,
+  "why": "This is a natural short message when a search finds nothing."
+ },
+ {
+  "id": 46,
+  "final": "بە Facebook بەردەوام بە",
+  "changed": false,
+  "why": "The phrasing works naturally on a Facebook sign-in button."
+ },
+ {
+  "id": 47,
+  "final": "کڕیاران و فرۆشیاران بەم شێوەیە دەتبینن.",
+  "changed": true,
+  "why": "Explicit plurals make both groups clear."
+ },
+ {
+  "id": 48,
+  "final": "شارە نزیکەکان زیاد بکە",
+  "changed": false,
+  "why": "This is a natural, direct instruction to add nearby cities."
+ },
+ {
+  "id": 49,
+  "final": "وێنەیەک بگرە",
+  "changed": false,
+  "why": "This is the everyday way to ask someone to take a photo."
+ },
+ {
+  "id": 50,
+  "final": "کاڵای ئەم ڕیکلامە فرۆشراوە",
+  "changed": true,
+  "why": "This makes it clear that the advertised item has sold."
+ }
+]

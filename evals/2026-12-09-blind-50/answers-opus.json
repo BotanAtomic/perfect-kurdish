@@ -1,0 +1,302 @@
+[
+ {
+  "id": 1,
+  "final": "کەرەستەی تر",
+  "changed": true,
+  "why": "Use the Kurdish word for material instead of the Arabic loan."
+ },
+ {
+  "id": 2,
+  "final": "٧٥ ئینچ+",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 3,
+  "final": "عەیار",
+  "changed": true,
+  "why": "Sorani spelling writes the vowel: عەیار."
+ },
+ {
+  "id": 4,
+  "final": "ڕاپۆرتکردنی ڕیکلام",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 5,
+  "final": "پرۆفایل ببینە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 6,
+  "final": "چ جۆرە شوێنێکە؟",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 7,
+  "final": "نرخ: لە کەمەوە بۆ زۆر",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 8,
+  "final": "وا دیارە لە دەرەوەی کوردستانیت",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 9,
+  "final": "کۆدێکمان نارد بۆ",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 10,
+  "final": "هێشتا هیچ ڕیکلامێک نییە بۆ ئاماژەکردن",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 11,
+  "final": "ئاکسسواری تر",
+  "changed": true,
+  "why": "Avoid the Arabic plural ending -ات."
+ },
+ {
+  "id": 12,
+  "final": "ناردنی کۆد بە ئیمەیڵ",
+  "changed": true,
+  "why": "As a button this should name the action, not order the user to send."
+ },
+ {
+  "id": 13,
+  "final": "پاشەکەوت دەکرێت…",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 14,
+  "final": "شوێنی ئەو فرۆشیارانە بکەوە کە حەزت لێیانە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 15,
+  "final": "کۆدەکە تەنها بۆ ژمارەی مۆبایل دەنێردرێت.",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 16,
+  "final": "مۆدا و جلوبەرگ",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 17,
+  "final": "ڕوونکردنەوەیەک زیاد بکە",
+  "changed": true,
+  "why": "Use the Kurdish word for description instead of the Arabic وەسف."
+ },
+ {
+  "id": 18,
+  "final": "نەتوانرا دڵخوازەکانت بار بکرێن",
+  "changed": true,
+  "why": "Compound verb written apart, consistent with the other load message."
+ },
+ {
+  "id": 19,
+  "final": "سوپاس. پێداچوونەوە بەم پرۆفایلەدا دەکەین.",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 20,
+  "final": "کەرەستە نادیارە",
+  "changed": true,
+  "why": "Use the Kurdish word for material instead of the Arabic loan."
+ },
+ {
+  "id": 21,
+  "final": "شوقە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 22,
+  "final": "کەرەستە",
+  "changed": true,
+  "why": "Use the Kurdish word for material instead of the Arabic loan."
+ },
+ {
+  "id": 23,
+  "final": "ژمارەی مۆبایل",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 24,
+  "final": "سەیری سندووقی ئیمەیڵەکەت بکە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 25,
+  "final": "دیناری عێراقی",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 26,
+  "final": "شاڵ و ملپێچ",
+  "changed": true,
+  "why": "Cover both scarves and shawls, with the Sorani spelling شاڵ."
+ },
+ {
+  "id": 27,
+  "final": "نووسینگە",
+  "changed": true,
+  "why": "Natural Kurdish word for office."
+ },
+ {
+  "id": 28,
+  "final": "ئارەزوومەندانە — بەتاڵی بهێڵەوە بۆ تێپەڕاندن.",
+  "changed": true,
+  "why": "Correct imperative is بهێڵەوە, not بهێڵەرەوە."
+ },
+ {
+  "id": 29,
+  "final": "پەیامناردن بەردەست نییە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 30,
+  "final": "بچۆ ژوورەوە بۆ هەژمارەکەت لە hemû.",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 31,
+  "final": "ئەلیکترۆنی و ئامێری ماڵەوە",
+  "changed": true,
+  "why": "Avoid the Arabic plural ending -ات."
+ },
+ {
+  "id": 32,
+  "final": "ئاگادارکردنەوەی مۆبایل",
+  "changed": true,
+  "why": "Distinguish the push channel from notifications in general."
+ },
+ {
+  "id": 33,
+  "final": "لەم ئامێرەدا ڕێگە بە ئاگادارکردنەوەکان بدە تا ئاگاداریت پێ بگات",
+  "changed": true,
+  "why": "Removes the repetition and adds the missing locative -دا."
+ },
+ {
+  "id": 34,
+  "final": "پەیوەندی نییە. کۆدەکە نەنێردرا.",
+  "changed": true,
+  "why": "The code is a specific one, so it takes the definite form."
+ },
+ {
+  "id": 35,
+  "final": "کاڵای قەدەغەکراو دەفرۆشێت",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 36,
+  "final": "هێشتا هیچ نەفرۆشراوە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 37,
+  "final": "لابردنی بلۆک سەرکەوتوو نەبوو — دووبارە هەوڵ بدەرەوە.",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 38,
+  "final": "ڕێگە بدە بە hemû ئاگادارکردنەوە بنێرێت",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 39,
+  "final": "کەرەستەی تری خشڵ",
+  "changed": true,
+  "why": "Kurdish word for material, with تر placed so it modifies the material."
+ },
+ {
+  "id": 40,
+  "final": "نەتوانرا زیاتر بار بکرێت",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 41,
+  "final": "هەڵوەشاندنەوەی گۆڕانکاری",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 42,
+  "final": "هەموو مارکەکان",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 43,
+  "final": "نوێ بە تاگەوە",
+  "changed": true,
+  "why": "Natural Sorani for 'with' needs بە...ەوە."
+ },
+ {
+  "id": 44,
+  "final": "کەلوپەلی ماڵ، دیکۆر، ئامراز و چرا",
+  "changed": true,
+  "why": "Lighting products are چرا; ڕووناکی means light itself."
+ },
+ {
+  "id": 45,
+  "final": "هیچ نەدۆزرایەوە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 46,
+  "final": "بە Facebook بەردەوام بە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 47,
+  "final": "کڕیاران و فرۆشیاران بەم شێوەیە دەتبینن.",
+  "changed": true,
+  "why": "Both nouns should be plural in parallel."
+ },
+ {
+  "id": 48,
+  "final": "شارە نزیکەکان زیاد بکە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 49,
+  "final": "وێنەیەک بگرە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ },
+ {
+  "id": 50,
+  "final": "ئەم ڕیکلامە فرۆشراوە",
+  "changed": false,
+  "why": "Correct, natural and short."
+ }
+]

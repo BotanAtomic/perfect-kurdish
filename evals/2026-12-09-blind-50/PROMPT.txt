@@ -1,0 +1,7 @@
+You are reviewing the Sorani (Central Kurdish) interface text of hemû, a buy-and-sell classifieds app for Kurdistan (people post listings for cars, phones, homes, clothes and chat with buyers). The text sits on phone screens: buttons, labels, short messages. The tone is warm, plain and short, like a good everyday app. House rules: Kurdish words rather than Arabic loanwords where a natural Kurdish word exists; a listing/ad is «ڕیکلام»; Sorani digits (٠١٢٣٤٥٦٧٨٩) in Sorani text; keep the brand «hemû» as is.
+
+The file items.json in this folder holds 50 items: {"id", "en" (the English meaning), "text" (the current Sorani)}. For each item decide, as a careful native-level reviewer would: is the current text correct, natural and the best short wording? If yes, keep it exactly. If not, give the corrected text.
+
+Work only from your own knowledge of Sorani. Do not read any other file, do not search the web, do not use any tool except reading items.json and writing the answer.
+
+Write your answer to the file answers.json in this same folder as a JSON array of 50 objects: {"id": <id>, "final": "<the text to use: identical to the input if you keep it>", "changed": true|false, "why": "<one short English sentence>"}. Nothing else.
