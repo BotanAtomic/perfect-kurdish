@@ -24,3 +24,17 @@ Test set kept out of the index: the 300 CORDI parallel lines (English, standard,
 | Tatoeba ckb–eng | volunteer translations of everyday sentences | 12,129 pairs | CC BY 2.0 FR | downloads.tatoeba.org/exports/per_language |
 
 Many Tatoeba sentences are also Common Voice prompts, so they are in the index: benches keep only sentences absent from it. Never index these sets.
+
+## Translation memory sources (2026-12-10, in `corpora-local/downloads-2026-12-10/`, indexed only in `corpora-local/parallel.db` by `tools/parallel.py --build`)
+
+| Source tag | Origin | Licence | Pairs kept |
+|---|---|---|---|
+| tico | OPUS tico-19 (health/COVID, professional) | CC0 | 3,042 |
+| wikimedia | OPUS wikimedia v20260327 (Wikipedia Content Translation) | CC BY-SA | 23,442 |
+| ui | OPUS translatewiki v2026-07-01 + Ubuntu v14.10 | CC BY / GPL-style, see each LICENSE | 9,498 |
+| news | OPUS InterdialectCorpus v1 + Hugging Face navinaananthan/Kurdish-Sorani-Parallel-Corpus (no licence stated; local use only) | see notes | 340,592 |
+| medicine | Hugging Face DataKrd/medicine-brochures-en-sorani (latest revision per leaflet) | CC BY 4.0 | 348 |
+| opus100 | Hugging Face nazimali/kurdish-english-opus-100, Arabic-script pairs only | OPUS-100 terms | 76,666 |
+
+Filtered: Arabic-script Soranî side, Latin English side, length ratio 0.5–2.5, deduplicated, old spelling modernised for display.
+Not taken: aranemini/kuvost (gated, needs the owner's Hugging Face access request), Karzan/wmt_t2t_ckb (gated), shiima/* (back-translated, synthetic), bianet (Kurmanji).
