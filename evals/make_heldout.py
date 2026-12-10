@@ -19,7 +19,8 @@ random.seed(20261210)
 
 corr = [json.loads(l) for l in open(B + '/data/corrections.jsonl')]
 app = [json.loads(l) for l in open(B + '/data/app-sorani.jsonl')]
-earlier = {k['key'] for k in json.load(open(B + '/evals/2026-12-09-blind-50/key.json'))}
+# keys already used by an earlier test (never reuse them in a new hidden lot)
+earlier = {k for keys in json.load(open(B + '/evals/used-keys.json')).values() for k in keys}
 
 changed = [c for c in corr if c['decision'] in ('kept', 'adjusted') and c['before'] != c['final'] and c['key'] not in earlier]
 kept = [r for r in app if r['status'] == 'reviewed' and r['review']['verdict'] == 'kept as is'
