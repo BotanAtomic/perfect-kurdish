@@ -32,3 +32,16 @@ One TICO item (quoting xenophobic slurs) was dropped because the safety filter s
 | Film lines (CORDI) | 98 | **31.3** | 30.7 |
 
 Reading: a clear gain on everyday sentences (the memory holds many close native pairs), a small one on news, none on health (few health pairs in the memory) and none on film lines (300 film pairs in all; the references use one region's spoken forms such as «ئەبێ»). On film lines the agent sometimes swaps an everyday loanword people say (سەیارە، ئیش، تەجروبە) for a purist word even when the task lifts the house rules.
+
+### Lot C, agent v2 (meaning search + subtitles, TED, conversation sets; two modes)
+
+672k-pair memory (OpenSubtitles Soranî lines, TED2020, Karzan/en-ku-12k added), keyword + Gemini-embedding fusion in `parallel.py`, agent with written/dialogue modes. Scores ignore digit style.
+
+| Domain | Items | Opus alone | Agent v1 | Agent v2 |
+|---|---|---|---|---|
+| Everyday | 400 | 62.0 (57 exact) | **66.7 (79)** | 66.0 (71) |
+| News | 400 | 47.1 | 47.5 | **47.8** |
+| Health | 299 | 42.1 | 42.1 | **42.7** |
+| Film lines | 98 | 31.3 | 30.7 | **32.1** |
+
+v2 is best on three domains and now ahead of Opus alone on film lines; it lost a little on everyday sentences, where keyword Tatoeba hits were already the closest and the extra meaning/subtitle hits may crowd them out. One pass each.
