@@ -26,6 +26,14 @@ reads. `setup.sh` downloads it, checks it, unzips it and runs a smoke test; `--a
 After the corpora or indexes change, publish a new `data-<date>` release and update `RELEASE` in
 `setup.sh`.
 
+## Web UI
+
+`./studio.sh` opens the Soranî studio in the browser (http://127.0.0.1:8765): search the corpora
+by meaning or keyword, and write app text or spoken lines with their Latin reading and French
+meaning. It writes with Claude Code (Opus) by default; `HEMU_WRITER=astra ./studio.sh` uses Codex.
+It has its own retrieval and prompts: the `sorani` agent and `tools/film_pass.py` (translation
+memory, house rules, lint) are not wired into it yet.
+
 ## Sources and credits
 
 The data is built from the corpora below. All credit goes to their authors; each keeps its own
