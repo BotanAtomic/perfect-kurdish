@@ -122,14 +122,22 @@ def spoken_search(queries):
     if not client.has_key:
         raise RuntimeError('no Gemini key')
     sdb = os.path.join(sm.STUDIO, 'data', 'studio.sqlite')
+    try:  # a bench base blocks every reference line (tools/benchblock.py); absent in production
+        from benchblock import leaks
+
+        def blocked(h):
+            return h.get('collection') == 'parallel' or leaks(h.get('text'))
+    except ImportError:
+        def blocked(h):
+            return False
 
     def one(q):
         if not q:
             return []
         hits, _ = retrieval.search(sdb, q, mode='tiktok', strategy='vector',
                                    embed_query=client.embed_query, limit=30)
-        return [' / '.join((h.get('text') or '').split('\n'))[:200]
-                for h in hits if h.get('collection') in sm.SPOKEN][:4]
+        return [' / '.join((h.get('text') or '').split('\n'))[:200] for h in hits
+                if h.get('collection') in sm.SPOKEN and not blocked(h)][:4]
     with ThreadPoolExecutor(6) as ex:
         return list(ex.map(one, queries))
 
@@ -144,7 +152,11 @@ def retrieve(task, use_meaning=True):
     queries = [it.get('en') or it.get('fr') or '' for it in items]
     idx, vecs = pm.meaning_index(queries, use_meaning)
     degraded |= use_meaning and idx is None
-    tm = [pm.search(db, q, 4, None, frozenset(), idx, v) if q else [] for q, v in zip(queries, vecs)]
+    excl = set()  # a bench base hides its reference sentences (tools/.parallel-exclude.json)
+    if os.path.exists(pm.EXCL_FILE):
+        for s in json.load(open(pm.EXCL_FILE)):
+            excl.update((pm.key(s), pm.norm(s)))
+    tm = [pm.search(db, q, 4, None, frozenset(excl), idx, v) if q else [] for q, v in zip(queries, vecs)]
     written = [''] * len(items)
     if mode == 'written':
         import dossier
