@@ -11,17 +11,46 @@ git clone git@github.com:BotanAtomic/perfect-kurdish.git ~/dev/perfect-kurdish
 cd ~/dev/perfect-kurdish && ./setup.sh --agent
 ```
 
-Git holds the code, rules and small data. The large data (about 4.5 GB to download, 10 GB
-unzipped) is attached to the `data-2026-12-11` GitHub release: `corpora-local` and the Soranî
-studio index that `tools/semantic.py` reads. `setup.sh` downloads it, checks it, unzips it and runs
-a smoke test; `--agent` links `agents/sorani.md` into `~/.claude/agents/`. Meaning search also
-needs a Gemini key (`GEMINI_API_KEY`); set `HEMU_SORANI_STUDIO` when the studio index is not at
-its default path.
+Git holds the code, rules and small data. The large data (about 5.8 GB to download, 14 GB
+unzipped) is attached to the `data-2026-12-11` GitHub release: `corpora-local` (indexes, the
+downloaded sources and the source catalogue) and the Soranî studio index that `tools/semantic.py`
+reads. `setup.sh` downloads it, checks it, unzips it and runs a smoke test; `--agent` links
+`agents/sorani.md` into `~/.claude/agents/`. Meaning search also needs a Gemini key
+(`GEMINI_API_KEY`); set `HEMU_SORANI_STUDIO` when the studio index is not at its default path.
+After the corpora or indexes change, publish a new `data-<date>` release and update `RELEASE` in
+`setup.sh`.
 
-The public data leaves out the sources that may not be redistributed (OpenSubtitles, TED2020,
-the news pairs, OPUS-100) and hemû's own strings and notes: see `DATA-LICENCES.md`. It is built
-from the local data by `tools/make_public_data.py`; publish a new `data-<date>` release and update
-`RELEASE` in `setup.sh` after the corpora or indexes change.
+## Sources and credits
+
+The data is built from the corpora below. All credit goes to their authors; each keeps its own
+licence and terms (ShareAlike sources stay under their licence). Please cite the originals.
+Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the `url` and
+`license` columns of `Hemu-Sorani/data/studio.sqlite` and `Hemu-Sorani/SOURCES.txt`.
+
+| Source | Used for | Licence / terms | Original |
+|---|---|---|---|
+| CORDI (Ahmadi, Jaff, Alam, Anastasopoulos 2024) | film dialogue, parallel dialect lines | CC BY-SA 4.0 | https://github.com/sinaahmadi/CORDI · https://aclanthology.org/2024.lrec-main.877/ |
+| Zainab Sorani Kurdish Speech Corpus (Ageed, Ahmed) | podcasts and TV speech | CC BY 4.0 | https://doi.org/10.17632/75vzr9vpg4.1 |
+| KurdishCorpus-clean (kurdish-tech), Soranî part | web, Wikipedia, Wiktionary, VOA | ODC-BY / CC BY-SA / CC0 per row | https://huggingface.co/datasets/kurdish-tech/KurdishCorpus-clean |
+| Mozilla Common Voice (ckb) | read sentences | CC0 | https://commonvoice.mozilla.org/ckb/datasets |
+| Storybooks Canada (CC BY stories) | simple stories | CC BY 3.0 / 4.0 | https://www.storybookscanada.ca/ |
+| KurdNet (Aliabadi, Ahmadi, Salavati, Esmaili 2014) | lexicon | CC BY-SA 4.0 | https://github.com/sinaahmadi/kurdnet |
+| UniMorph ckb (Ahmadi, Mahmudi) | inflection | CC BY-SA 3.0 | https://github.com/unimorph/ckb |
+| Darbest (Abdullah, Nabi) | annotated grammar sentences | CC BY 4.0 | https://data.mendeley.com/datasets/msy32gzj9j/1 |
+| BivalTyp, Kurdish Sorani (Amadeh 2023) | valency patterns | CC0 1.0 | https://www.bivaltyp.info/languages/descriptions/Kurdish_Sorani.html |
+| FLORES-200 | parallel (news, encyclopedia) | CC BY-SA 4.0 | https://github.com/facebookresearch/flores |
+| Tatoeba | parallel (everyday sentences) | CC BY 2.0 FR | https://tatoeba.org/ |
+| TICO-19 (OPUS) | parallel (health) | CC0 | https://opus.nlpl.eu/legacy/tico-19.php |
+| Wikimedia (OPUS) | parallel (Wikipedia translations) | CC BY-SA | https://opus.nlpl.eu/legacy/wikimedia.php |
+| translatewiki.net and Ubuntu (OPUS) | parallel (software interfaces) | per project | https://opus.nlpl.eu/legacy/translatewiki.php · https://opus.nlpl.eu/legacy/Ubuntu.php |
+| InterdialectCorpus (OPUS) | parallel (news) | per source | https://opus.nlpl.eu/legacy/InterdialectCorpus.php |
+| Kurdish-Sorani-Parallel-Corpus (navinaananthan) | parallel (news) | as published | https://huggingface.co/datasets/navinaananthan/Kurdish-Sorani-Parallel-Corpus |
+| OPUS-100, Kurdish–English (nazimali) | parallel | OPUS-100 terms | https://huggingface.co/datasets/nazimali/kurdish-english-opus-100 |
+| medicine-brochures-en-sorani (DataKrd) | parallel (medicine leaflets) | CC BY 4.0 | https://huggingface.co/datasets/DataKrd/medicine-brochures-en-sorani |
+| en-ku-12k (Karzan) | parallel (short conversation) | Apache 2.0 | https://huggingface.co/datasets/Karzan/en-ku-12k |
+| OpenSubtitles v2024 (OPUS) | parallel (film subtitles) | OpenSubtitles terms | https://opus.nlpl.eu/legacy/OpenSubtitles.php |
+| TED2020 (OPUS) | parallel (talks) | TED terms (CC BY-NC-ND) | https://opus.nlpl.eu/legacy/TED2020.php |
+| Reference grammars (Thackston; McCarus) | rules in `grammar/`, summarised in our own words | — | W. M. Thackston, *Sorani Kurdish: A Reference Grammar*; E. N. McCarus, *A Kurdish Grammar* |
 
 ## Studio film pass
 

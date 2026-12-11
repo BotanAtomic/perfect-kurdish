@@ -1,12 +1,12 @@
 #!/bin/zsh
 # Set up the Kurdish base after `git clone`: downloads the data that is not in git
-# (corpora-local, about 10 GB unzipped, and the Soranî studio index) from this repository's
-# GitHub release, checks it, unzips it, and runs a smoke test. Licences: DATA-LICENCES.md.
+# (corpora-local, about 14 GB unzipped, and the Soranî studio index) from this repository's
+# GitHub release, checks it, unzips it, and runs a smoke test. Credits: README.md.
 #
 #   ./setup.sh                 data into ./corpora-local and ../Hemu-Sorani
 #   ./setup.sh --agent         also link agents/sorani.md into ~/.claude/agents/ (Claude Code)
 #
-# Needs: about 25 GB free disk during setup, curl, python3, unzip. Meaning search also needs
+# Needs: about 30 GB free disk during setup, curl, python3, unzip. Meaning search also needs
 # a Gemini key (GEMINI_API_KEY, or ~/dev/hemu/mobile/ai-tools/gemini.env).
 set -euo pipefail
 RELEASE=${HEMU_KURDISH_DATA:-https://github.com/BotanAtomic/perfect-kurdish/releases/download/data-2026-12-11}
@@ -15,7 +15,7 @@ STUDIO=${HEMU_SORANI_STUDIO:-${ROOT:h}/Hemu-Sorani}
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-echo "Downloading data from $RELEASE (about 4.5 GB)"
+echo "Downloading data from $RELEASE (about 5.8 GB)"
 curl -fsSL "$RELEASE/SHA256SUMS" -o "$TMP/SHA256SUMS"
 for f in $(awk '{print $2}' "$TMP/SHA256SUMS"); do
   echo "  $f"; curl -fL --retry 3 -C - "$RELEASE/$f" -o "$TMP/$f"
