@@ -16,8 +16,16 @@ STUDIO=${HEMU_SORANI_STUDIO:-${ROOT:h}/Hemu-Sorani}
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
+ACCESS_HELP="The data is in a private Google Cloud bucket ($BUCKET).
+Ask Botan (contact@botan.dev) for read access, giving the Google account you use with gcloud,
+then sign in with: gcloud auth login"
+if ! command -v gcloud >/dev/null; then
+  echo "gcloud is not installed (https://cloud.google.com/sdk/docs/install)."; echo "$ACCESS_HELP"; exit 1
+fi
 echo "Downloading data from $BUCKET"
-gcloud storage cp "$BUCKET/*" "$TMP/"
+if ! gcloud storage cp "$BUCKET/*" "$TMP/"; then
+  echo; echo "Download failed: no access to the bucket, or not signed in."; echo "$ACCESS_HELP"; exit 1
+fi
 (cd "$TMP" && shasum -a 256 -c SHA256SUMS)
 
 echo "Unzipping corpora-local into $ROOT"

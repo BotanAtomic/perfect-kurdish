@@ -14,7 +14,8 @@ cd ~/dev/perfect-kurdish && ./setup.sh --agent
 Git holds the code, rules and small data. The large data is in the private bucket
 `gs://hemu-fd2f4-kurdish-base/data/` (GCP project `hemu-fd2f4`): `corpora-local` (about 14 GB
 unzipped) and the Soranî studio index that `tools/semantic.py` reads. `setup.sh` downloads it with
-gcloud, checks it, unzips it and runs a smoke test; `--agent` links `agents/sorani.md` into
+gcloud, checks it, unzips it and runs a smoke test (access to the bucket is granted per Google
+account: ask Botan, contact@botan.dev); `--agent` links `agents/sorani.md` into
 `~/.claude/agents/`. Meaning search also needs a Gemini key (`GEMINI_API_KEY`); set
 `HEMU_SORANI_STUDIO` when the studio index is not at its default path. Re-upload the zips (and
 `SHA256SUMS`) after the corpora or indexes change.
