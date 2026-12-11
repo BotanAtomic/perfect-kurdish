@@ -45,3 +45,15 @@ Reading: a clear gain on everyday sentences (the memory holds many close native 
 | Film lines | 98 | 31.3 | 30.7 | **32.1** |
 
 v2 is best on three domains and now ahead of Opus alone on film lines; it lost a little on everyday sentences, where keyword Tatoeba hits were already the closest and the extra meaning/subtitle hits may crowd them out. One pass each.
+
+### Fable 5.2 alone (2026-12-11, chunks tatoeba-01, cordi-01, flores-01 of lot C)
+
+Scored on the same items as the other runs (`score_lot.py lot-c opus agent agent2 fable`).
+
+| Chunk | Opus alone | Fable alone | Agent v1 | Agent v2 |
+|---|---|---|---|---|
+| Everyday (100) | 64.3 (15 exact) | 64.0 (17) | 68.2 (15) | **68.5** (16) |
+| Film lines (98) | 31.3 | 31.8 | 30.7 | **32.1** |
+| News (100) | 47.0 | 46.3 | **48.6** | 47.9 |
+
+Fable alone is level with Opus alone (within ±0.7); the base, not the base model, makes the difference. Keep the agent on Opus.
