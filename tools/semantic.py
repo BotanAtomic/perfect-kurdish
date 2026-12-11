@@ -12,7 +12,7 @@ hemu = the app's own strings.
 """
 import argparse, os, sys
 
-STUDIO = os.path.expanduser(
+STUDIO = os.path.expanduser(os.environ.get('HEMU_SORANI_STUDIO') or
     '~/Documents/Codex/2026-12-09/trouve-moi-tous-les-documents-qui/outputs/Hemu-Sorani')
 SPOKEN = {'cinema', 'speech', 'parallel'}
 APP = {'hemu', 'notes'}

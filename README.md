@@ -4,6 +4,15 @@ Goal (owner, 2026-12-09): a repository that lets an LLM write excellent **spoken
 for hemû without an outside reviewer. Kurmancî comes second.
 Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish text.
 
+## Install on another machine
+
+The base has no git remote. A copy lives in the private bucket `gs://hemu-fd2f4-kurdish-base/latest/`
+(GCP project `hemu-fd2f4`): a git bundle of this repository, `corpora-local` (about 14 GB unzipped)
+and the Soranî studio index that `tools/semantic.py` reads. Run `tools/setup_base.sh [target-dir]`
+with gcloud signed in. Meaning search also needs a Gemini key (`GEMINI_API_KEY`); set
+`HEMU_SORANI_STUDIO` when the studio index is not at its default path. Refresh the bucket after
+the corpora or indexes change.
+
 ## Before writing any Soranî text
 
 1. Read `sources/owner-rules-2026-11.md` (owner decisions) and the glossary in

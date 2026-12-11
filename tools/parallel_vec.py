@@ -13,7 +13,8 @@ import array, ctypes, ctypes.util, heapq, json, mmap, os, sqlite3, sys, threadin
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norm import corpora_dir  # noqa: E402
 
-STUDIO = os.path.expanduser('~/Documents/Codex/2026-12-09/trouve-moi-tous-les-documents-qui/outputs/Hemu-Sorani')
+STUDIO = os.path.expanduser(os.environ.get('HEMU_SORANI_STUDIO') or
+    '~/Documents/Codex/2026-12-09/trouve-moi-tous-les-documents-qui/outputs/Hemu-Sorani')
 DB = corpora_dir() + '/parallel.db'
 VEC = corpora_dir() + '/parallel-vec.f32'
 DIMS = 768
