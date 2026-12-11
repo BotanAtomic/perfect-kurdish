@@ -5,6 +5,8 @@
 #
 #   ./setup.sh                 data into ./corpora-local and ../Hemu-Sorani
 #   ./setup.sh --agent         also link agents/sorani.md into ~/.claude/agents/ (Claude Code)
+#   ./setup.sh --mcp           also register the MCP server "sorani" (Claude Code; prints the Codex lines)
+#   ./setup.sh --no-data --mcp only register (data already installed)
 #
 # Needs: about 30 GB free disk during setup, curl, python3, unzip. Meaning search also needs
 # a Gemini key (GEMINI_API_KEY, or ~/dev/hemu/mobile/ai-tools/gemini.env).
@@ -15,6 +17,7 @@ STUDIO=${HEMU_SORANI_STUDIO:-${ROOT:h}/Hemu-Sorani}
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
+if [[ " $* " != *" --no-data "* ]]; then
 echo "Downloading data from $RELEASE (about 5.8 GB)"
 curl -fsSL "$RELEASE/SHA256SUMS" -o "$TMP/SHA256SUMS"
 for f in $(awk '{print $2}' "$TMP/SHA256SUMS"); do
@@ -30,8 +33,17 @@ echo "Unzipping the Soranî studio index into ${STUDIO:h}"
 mkdir -p "${STUDIO:h}"
 unzip -q -o "$TMP/hemu-sorani-studio.zip" -d "${STUDIO:h}"
 [[ ${STUDIO:t} == Hemu-Sorani ]] || mv "${STUDIO:h}/Hemu-Sorani" "$STUDIO"
+fi
 
-if [[ ${1:-} == --agent ]]; then
+if [[ " $* " == *" --mcp "* ]]; then
+  if command -v claude >/dev/null; then
+    claude mcp add --scope user sorani -- python3 -I "$ROOT/tools/mcp_server.py" && echo "Registered MCP server sorani in Claude Code"
+  fi
+  echo "For Codex, add to ~/.codex/config.toml:"
+  echo "  [mcp_servers.sorani]"; echo "  command = \"python3\""; echo "  args = [\"-I\", \"$ROOT/tools/mcp_server.py\"]"
+fi
+
+if [[ " $* " == *" --agent "* ]]; then
   mkdir -p ~/.claude/agents
   ln -sf "$ROOT/agents/sorani.md" ~/.claude/agents/sorani.md
   echo "Linked the sorani agent into ~/.claude/agents"

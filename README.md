@@ -66,6 +66,18 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 | TED2020 (OPUS) | parallel (talks) | TED terms (CC BY-NC-ND) | https://opus.nlpl.eu/legacy/TED2020.php |
 | Reference grammars (Thackston; McCarus) | rules in `grammar/`, summarised in our own words | — | W. M. Thackston, *Sorani Kurdish: A Reference Grammar*; E. N. McCarus, *A Kurdish Grammar* |
 
+## The engine, for agents and tools
+
+`tools/engine.py` is the single way to write or review Soranî with the whole base: retrieval
+without a model (translation memory, reviewed app strings and reviewer corrections in written mode,
+real spoken lines by meaning in dialogue mode), one call per 25 items to the chosen LLM
+(`--engine claude`, default, Opus; or `--engine codex`), lint, and one repair call when lint flags
+something. JSON in and out; the task format is at the top of the file.
+
+Other agents use it through the MCP server `tools/mcp_server.py` (stdio, no network port), with
+three tools: `sorani_write`, `sorani_review`, `sorani_search`. `./setup.sh --no-data --mcp`
+registers it in Claude Code and prints the lines for Codex.
+
 ## Studio film pass
 
 `python3 -I tools/film_pass.py < batch.json` writes or corrects the spoken lines of one film:
