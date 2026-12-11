@@ -6,12 +6,26 @@ Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish te
 
 ## Install on another machine
 
-The base has no git remote. A copy lives in the private bucket `gs://hemu-fd2f4-kurdish-base/latest/`
-(GCP project `hemu-fd2f4`): a git bundle of this repository, `corpora-local` (about 14 GB unzipped)
-and the Soranî studio index that `tools/semantic.py` reads. Run `tools/setup_base.sh [target-dir]`
-with gcloud signed in. Meaning search also needs a Gemini key (`GEMINI_API_KEY`); set
-`HEMU_SORANI_STUDIO` when the studio index is not at its default path. Refresh the bucket after
-the corpora or indexes change.
+```
+git clone git@github.com:BotanAtomic/perfect-kurdish.git ~/dev/perfect-kurdish
+cd ~/dev/perfect-kurdish && ./setup.sh --agent
+```
+
+Git holds the code, rules and small data. The large data is in the private bucket
+`gs://hemu-fd2f4-kurdish-base/data/` (GCP project `hemu-fd2f4`): `corpora-local` (about 14 GB
+unzipped) and the Soranî studio index that `tools/semantic.py` reads. `setup.sh` downloads it with
+gcloud, checks it, unzips it and runs a smoke test; `--agent` links `agents/sorani.md` into
+`~/.claude/agents/`. Meaning search also needs a Gemini key (`GEMINI_API_KEY`); set
+`HEMU_SORANI_STUDIO` when the studio index is not at its default path. Re-upload the zips (and
+`SHA256SUMS`) after the corpora or indexes change.
+
+## Studio film pass
+
+`python3 -I tools/film_pass.py < batch.json` writes or corrects the spoken lines of one film:
+retrieval without a model, one Opus call with no tools, lint, and one repair call only when lint
+flags a line. Input and output are documented at the top of the file. It exits with code 3 and
+`{"status": "base_missing"}` when the data is not installed, so the studio keeps its draft.
+Measured on three 14–18-line ad films (2026-12-11): 37–55 s and about $0.30 per film.
 
 ## Before writing any Soranî text
 
