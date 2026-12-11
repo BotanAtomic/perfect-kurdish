@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Soranî pass for studio films: writes or corrects the spoken lines of one film.
 
-  python3 -I tools/film_pass.py [--model opus] [--effort <e>] [--no-meaning] < batch.json > result.json
+  python3 -I tools/film_pass.py [--engine claude|codex] [--model <m>] [--effort <e>] [--no-meaning] \
+      < batch.json > result.json
+
+Engines (or FILM_PASS_ENGINE): claude (default; Claude Code CLI, model opus) or codex (Codex CLI,
+model gpt-6.1-sol, reasoning effort ultra unless --effort is given). Measured on Soranî: Opus.
 
 Input (stdin):
   {"film": "<id>", "premise": "<one or two sentences>",
@@ -135,7 +139,9 @@ def retrieve(lines, use_meaning):
     return '\n'.join(parts), degraded
 
 
-def call_model(system, user, model, effort):
+def call_model(system, user, engine, model, effort):
+    if engine == 'codex':
+        return call_codex(system, user, model, effort)
     cmd = ['claude', '-p', '--model', model, '--output-format', 'json',
            '--json-schema', json.dumps(SCHEMA), '--tools', '', '--restricted',
            '--strict-mcp-config', '--system-prompt', system]
@@ -149,6 +155,22 @@ def call_model(system, user, model, effort):
     if data is None:
         data = json.loads(env.get('result') or '{}')
     return data, env.get('usage') or {}, env.get('total_cost_usd')
+
+
+def call_codex(system, user, model, effort):
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        schema, last = os.path.join(tmp, 'schema.json'), os.path.join(tmp, 'last.json')
+        json.dump(SCHEMA, open(schema, 'w'))
+        cmd = ['codex', 'exec', '-m', model or 'gpt-6.1-sol',
+               '-c', f'model_reasoning_effort="{effort or "ultra"}"',
+               '--output-schema', schema, '-o', last, '--sandbox', 'read-only',
+               '--skip-git-repo-check', '--ephemeral', '-']
+        prompt = '# Instructions\n' + system + '\n\n# Task input\n' + user
+        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=BASE, timeout=1800)
+        if r.returncode != 0 or not os.path.exists(last):
+            raise RuntimeError(f'codex exited {r.returncode}: {r.stderr.strip()[-300:]}')
+        return json.load(open(last, encoding='utf-8')), {}, None
 
 
 def check(lines, result):
@@ -167,7 +189,8 @@ def check(lines, result):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--model', default='opus')
+    ap.add_argument('--engine', choices=('claude', 'codex'), default=os.environ.get('FILM_PASS_ENGINE') or 'claude')
+    ap.add_argument('--model')
     ap.add_argument('--effort', default=os.environ.get('FILM_PASS_EFFORT'))
     ap.add_argument('--no-meaning', action='store_true')
     a = ap.parse_args()
@@ -192,7 +215,8 @@ def main():
                                           'screen': batch.get('screen') or []}, ensure_ascii=False)
                 + '\n\n# Lines\n' + json.dumps(lines, ensure_ascii=False, indent=1)
                 + '\n\n# Retrieval per line (native translations and real spoken lines)\n' + dossier)
-        result, usage, cost = call_model(system, user, a.model, a.effort)
+        model = a.model or ('opus' if a.engine == 'claude' else 'gpt-6.1-sol')
+        result, usage, cost = call_model(system, user, a.engine, model, a.effort)
         by, missing, flags = check(lines, result)
         calls = 1
         if missing or flags:
@@ -200,7 +224,7 @@ def main():
                    + '\n\n# Problems\n' + json.dumps({'missing_keys': missing, 'lint_flags': flags}, ensure_ascii=False)
                    + '\n\nReturn the full corrected answer for all lines. Fix each lint flag, or keep the line '
                      'when the flag is a loanword people really say (dialogue mode) and say so in why.')
-            result, usage2, cost2 = call_model(system, user + fix, a.model, a.effort)
+            result, usage2, cost2 = call_model(system, user + fix, a.engine, model, a.effort)
             calls = 2
             cost = (cost or 0) + (cost2 or 0)
             by, missing, flags = check(lines, result)
@@ -216,7 +240,7 @@ def main():
                 x['caption'] = None
             x['lint'] = flags.get(ln['key'], [])
             rows.append(x)
-        out({'status': 'ok', 'degraded': degraded, 'lines': rows, 'model': a.model, 'calls': calls,
+        out({'status': 'ok', 'degraded': degraded, 'lines': rows, 'engine': a.engine, 'model': model, 'calls': calls,
              'seconds': round(time.time() - t0, 1), 'cost_usd': cost})
     except Exception as e:
         out({'status': 'error', 'reason': f'{type(e).__name__}: {e}'}, 1)

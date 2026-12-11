@@ -11,6 +11,12 @@ git clone git@github.com:BotanAtomic/perfect-kurdish.git ~/dev/perfect-kurdish
 cd ~/dev/perfect-kurdish && ./setup.sh --agent
 ```
 
+Requirements: a Mac (meaning search over the translation memory uses Apple's Accelerate; other
+systems fall back to keyword search), about 30 GB free disk during setup, and an LLM CLI: Claude
+Code (`claude`, Opus) or Codex (`codex`). A Gemini API key (`GEMINI_API_KEY`) is recommended for
+meaning search; without it, search is by keyword only. With Claude Code, `--agent` installs the
+`sorani` agent; Codex reads `AGENTS.md` in this folder. Quality was measured with Opus only.
+
 Git holds the code, rules and small data. The large data (about 5.8 GB to download, 14 GB
 unzipped) is attached to the `data-2026-12-11` GitHub release: `corpora-local` (indexes, the
 downloaded sources and the source catalogue) and the Soranî studio index that `tools/semantic.py`
@@ -55,10 +61,10 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 ## Studio film pass
 
 `python3 -I tools/film_pass.py < batch.json` writes or corrects the spoken lines of one film:
-retrieval without a model, one Opus call with no tools, lint, and one repair call only when lint
+retrieval without a model, one call to the chosen engine with no tools (`--engine claude`, default, Opus; or `--engine codex`, gpt-6.1-sol), lint, and one repair call only when lint
 flags a line. Input and output are documented at the top of the file. It exits with code 3 and
 `{"status": "base_missing"}` when the data is not installed, so the studio keeps its draft.
-Measured on three 14–18-line ad films (2026-12-11): 37–55 s and about $0.30 per film.
+Measured on three 14–18-line ad films (2026-12-11): Opus 37–55 s and about $0.30 per film, and it caught the one real meaning error (film 2 s10); Codex gpt-6.1-sol 85 s on film 2 and missed it.
 
 ## Before writing any Soranî text
 
