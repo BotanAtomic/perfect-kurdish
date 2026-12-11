@@ -1,35 +1,31 @@
 #!/bin/zsh
 # Set up the Kurdish base after `git clone`: downloads the data that is not in git
-# (corpora-local, about 14 GB unzipped, and the Soranî studio index) from the private
-# bucket, checks it, unzips it, and runs a smoke test.
+# (corpora-local, about 10 GB unzipped, and the Soranî studio index) from this repository's
+# GitHub release, checks it, unzips it, and runs a smoke test. Licences: DATA-LICENCES.md.
 #
 #   ./setup.sh                 data into ./corpora-local and ../Hemu-Sorani
 #   ./setup.sh --agent         also link agents/sorani.md into ~/.claude/agents/ (Claude Code)
 #
-# Needs: gcloud signed in with an account that can read gs://hemu-fd2f4-kurdish-base,
-# about 30 GB free disk during setup, python3, unzip. Meaning search also needs a Gemini key
-# (GEMINI_API_KEY, or ~/dev/hemu/mobile/ai-tools/gemini.env).
+# Needs: about 25 GB free disk during setup, curl, python3, unzip. Meaning search also needs
+# a Gemini key (GEMINI_API_KEY, or ~/dev/hemu/mobile/ai-tools/gemini.env).
 set -euo pipefail
-BUCKET=gs://hemu-fd2f4-kurdish-base/data
+RELEASE=${HEMU_KURDISH_DATA:-https://github.com/BotanAtomic/perfect-kurdish/releases/download/data-2026-12-11}
 ROOT=${0:A:h}
 STUDIO=${HEMU_SORANI_STUDIO:-${ROOT:h}/Hemu-Sorani}
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-ACCESS_HELP="The data is in a private Google Cloud bucket ($BUCKET).
-Ask Botan (contact@botan.dev) for read access, giving the Google account you use with gcloud,
-then sign in with: gcloud auth login"
-if ! command -v gcloud >/dev/null; then
-  echo "gcloud is not installed (https://cloud.google.com/sdk/docs/install)."; echo "$ACCESS_HELP"; exit 1
-fi
-echo "Downloading data from $BUCKET"
-if ! gcloud storage cp "$BUCKET/*" "$TMP/"; then
-  echo; echo "Download failed: no access to the bucket, or not signed in."; echo "$ACCESS_HELP"; exit 1
-fi
+echo "Downloading data from $RELEASE (about 4.5 GB)"
+curl -fsSL "$RELEASE/SHA256SUMS" -o "$TMP/SHA256SUMS"
+for f in $(awk '{print $2}' "$TMP/SHA256SUMS"); do
+  echo "  $f"; curl -fL --retry 3 -C - "$RELEASE/$f" -o "$TMP/$f"
+done
 (cd "$TMP" && shasum -a 256 -c SHA256SUMS)
+cat "$TMP"/corpora-local.zip.part-* > "$TMP/corpora-local.zip"
+cat "$TMP"/hemu-sorani-studio.zip.part-* > "$TMP/hemu-sorani-studio.zip"
 
 echo "Unzipping corpora-local into $ROOT"
-unzip -q -o "$TMP/perfect-kurdish-corpora-local.zip" -d "$ROOT"
+unzip -q -o "$TMP/corpora-local.zip" -d "$ROOT"
 echo "Unzipping the Soranî studio index into ${STUDIO:h}"
 mkdir -p "${STUDIO:h}"
 unzip -q -o "$TMP/hemu-sorani-studio.zip" -d "${STUDIO:h}"
