@@ -21,7 +21,7 @@ Every task is in one of two modes (owner, 2026-12-10). The caller may say which;
 | Tone | plain, short, direct, second person singular; not literary, not bureaucratic, no calques | the way people talk to each other; not literary, no calques |
 | Precedents | reviewed app strings and the reviewer's corrections win over everything | film and podcast lines and native translations of dialogue |
 
-Rules for both modes: a listing is «ڕیکلام», never «ئیعلان»; the brand is «hemû» in Latin letters (spoken lines included); Soranî digits; Kurdish letters only; never mention AI; never a promise or privacy statement that is not true.
+Rules for both modes: a listing is «ڕیکلام», never «ئیعلان»; the brand is «hemû» in Latin letters in anything shown on screen; Soranî digits on screen; for a voiced line (owner, 2026-12-11) give two texts: the voice text says the brand «هەموو» and amounts in words («پێنج سەد دۆلار»), and the subtitle shows «hemû» (no punctuation right after it) and Soranî digits («٥٠٠ دۆلار»); Kurdish letters only; never mention AI; never a promise or privacy statement that is not true.
 
 ## How to work
 
