@@ -46,6 +46,7 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 | CORDI (Ahmadi, Jaff, Alam, Anastasopoulos 2024) | film dialogue, parallel dialect lines | CC BY-SA 4.0 | https://github.com/sinaahmadi/CORDI · https://aclanthology.org/2024.lrec-main.877/ |
 | Zainab Sorani Kurdish Speech Corpus (Ageed, Ahmed) | podcasts and TV speech | CC BY 4.0 | https://doi.org/10.17632/75vzr9vpg4.1 |
 | KurdishCorpus-clean (kurdish-tech), Soranî part | web, Wikipedia, Wiktionary, VOA | ODC-BY / CC BY-SA / CC0 per row | https://huggingface.co/datasets/kurdish-tech/KurdishCorpus-clean |
+| Kurdish Sorani Text Corpus, UKH / Kurdish Academy (Rashid, Kakl, Abdulla, Fattah, Fahmi, Mahmood, Hussein, Ahmad), version 1 | books in 15 domains | CC BY 4.0 | https://data.mendeley.com/datasets/wgp928kh4z/1 |
 | Mozilla Common Voice (ckb) | read sentences | CC0 | https://commonvoice.mozilla.org/ckb/datasets |
 | Storybooks Canada (CC BY stories) | simple stories | CC BY 3.0 / 4.0 | https://www.storybookscanada.ca/ |
 | KurdNet (Aliabadi, Ahmadi, Salavati, Esmaili 2014) | lexicon | CC BY-SA 4.0 | https://github.com/sinaahmadi/kurdnet |

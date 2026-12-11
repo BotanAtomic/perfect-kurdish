@@ -11,13 +11,13 @@ containing one of them are left out.
 """
 import json, os, re, sqlite3, sys
 
-CAT = HOME + '/catalogue-2026-12-09'
-DB = HOME + '/sorani.db'
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norm import norm, corpora_dir  # noqa: E402
 
 HOME = corpora_dir()
+CAT = HOME + '/catalogue-2026-12-09'
+DB = HOME + '/sorani.db'
 
 
 def cordi_test_lines():

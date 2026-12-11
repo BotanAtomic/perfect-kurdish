@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """The Soranî engine: one entry point for writing and reviewing Soranî with the whole base.
 
-  python3 -I tools/engine.py [--engine claude|codex] [--model m] [--effort e] < task.json > result.json
+  python3 -I tools/engine.py [--engine claude|codex] [--method agent|fast] [--model m] [--effort e] \
+      < task.json > result.json
+
+Methods: agent (default, best measured quality): the LLM works as the `sorani` agent, running the
+base's search tools itself (read-only), per batch of up to 50 items. fast: retrieval runs first
+without a model, then one call with no tools per 25 items (cheaper, measured worse:
+evals/translation-benches-2026-12-10-results.md).
 
 Task (stdin, JSON):
   {"op": "write" | "review",
@@ -22,7 +28,7 @@ Result (stdout): {"status": "ok", "degraded": bool, "items": [{"key", "ckb", "sa
 
 Exit codes: 0 ok; 3 {"status": "base_missing"} (data not installed: keep your text); 1 error.
 
-Steps: retrieval without a model (translation memory, plus reviewed app strings and the reviewer's
+Fast method steps: retrieval without a model (translation memory, plus reviewed app strings and the reviewer's
 corrections in written mode, plus real spoken lines by meaning in dialogue mode); one call to the
 engine with no tools, per batch of up to 25 items (batches run in parallel); lint; one repair call
 for a batch only when lint flags something. Library use: run_task(task, engine=..., ...).
@@ -181,6 +187,80 @@ def retrieve(task, use_meaning=True):
     return parts, degraded
 
 
+AGENT_NOTE = """You are running headless as the Soranî engine, in agent mode. Work as the agent above:
+read the rule files once, run the base's search tools yourself from this folder (python3 -I
+tools/...; only these commands are allowed), for the whole batch at once where the tool takes a
+batch file. The items are also saved as {items} ([{{"id", "en"}}], for parallel.py --batch and
+dossier.py). Then answer in the required JSON only."""
+
+
+def agent_system(task, items_path):
+    text = open(os.path.join(BASE, 'agents', 'sorani.md'), encoding='utf-8').read()
+    body = text.split('---', 2)[2] if text.startswith('---') else text
+    mode, op = task.get('mode', 'written'), task.get('op', 'write')
+    this = COMMON.format(mode=mode, op=op, say_rule=SAY_ON if task.get('voice') else SAY_OFF)
+    this = this.replace('inside one model call with no tools: the base\'s\nretrieval was already run for each item and is given in the input. Ignore the agent instructions\nabout running tools.', 'in agent mode.')
+    this += '\n' + (REVIEW if op == 'review' else WRITE)
+    if mode == 'dialogue':
+        this += '\n' + DIALOGUE
+    return body + '\n\n# This call\n' + AGENT_NOTE.format(items=items_path) + '\n\n' + this
+
+
+def call_claude_agent(system, user, model, effort, workdir):
+    cmd = ['claude', '-p', '--model', model, '--output-format', 'json', '--json-schema', json.dumps(SCHEMA),
+           '--tools', 'Read,Bash', '--allowedTools', 'Bash(python3 -I tools/*)', 'Read',
+           '--restricted', '--strict-mcp-config', '--add-dir', workdir, '--system-prompt', system]
+    if effort:
+        cmd += ['--effort', effort]
+    r = subprocess.run(cmd, input=user, capture_output=True, text=True, cwd=BASE, timeout=3600)
+    if r.returncode != 0:
+        raise RuntimeError(f'claude exited {r.returncode}: {r.stderr.strip()[-300:]}')
+    env = json.loads(r.stdout)
+    data = env.get('structured_output')
+    if data is None:
+        data = json.loads(env.get('result') or '{}')
+    return data, env.get('total_cost_usd')
+
+
+def call_codex_agent(system, user, model, effort, workdir):
+    schema, last = os.path.join(workdir, 'schema.json'), os.path.join(workdir, 'last.json')
+    json.dump(SCHEMA, open(schema, 'w'))
+    cmd = ['codex', 'exec', '-m', model, '-c', f'model_reasoning_effort="{effort or "ultra"}"',
+           '--output-schema', schema, '-o', last, '--sandbox', 'read-only',
+           '--skip-git-repo-check', '--ephemeral', '-']
+    r = subprocess.run(cmd, input='# Instructions\n' + system + '\n\n# Task input\n' + user,
+                       capture_output=True, text=True, cwd=BASE, timeout=3600)
+    if r.returncode != 0 or not os.path.exists(last):
+        raise RuntimeError(f'codex exited {r.returncode}: {r.stderr.strip()[-300:]}')
+    return json.load(open(last, encoding='utf-8')), None
+
+
+def run_agent_batch(task, header, items, engine, model, effort):
+    with tempfile.TemporaryDirectory(prefix='sorani-') as tmp:
+        path = os.path.join(tmp, 'items.json')
+        json.dump([{'id': it['key'], 'en': it.get('en') or it.get('fr') or '', 'text': it.get('text', '')}
+                   for it in items], open(path, 'w'), ensure_ascii=False)
+        system = agent_system(task, path)
+        user = header + '\n\n# Items\n' + json.dumps(items, ensure_ascii=False, indent=1)
+        call = call_codex_agent if engine == 'codex' else call_claude_agent
+        result, cost = call(system, user, model, effort, tmp)
+    by = {x['key']: x for x in result.get('items', [])}
+    flags = lint_flags(task, by)
+    missing = [it['key'] for it in items if it['key'] not in by]
+    calls = 1
+    if missing or flags:  # one repair, in the fast way: the agent's own search was already done
+        fix_system = system_prompt(task)
+        fix = (header + '\n\n# Items\n' + json.dumps(items, ensure_ascii=False, indent=1)
+               + '\n\n# Your previous answer\n' + json.dumps(result, ensure_ascii=False)
+               + '\n\n# Problems\n' + json.dumps({'missing_keys': missing, 'lint_flags': flags}, ensure_ascii=False)
+               + '\n\nReturn the full corrected answer for all items. Fix each lint flag, or keep the text '
+                 'when the flag does not apply here and say so in why.')
+        result2, cost2 = (call_codex if engine == 'codex' else call_claude)(fix_system, fix, model, effort)
+        by.update({x['key']: x for x in result2.get('items', [])})
+        flags, calls, cost = lint_flags(task, by), 2, (cost or 0) + (cost2 or 0) if cost is not None else None
+    return by, flags, calls, cost
+
+
 def call_claude(system, user, model, effort):
     cmd = ['claude', '-p', '--model', model, '--output-format', 'json', '--json-schema', json.dumps(SCHEMA),
            '--tools', '', '--restricted', '--strict-mcp-config', '--system-prompt', system]
@@ -247,7 +327,7 @@ def run_batch(task, system, header, items, dossier, engine, model, effort):
     return by, flags, calls, cost
 
 
-def run_task(task, engine='claude', model=None, effort=None, use_meaning=True):
+def run_task(task, engine='claude', model=None, effort=None, use_meaning=True, method='agent'):
     """Run a task dict; returns the result dict (status ok, base_missing or error)."""
     t0 = time.time()
     items = task.get('items') or []
@@ -261,18 +341,25 @@ def run_task(task, engine='claude', model=None, effort=None, use_meaning=True):
     if gone:
         return {'status': 'base_missing', 'reason': 'not found: ' + ', '.join(gone)}
     model = model or DEFAULT_MODEL[engine]
-    dossier, degraded = retrieve(task, use_meaning)
-    system = system_prompt(task)
     header = '# Task\n' + json.dumps({k: task.get(k) for k in ('op', 'mode', 'context', 'voice', 'screen')},
                                      ensure_ascii=False)
-    chunks = [range(i, min(i + BATCH, len(items))) for i in range(0, len(items), BATCH)]
+    size = 50 if method == 'agent' else BATCH
+    chunks = [range(i, min(i + size, len(items))) for i in range(0, len(items), size)]
     # for dialogue the whole scene matters: give every batch the full list of lines as context
     if task.get('mode') == 'dialogue' and len(chunks) > 1:
         header += '\n\n# All lines (context only)\n' + json.dumps(
             [{k: it.get(k) for k in ('key', 'who', 'en', 'fr', 'text')} for it in items], ensure_ascii=False)
-    with ThreadPoolExecutor(4) as ex:
-        res = list(ex.map(lambda c: run_batch(task, system, header, [items[i] for i in c],
-                                              [dossier[i] for i in c], engine, model, effort), chunks))
+    if method == 'agent':
+        degraded = False
+        with ThreadPoolExecutor(4) as ex:
+            res = list(ex.map(lambda c: run_agent_batch(task, header, [items[i] for i in c], engine, model, effort),
+                              chunks))
+    else:
+        dossier, degraded = retrieve(task, use_meaning)
+        system = system_prompt(task)
+        with ThreadPoolExecutor(4) as ex:
+            res = list(ex.map(lambda c: run_batch(task, system, header, [items[i] for i in c],
+                                                  [dossier[i] for i in c], engine, model, effort), chunks))
     by, flags, calls, cost = {}, {}, 0, 0.0
     for b, f, n, c in res:
         by.update(b), flags.update(f)
@@ -290,13 +377,14 @@ def run_task(task, engine='claude', model=None, effort=None, use_meaning=True):
             x['say'] = None
         x['lint'] = flags.get(it['key'], [])
         rows.append(x)
-    return {'status': 'ok', 'degraded': degraded, 'items': rows, 'engine': engine, 'model': model,
+    return {'status': 'ok', 'degraded': degraded, 'items': rows, 'engine': engine, 'method': method, 'model': model,
             'calls': calls, 'seconds': round(time.time() - t0, 1), 'cost_usd': cost}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--engine', choices=('claude', 'codex'), default=os.environ.get('SORANI_ENGINE') or 'claude')
+    ap.add_argument('--method', choices=('agent', 'fast'), default=os.environ.get('SORANI_METHOD') or 'agent')
     ap.add_argument('--model')
     ap.add_argument('--effort', default=os.environ.get('SORANI_EFFORT'))
     ap.add_argument('--no-meaning', action='store_true')
@@ -306,7 +394,7 @@ def main():
     except Exception as e:
         out({'status': 'error', 'reason': f'bad input: {e}'}, 1)
     try:
-        res = run_task(task, a.engine, a.model, a.effort, not a.no_meaning)
+        res = run_task(task, a.engine, a.model, a.effort, not a.no_meaning, a.method)
     except Exception as e:
         out({'status': 'error', 'reason': f'{type(e).__name__}: {e}'}, 1)
     out(res, {'ok': 0, 'base_missing': 3}.get(res['status'], 1))

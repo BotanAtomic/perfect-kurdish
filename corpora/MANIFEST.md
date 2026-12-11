@@ -11,6 +11,7 @@ The texts live in the git-ignored folder `corpora-local/` (8.5 GB index `sorani.
 | unimorph | inflection tables | 806 | CC BY-SA 3.0 | UniMorph ckb |
 | common-voice | written, read aloud | 15,644 | CC0 | Mozilla Common Voice |
 | web-* | written (web, Wikipedia, Wiktionary, VOA) | 8.3 M pieces | ODC-BY / CC BY-SA / CC0 per row | kurdish-tech/KurdishCorpus-clean (Soranî part) |
+| books-ukh | written, books in 15 domains (history, linguistics, literature, science…) | 2,061,007 passages | CC BY 4.0 (version 1; version 2 is CC BY-NC-ND) | Kurdish Sorani Text Corpus, UKH / Kurdish Academy (Rashid et al.), data.mendeley.com/datasets/wgp928kh4z/1; added with `tools/add_corpus.py ukh`, Badini lines left out |
 
 Left out on purpose: non-commercial material (KTC textbooks, LGMEF grammar sheet, CC BY-NC stories, KurdishBLARK), subtitles with unclear rights (OpenSubtitles, KurdishSubscene), Awta (no licence).
 
