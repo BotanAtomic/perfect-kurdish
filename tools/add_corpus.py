@@ -6,6 +6,11 @@
 
 Lines in Badini (Kurmanji in Arabic script, mixed into the file) are left out. A source already
 in sorani.db.counts.json is refused (rebuild with build_index.py, then add again).
+  add_corpus.py asosoft AsoSoft Text Corpus v1.0 (Veisi, MohammadAmini, Hosseini 2020), 75 M tokens of news,
+                        books and magazines; non-commercial licence, used with the authors' agreement
+                        (owner, 2026-12-11); reads corpora-local/downloads-2026-12-11/asosoft/text/
+  add_corpus.py pewan   Pewan (KLPP; Esmaili et al. 2013): 115k Soranî news articles from Peyamner, old
+                        spelling modernised; reads corpora-local/downloads-2026-12-11/pewan/Pewan/Corpora/docs/
 """
 import glob, json, os, re, sqlite3, sys
 
@@ -17,7 +22,19 @@ HOME = corpora_dir()
 BADINI = re.compile(r'(^| )(ل|ژ|دێ|یێ|ئەڤ|ئەڤە|هندەک)( |$)|ڤە( |$)|کرنا |ێن ')
 SOURCES = {'ukh': ('books-ukh', 'CC BY 4.0', 'written-books',
                    HOME + '/downloads-2026-12-11/ukh-kurdish-academy/*/output_kurdish_only.txt',
-                   'https://data.mendeley.com/datasets/wgp928kh4z/1')}
+                   'https://data.mendeley.com/datasets/wgp928kh4z/1'),
+           'asosoft': ('asosoft', 'non-commercial; used with the authors\' agreement', 'written',
+                       HOME + '/downloads-2026-12-11/asosoft/text/asosoft.txt',
+                       'https://github.com/AsoSoft/AsoSoft-Text-Corpus'),
+           'pewan': ('news-pewan', 'no licence stated; cite KLPP', 'written-news',
+                     HOME + '/downloads-2026-12-11/pewan/Pewan/Corpora/docs/*.txt',
+                     'https://github.com/klpp/pewan')}
+
+
+def lines(pattern):
+    for path in sorted(glob.glob(pattern)):
+        with open(path, encoding='utf-8', errors='replace') as f:
+            yield from f
 
 
 def main():
@@ -26,12 +43,12 @@ def main():
     counts = json.load(open(counts_file))
     if name in counts:
         sys.exit(f'{name} is already in the index')
-    path = glob.glob(pattern)[0]
+    from parallel import modern
     db = sqlite3.connect(HOME + '/sorani.db')
     kept = skipped = 0
     seen = set()
-    for i, line in enumerate(open(path, encoding='utf-8', errors='replace')):
-        for c in chunks(line):
+    for i, line in enumerate(lines(pattern)):
+        for c in chunks(modern(line).replace('ـ', '')):
             if len(c) < 25 or len(BADINI.findall(c)) >= 2:
                 skipped += 1
                 continue

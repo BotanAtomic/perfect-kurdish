@@ -47,6 +47,8 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 | Zainab Sorani Kurdish Speech Corpus (Ageed, Ahmed) | podcasts and TV speech | CC BY 4.0 | https://doi.org/10.17632/75vzr9vpg4.1 |
 | KurdishCorpus-clean (kurdish-tech), Soranî part | web, Wikipedia, Wiktionary, VOA | ODC-BY / CC BY-SA / CC0 per row | https://huggingface.co/datasets/kurdish-tech/KurdishCorpus-clean |
 | Kurdish Sorani Text Corpus, UKH / Kurdish Academy (Rashid, Kakl, Abdulla, Fattah, Fahmi, Mahmood, Hussein, Ahmad), version 1 | books in 15 domains | CC BY 4.0 | https://data.mendeley.com/datasets/wgp928kh4z/1 |
+| AsoSoft Text Corpus v1.0 (Veisi, MohammadAmini, Hosseini, *Toward Kurdish language processing*, Digital Scholarship in the Humanities 35(1), 2020) | news, books, magazines | non-commercial; used with the authors' agreement | https://github.com/AsoSoft/AsoSoft-Text-Corpus · https://doi.org/10.1093/llc/fqy074 |
+| Pewan (KLPP: Esmaili, Eliassi, Salavati, Aliabadi, Mohammadi, Yosefi, Hakimi 2013) | Soranî news articles | as published, cite the authors | https://github.com/klpp/pewan |
 | Mozilla Common Voice (ckb) | read sentences | CC0 | https://commonvoice.mozilla.org/ckb/datasets |
 | Storybooks Canada (CC BY stories) | simple stories | CC BY 3.0 / 4.0 | https://www.storybookscanada.ca/ |
 | KurdNet (Aliabadi, Ahmadi, Salavati, Esmaili 2014) | lexicon | CC BY-SA 4.0 | https://github.com/sinaahmadi/kurdnet |

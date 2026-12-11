@@ -12,6 +12,8 @@ The texts live in the git-ignored folder `corpora-local/` (8.5 GB index `sorani.
 | common-voice | written, read aloud | 15,644 | CC0 | Mozilla Common Voice |
 | web-* | written (web, Wikipedia, Wiktionary, VOA) | 8.3 M pieces | ODC-BY / CC BY-SA / CC0 per row | kurdish-tech/KurdishCorpus-clean (Soranî part) |
 | books-ukh | written, books in 15 domains (history, linguistics, literature, science…) | 2,061,007 passages | CC BY 4.0 (version 1; version 2 is CC BY-NC-ND) | Kurdish Sorani Text Corpus, UKH / Kurdish Academy (Rashid et al.), data.mendeley.com/datasets/wgp928kh4z/1; added with `tools/add_corpus.py ukh`, Badini lines left out |
+| asosoft | written (news, books, magazines), normalised | 1,185,263 passages | non-commercial; used with the authors' agreement (owner, 2026-12-11), citation required | AsoSoft Text Corpus v1.0, Veisi, MohammadAmini, Hosseini 2020, github.com/AsoSoft/AsoSoft-Text-Corpus; `tools/add_corpus.py asosoft` |
+| news-pewan | written news 2003–2012 (Peyamner), old spelling modernised | 450,082 passages | no licence stated; owner's decision 2026-12-12, citation required | Pewan, KLPP (Esmaili et al. 2013), github.com/klpp/pewan; `tools/add_corpus.py pewan` |
 
 Left out on purpose: non-commercial material (KTC textbooks, LGMEF grammar sheet, CC BY-NC stories, KurdishBLARK), subtitles with unclear rights (OpenSubtitles, KurdishSubscene), Awta (no licence).
 
