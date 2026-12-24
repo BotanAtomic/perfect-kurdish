@@ -8,9 +8,20 @@ import re
 
 
 def corpora_dir():
-    """corpora-local/ next to this repository (git-ignored), else the main checkout's."""
-    here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'corpora-local')
-    return here if os.path.isdir(here) else os.path.expanduser('~/dev/perfect-kurdish/corpora-local')
+    """Each checkout reads only its own indexes."""
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'corpora-local')
+
+
+def studio_dir():
+    override = os.environ.get('HEMU_SORANI_STUDIO')
+    if override:
+        return os.path.abspath(os.path.expanduser(override))
+    local = os.path.join(corpora_dir(), 'Hemu-Sorani')
+    if os.path.isdir(local):
+        return local
+    # The first public installer extracted the Studio beside the checkout.
+    return os.path.join(os.path.dirname(os.path.dirname(corpora_dir())), 'Hemu-Sorani')
+
 
 _MAP = str.maketrans({
     'ك': 'ک', 'ي': 'ی', 'ى': 'ی', 'ھ': 'ه', 'ة': 'ە',

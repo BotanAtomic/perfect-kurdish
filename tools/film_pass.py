@@ -2,7 +2,7 @@
 """Soranî pass for studio films: writes or corrects the spoken lines of one film.
 A stable wrapper over tools/engine.py (op write, mode dialogue, voice text apart from the subtitle).
 
-  python3 -I tools/film_pass.py [--engine claude|codex] [--model <m>] [--effort <e>] [--no-meaning] \\
+  python3 -I tools/film_pass.py [--engine claude|codex] [--model <m>] [--effort <e>] [--no-meaning] [--no-rerank] \\
       < batch.json > result.json
 
 Input (stdin):
@@ -41,6 +41,7 @@ def main():
     ap.add_argument('--model')
     ap.add_argument('--effort', default=os.environ.get('FILM_PASS_EFFORT'))
     ap.add_argument('--no-meaning', action='store_true')
+    ap.add_argument('--no-rerank', action='store_true')
     a = ap.parse_args()
     try:
         batch = json.load(sys.stdin)
@@ -57,7 +58,8 @@ def main():
         if not it.get('en') and ln.get('fr'):
             it['en'] = ln['fr']  # the studio's "fr" field may hold English: either serves the search
         items.append(it)
-    task = {'op': 'write', 'mode': 'dialogue', 'voice': True, 'screen': batch.get('screen') or [],
+    task = {'op': 'write', 'mode': 'dialogue', 'voice': True, 'rerank': not a.no_rerank,
+            'screen': batch.get('screen') or [],
             'context': f"Studio ad film {batch.get('film') or ''}. Premise: {batch.get('premise') or ''}\n"
                        f"Each item is a spoken line; text is the film agent's draft (keep it when it is right: "
                        f"every change costs a re-recording). {SLOGAN}",

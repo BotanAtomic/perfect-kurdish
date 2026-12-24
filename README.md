@@ -1,40 +1,50 @@
-# hemû Kurdish base
+# Perfect Kurdish
 
-Goal (owner, 2026-12-09): a repository that lets an LLM write excellent **spoken Soranî**
-for hemû without an outside reviewer. Kurmancî comes second.
-Run by the Kurdish session (`hemu-22`); other sessions ask it for any Kurdish text.
+A searchable Central Kurdish (Soranî) language library and local workshop for writing and reviewing text. It grew out of [Hemû](https://hemu.krd). Use **written mode** for interfaces and short messages, and **dialogue mode** for speech. The vocabulary and style choices in this project reflect Hemû's editorial practice.
 
-## Install on another machine
+## Get started
 
+```sh
+git clone https://github.com/BotanAtomic/perfect-kurdish.git ~/dev/perfect-kurdish
+cd ~/dev/perfect-kurdish
+./setup.sh
+python3 -I tools/parallel.py "Hello" --keywords --max 3
+./studio.sh
 ```
-git clone git@github.com:BotanAtomic/perfect-kurdish.git ~/dev/perfect-kurdish
-cd ~/dev/perfect-kurdish && ./setup.sh --agent
-```
 
-Requirements: a Mac (meaning search over the translation memory uses Apple's Accelerate; other
-systems fall back to keyword search), about 30 GB free disk during setup, and an LLM CLI: Claude
-Code (`claude`, Opus) or Codex (`codex`). A Gemini API key (`GEMINI_API_KEY`) is recommended for
-meaning search; without it, search is by keyword only. With Claude Code, `--agent` installs the
-`sorani` agent; Codex reads `AGENTS.md` in this folder. Quality was measured with Opus only.
+Use a recent Python 3 (3.11 or newer recommended) with SQLite FTS5, Bash, curl, unzip, and shasum or sha256sum. The installer downloads about 7.2 GB. Allow 35 GB free during installation. It verifies both [the base](https://github.com/BotanAtomic/perfect-kurdish/releases/tag/data-2026-12-11) and [the supplement](https://github.com/BotanAtomic/perfect-kurdish/releases/tag/data-2026-12-24) against SHA-256 checksums in this repository. Leave it running while it indexes the books. Rerun the same command after an interrupted download.
 
-Git holds the code, rules and small data. The large data (about 5.8 GB to download, 14 GB
-unzipped) is attached to the `data-2026-12-11` GitHub release: `corpora-local` (indexes, the
-downloaded sources and the source catalogue) and the Soranî studio index that `tools/semantic.py`
-reads. `setup.sh` downloads it, checks it, unzips it and runs a smoke test; `--agent` links
-`agents/sorani.md` into `~/.claude/agents/`. Meaning search also needs a Gemini key
-(`GEMINI_API_KEY`); set `HEMU_SORANI_STUDIO` when the studio index is not at its default path.
-After the corpora or indexes change, publish a new `data-<date>` release and update `RELEASE` in
-`setup.sh`.
+For an unmodified December 11 installation, update the checkout and rerun `./setup.sh`. Keep the original sibling `Hemu-Sorani` directory in place or set `HEMU_SORANI_STUDIO` to its absolute path. A fresh install keeps it inside `corpora-local/`. If you already built your own indexes, use a separate clone to preserve their row numbers and your local additions.
 
-## Web UI
+## What you can use
 
-`./studio.sh` opens the Soranî studio in the browser (http://127.0.0.1:8765): search the corpora
-by meaning or keyword, and write app text or spoken lines with their Latin reading and French
-meaning. It writes with Claude Code (Opus) by default; `HEMU_WRITER=astra ./studio.sh` uses Codex.
-It has its own retrieval and prompts: the `sorani` agent and `tools/film_pass.py` (translation
-memory, house rules, lint) are not wired into it yet.
+| Task | What you need |
+|---|---|
+| Look up phrases, check spellings, browse reviewed examples and search by keyword | A completed install. These work offline. |
+| Search by meaning | Your own `GEMINI_API_KEY` and a BLAS library with `cblas_sgemv` (Accelerate on macOS, OpenBLAS on Linux). Queries are sent to Gemini. |
+| Generate, rank or review text with a model | An authenticated Claude Code or Codex CLI. The selected provider receives your prompt and retrieved examples. Provider usage may incur charges. |
+| Use the Claude agent | Run `./setup.sh --no-data --agent` after installing. The agent assumes the clone path above unless you tell it otherwise. |
+| Connect an MCP client | Run `./setup.sh --no-data --mcp` to register with Claude Code when available and print Codex configuration. |
+
+`./studio.sh` opens [the local workshop](http://127.0.0.1:8765). Enter an English or French meaning per line. You can inspect retrieval, prompts, model output and checks. Runs are saved locally under `~/.hemu-ultra/kurdish-runs` or `SORANI_RUNS`. Feedback you add goes to the ignored file `data/owner-notes.jsonl`. Keep these files private. No account credentials are supplied.
+
+## What's in the public install
+
+| Collection | Coverage |
+|---|---|
+| Soranî corpus | 10,480,053 indexed passages, including 2,061,007 from UKH / Kurdish Academy books |
+| Translation memory | 672,137 pairs with vectors for 661,480 distinct English entries |
+| Dialogue | 136,692 indexed CORDI cues and 938 bilingual examples with neighbouring turns |
+| Soranî meaning search | 244,885 selected passage vectors |
+| Written examples | 1,094 reviewed app entries, 255 correction records, house rules and grammar notes |
+
+The indexes overlap. A cue or pair can also occur in the corpus. See the [source manifest](corpora/MANIFEST.md) and the notice installed in `corpora-local/NOTICE-2026-12-24.txt`.
+
+[Optional imports](corpora/EXTRA.md) fetch AsoSoft, Pewan and Awta from the authors when you have permission to use them. The public install excludes private recordings and transcripts, external app extracts, personal run histories and held-out evaluation materials. To add your own written examples, run `python3 -I tools/written_examples.py build --replace my.tsv`. Supply UTF-8 columns `en` and `ckb`, optionally `fr` and `usage`. This rebuilds from the reviewed entries and the files you supply. Include all the imports you wish to keep.
 
 ## Sources and credits
+
+No general code license is provided in this repository. Source-specific terms apply to the individual datasets and their adaptations.
 
 The data is built from the corpora below. All credit goes to their authors; each keeps its own
 licence and terms (ShareAlike sources stay under their licence). Please cite the originals.
@@ -47,8 +57,9 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 | Zainab Sorani Kurdish Speech Corpus (Ageed, Ahmed) | podcasts and TV speech | CC BY 4.0 | https://doi.org/10.17632/75vzr9vpg4.1 |
 | KurdishCorpus-clean (kurdish-tech), Soranî part | web, Wikipedia, Wiktionary, VOA | ODC-BY / CC BY-SA / CC0 per row | https://huggingface.co/datasets/kurdish-tech/KurdishCorpus-clean |
 | Kurdish Sorani Text Corpus, UKH / Kurdish Academy (Rashid, Kakl, Abdulla, Fattah, Fahmi, Mahmood, Hussein, Ahmad), version 1 | books in 15 domains | CC BY 4.0 | https://data.mendeley.com/datasets/wgp928kh4z/1 |
-| AsoSoft Text Corpus v1.0 (Veisi, MohammadAmini, Hosseini, *Toward Kurdish language processing*, Digital Scholarship in the Humanities 35(1), 2020) | news, books, magazines | non-commercial; used with the authors' agreement | https://github.com/AsoSoft/AsoSoft-Text-Corpus · https://doi.org/10.1093/llc/fqy074 |
-| Pewan (KLPP: Esmaili, Eliassi, Salavati, Aliabadi, Mohammadi, Yosefi, Hakimi 2013) | Soranî news articles | as published, cite the authors | https://github.com/klpp/pewan |
+| AsoSoft Text Corpus v1.0 (Veisi, MohammadAmini, Hosseini, *Toward Kurdish language processing*, Digital Scholarship in the Humanities 35(1), 2020) | news, books, magazines | optional import, non-commercial terms | https://github.com/AsoSoft/AsoSoft-Text-Corpus · https://doi.org/10.1093/llc/fqy074 |
+| Pewan (KLPP: Esmaili, Eliassi, Salavati, Aliabadi, Mohammadi, Yosefi, Hakimi 2013) | Soranî news articles | optional import, obtain permission | https://github.com/klpp/pewan |
+| Awta English–Kurdish parallel corpus (Amini, Mohammadamini, Hosseini, Mansouri, Jaff 2021), public 100,000-sentence sample | translation memory (89k pairs) | optional import, obtain permission | https://github.com/mihemmed/Kurdish-Machine-Translation-Project-KMTP- |
 | Mozilla Common Voice (ckb) | read sentences | CC0 | https://commonvoice.mozilla.org/ckb/datasets |
 | Storybooks Canada (CC BY stories) | simple stories | CC BY 3.0 / 4.0 | https://www.storybookscanada.ca/ |
 | KurdNet (Aliabadi, Ahmadi, Salavati, Esmaili 2014) | lexicon | CC BY-SA 4.0 | https://github.com/sinaahmadi/kurdnet |
@@ -71,11 +82,21 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 
 ## The engine, for agents and tools
 
-`tools/engine.py` is the single way to write or review Soranî with the whole base: retrieval
-without a model (translation memory, reviewed app strings and reviewer corrections in written mode,
-real spoken lines by meaning in dialogue mode), one call per 25 items to the chosen LLM
-(`--engine claude`, default, Opus; or `--engine codex`), lint, and one repair call when lint flags
-something. JSON in and out; the task format is at the top of the file.
+`tools/engine.py` writes or reviews Soranî with the whole base. Select the writer with
+`--engine claude` (default, Opus) or `--engine codex`. Written mode retrieves reviewed app
+strings, corrections and parallel examples. Dialogue mode also looks up spoken turns.
+With meaning search, the same writer first ranks up to 16 bilingual examples and 20 cues
+per request, in groups of up to 12 requests. It selects up to four positions per list and
+can leave a list empty. The writer sees at most one close example, without neighbouring
+turns, plus any relevant owner notes. Search and trace keep the ranked lists, neighbouring
+turns and source labels for inspection. Example text always comes from the base. This adds a
+model call per group. Use `--no-rerank` or the JSON task field `"rerank": false` for direct search.
+A failed selection keeps the original order and reports `degraded: true`.
+Writing uses one call per 25 items, plus a repair if lint flags a problem and an optional
+reading. New French dialogue also gets a separate check against its source, without the
+retrieved examples. This adds one call per batch. It skips voice pairs, reviews and existing
+drafts. Set `"proofread": false` to disable only the reread. By default `--no-rerank` skips
+both added calls. See the task format at the top of the file.
 
 Other agents use it through the MCP server `tools/mcp_server.py` (stdio, no network port), with
 three tools: `sorani_write`, `sorani_review`, `sorani_search`. `./setup.sh --no-data --mcp`
@@ -84,10 +105,9 @@ registers it in Claude Code and prints the lines for Codex.
 ## Studio film pass
 
 `python3 -I tools/film_pass.py < batch.json` writes or corrects the spoken lines of one film:
-retrieval without a model, one call to the chosen engine with no tools (`--engine claude`, default, Opus; or `--engine codex`, gpt-6.1-sol), lint, and one repair call only when lint
-flags a line. Input and output are documented at the top of the file. It exits with code 3 and
+it uses the same dialogue search, selection, writing and correction steps.
+Use `--no-rerank` to skip selection. Input and output are documented at the top of the file. It exits with code 3 and
 `{"status": "base_missing"}` when the data is not installed, so the studio keeps its draft.
-Measured on three 14–18-line ad films (2026-12-11): Opus 37–55 s and about $0.30 per film, and it caught the one real meaning error (film 2 s10); Codex gpt-6.1-sol 85 s on film 2 and missed it.
 
 ## Before writing any Soranî text
 
@@ -99,12 +119,16 @@ Measured on three 14–18-line ad films (2026-12-11): Opus 37–55 s and about $
    changed and why, and which of its proposals were refused and why.
 4. Check real usage of each important word or turn of phrase: `python3 -I tools/find.py "<text>"`
    (app strings, corrections, 15,644 real sentences) and its sense: `python3 -I tools/dict.py <word>`.
-- `python3 -I tools/corpus.py "<words>" [--spoken] [--variety Hewlêr] [--count]` — real usage in 8 M pieces of film dialogue, podcasts, web and Wikipedia; each hit tagged with its register (see `corpora/MANIFEST.md`).
+   - `python3 -I tools/semantic.py "<idea>" --spoken` — alternate ranked bilingual examples and real spoken lines. The selector uses `--engine`, then `SORANI_ENGINE`, then Codex. Use `--no-rerank` for direct vector search. `--no-app` restricts the search to Studio passages and skips selection.
+   - `python3 -I tools/speech_vec.py "<idea, any language>"` — film and series dialogue matched one cue at a time by meaning, shown with the cue before and after (build: `--select`, then `--build`).
+   - `python3 -I tools/corpus.py "<words>" [--spoken] [--variety Hewlêr] [--count]` — real usage in 10.48 million passages of film dialogue, podcasts, web and Wikipedia; each hit tagged with its register (see `corpora/MANIFEST.md`).
 5. Read the grammar notes in `grammar/` when a form is in doubt.
 6. Run `python3 -I tools/lint.py --text "<text>"`.
 7. Give the owner a Latin transliteration and the French meaning when he must choose.
 
 ## Files
+
+- `data/dialogue-feedback.jsonl` and `data/dialogue-preferences.jsonl` contain teaching examples and listening feedback. See [dialogue rules](grammar/dialogue-rules.md).
 
 - `data/app-sorani.jsonl`: every app string (key, English, Soranî, Kurmancî) with its
   status: `reviewed` (verdict and reason), `changed_after_review`, or `unreviewed`.
@@ -112,29 +136,8 @@ Measured on three 14–18-line ad films (2026-12-11): Opus 37–55 s and about $
   with the reviewer's reason and the decision (kept, adjusted, refused) and its reason.
 - `tools/lint.py`: mechanical checks (Arabic letters, digits, decided words).
 - `tools/find.py`, `tools/dict.py`: usage search and dictionary lookup (VejinLex).
-- `corpora/`: real sentences (see its README for source and licence).
+- `corpora/`: sample sentences, [source details](corpora/MANIFEST.md) and download checksums.
 - `grammar/`: rules distilled from reference grammars, in our own words.
 - `requests/`: wording requests from other sessions and the answers given.
 - `sources/`: owner rules and a glossary snapshot.
 - `BRIEF.md`: the project brief.
-
-## Not here yet
-
-Spoken-register rules and examples, server notification texts, store pages, ad copy,
-film voice lines, the hemu.krd review, the December price-unit wording, Kurmancî rules,
-and a blind test that measures the base against the reviewer.
-
-## Where things are
-
-- This repository: `~/dev/perfect-kurdish` (local git, not pushed). The old path `~/.hemu-ultra/kurdish-base` is a link to it.
-- `corpora-local/` (git-ignored, ~11 GB): the corpus index `sorani.db`, the KurdishCorpus Soranî part and the unpacked Soranî catalogue archive. Rebuild the index with `python3 -I tools/build_index.py`.
-- `sources/catalogue-2026-12-09/`: the catalogue of Soranî resources (83 entries, licences) that the corpora come from.
-- The hidden test sets and their answers live outside, in `~/.hemu-ultra/kurdish-eval/`, so that an agent working from this repository cannot read them.
-- `agents/sorani.md`: the agent definition (installed in `~/dev/hemu/.claude/agents/sorani.md`).
-
-## Benchmark
-
-- Build a hidden lot: `python3 -I evals/make_heldout.py ~/.hemu-ultra/kurdish-eval/<lot> <seed> <lot>` (records its keys in `evals/used-keys.json`, so later lots never reuse them). Each run gets its own folder; tell the agent to write only there.
-- Score: `python3 -I <lot>/score.py <run>/answers.json` (detected, identical to the reviewer, false alarms). Lead with identical and false alarms; run every variant twice and compare item by item.
-- Disagreements: `evals/adjudicate.py` then `evals/corpus_verdict.py`, plus a blind A/B jury of gpt-6.2-astra and gpt-6.2-sol at max effort, run with the ChatGPT app's signed-in Codex (`/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex --no-daemon exec --ephemeral …`; the old Personal profile was archived on 2026-12-10). The jury is unreliable on Arabic loanwords: never let it overrule a house rule.
-- Lots: A (`heldout-2026-12-10`) is now a development set; B (`lot-b-2026-12-10`) is the test. Never study B's misses: tune on A, score on B.

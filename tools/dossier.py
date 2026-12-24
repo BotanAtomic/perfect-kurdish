@@ -7,6 +7,7 @@ For each item it prints:
   = reviewed app strings with the same English (the decided wording; reuse it),
   ~ reviewed app strings with a close English meaning,
   ! the reviewer's past corrections closest to this text, with the reason,
+  [usage] at most one optional local written example when no exact precedent exists,
   lint findings on the current text.
 Run it once on the whole batch before judging; then use find.py / corpus.py
 only for the doubts it leaves open.
@@ -16,10 +17,15 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lint import lint  # noqa: E402
+import written_examples  # noqa: E402
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = [r for r in map(json.loads, open(B + '/data/app-sorani.jsonl')) if r.get('ckb')]
 COR = list(map(json.loads, open(B + '/data/corrections.jsonl')))
+if os.environ.get('SORANI_APP_EXCLUDE'):  # a bench hides its strings: JSON list of English texts and Soranî texts
+    _hide = set(json.load(open(os.environ['SORANI_APP_EXCLUDE'])))
+    APP = [r for r in APP if r['en'] not in _hide and r['ckb'] not in _hide]
+    COR = [c for c in COR if c['en'] not in _hide and c['final'] not in _hide]
 EN_STOP = set('a an the to of in on for and or your you is are be it this that with at by from as can will not no'.split())
 
 
@@ -48,18 +54,63 @@ def norm_en(s):
     return ' '.join(re.findall(r"[a-z0-9{}']+", (s or '').lower()))
 
 
-def report(item):
+def app_vectors():
+    """English text -> meaning vector for every reviewed app string (cached in corpora-local/app-vec.json;
+    new strings are embedded on first use). None when the embedding service is unavailable."""
+    from norm import corpora_dir
+    import parallel_vec as pv
+    cache = os.path.join(corpora_dir(), 'app-vec.json')
+    vec = json.load(open(cache)) if os.path.exists(cache) else {}
+    todo = list(dict.fromkeys(r['en'] for r in APP if r['status'] == 'reviewed' and r['en'] not in vec))
+    if todo:
+        c = pv.client()
+        for i in range(0, len(todo), 100):
+            vec.update(zip(todo[i:i + 100], pv.embed(c, todo[i:i + 100])))
+        json.dump(vec, open(cache, 'w'))
+    return vec
+
+
+_VEC = []
+
+
+def near_by_meaning(qvec, k=8, skip=()):
+    """The k reviewed app strings closest in meaning to a query vector (works for a French query too)."""
+    if not _VEC:
+        _VEC.append(app_vectors())
+    vec = _VEC[0]
+    scored = sorted(((sum(a * b for a, b in zip(qvec, vec[r['en']])), i) for i, r in enumerate(APP)
+                     if r['status'] == 'reviewed' and r['en'] in vec and r not in skip), reverse=True)
+    return [APP[i] for _, i in scored[:k]]
+
+
+def report(item, qvec=None, corrections=True):
+    """qvec: the meaning vector of the English (or French) text; with it the close strings (~) are found by
+    meaning (8 of them) instead of by shared words (3). Measured on held-out app strings, 2026-12-12."""
     en, text = item.get('en', ''), item.get('text', '')
     out = [f"## {item.get('id', '')} | {en}" + (f" | {text}" if text else '')]
     same = [r for r in APP if norm_en(r['en']) == norm_en(en) and r['status'] == 'reviewed']
     for r in same[:3]:
         out.append(f"  = {r['key']}: {r['ckb']}")
     q = en_words(en)
-    near = sorted(((sum(APP_IDF(w) for w in q & d), i) for i, d in enumerate(APP_EN)
-                   if q & d and APP[i]['status'] == 'reviewed' and APP[i] not in same), reverse=True)
-    for _, i in near[:3]:
-        r = APP[i]
-        out.append(f"  ~ {r['key']}: {r['ckb']}  <- {r['en'][:70]}")
+    close = None
+    if qvec is not None:
+        try:
+            close = [(r, 110) for r in near_by_meaning(qvec, 8, same)]
+        except Exception as e:
+            print(f'# app strings by meaning unavailable ({type(e).__name__}); shared words used', file=sys.stderr)
+    if close is None:
+        near = sorted(((sum(APP_IDF(w) for w in q & d), i) for i, d in enumerate(APP_EN)
+                       if q & d and APP[i]['status'] == 'reviewed' and APP[i] not in same), reverse=True)
+        close = [(APP[i], 70) for _, i in near[:3]]
+    for r, width in close:
+        out.append(f"  ~ {r['key']}: {r['ckb']}  <- {r['en'][:width]}")
+    if not same and en and not any(r['ckb'] == text and r['status'] == 'reviewed' for r in APP):
+        example = written_examples.near(en)
+        if example and not lint(example['ckb']):
+            out.append(f"  [usage] {example['usage']} (secondary example only) "
+                       f"{example['en']} => {example['ckb']}")
+    if not corrections:
+        return '\n'.join(out)
     tw = ckb_words(text)
     scored = []
     for i, c in enumerate(COR):

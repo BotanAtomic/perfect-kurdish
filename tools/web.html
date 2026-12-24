@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier sorani · hemû</title>
+<style>
+:root { --bg:#f6f5f2; --card:#fff; --ink:#1c1b19; --soft:#6b6861; --line:#e3e0d9; --accent:#0b6e4f; --warn:#a14b00; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+header { display:flex; justify-content:space-between; align-items:baseline; padding:18px 28px; border-bottom:1px solid var(--line); background:var(--card); }
+header b { font-size:20px; letter-spacing:-.3px; } header b span { color:var(--accent); }
+header small { color:var(--soft); }
+main { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:24px; max-width:1280px; margin:0 auto; padding:24px 28px 80px; }
+@media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--soft); margin:28px 0 10px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+label { display:block; font-weight:600; margin:12px 0 5px; } label small { font-weight:400; color:var(--soft); }
+textarea, input[type=text], select { width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:inherit; }
+textarea { resize:vertical; }
+.row { display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+.pick label { display:inline-flex; gap:6px; align-items:center; font-weight:500; margin:0; }
+button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:#fff; padding:8px 14px; color:inherit; }
+button.go { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; padding:10px 20px; }
+button:disabled { opacity:.55; cursor:default; }
+.err { color:#a3182b; margin-top:10px; } .muted { color:var(--soft); }
+.item { border-top:1px solid var(--line); padding:16px 0; } .item:first-child { border-top:0; padding-top:0; }
+.src { color:var(--soft); font-size:13px; }
+.ckb { direction:rtl; text-align:right; font-size:25px; line-height:1.7; margin:4px 0; font-family:"Noto Naskh Arabic","Geeza Pro",serif; }
+.say { direction:rtl; text-align:right; font-size:17px; color:var(--soft); }
+.lat { font-style:italic; } .flag { color:var(--warn); font-size:13px; }
+.tools { display:flex; gap:8px; margin-top:8px; align-items:center; } .tools input { flex:1; font-size:13px; padding:5px 9px; } .tools button { font-size:12px; padding:4px 10px; }
+.why { margin-top:10px; background:#faf9f6; border:1px solid var(--line); border-radius:8px; padding:10px 14px; }
+.why h4 { margin:8px 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--soft); }
+.why p { margin:0; white-space:pre-wrap; }
+.step { border:1px solid var(--line); border-radius:12px; background:var(--card); margin-bottom:10px; overflow:hidden; }
+.step > summary { padding:12px 16px; cursor:pointer; display:flex; gap:12px; align-items:baseline; list-style:none; }
+.step > summary::-webkit-details-marker { display:none; }
+.step > summary .n { width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.step > summary .t { font-weight:600; } .step > summary .m { margin-left:auto; color:var(--soft); font-size:13px; }
+.step .body { padding:0 16px 16px 52px; }
+.step p.note { color:var(--soft); margin:0 0 10px; }
+pre { font:12.5px/1.55 var(--mono); background:#faf9f6; border:1px solid var(--line); border-radius:8px; padding:12px; white-space:pre-wrap; word-break:break-word; margin:6px 0 12px; max-height:520px; overflow:auto; unicode-bidi:plaintext; }
+details.raw > summary { cursor:pointer; color:var(--accent); font-weight:600; margin:6px 0; }
+table { border-collapse:collapse; width:100%; margin:6px 0 14px; font-size:14px; }
+td, th { border-bottom:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+th { font-size:12px; color:var(--soft); font-weight:600; }
+td.k { direction:rtl; text-align:right; font-size:16px; font-family:"Noto Naskh Arabic","Geeza Pro",serif; unicode-bidi:plaintext; }
+td.s { color:var(--soft); white-space:nowrap; font-size:12px; }
+.q { font-weight:600; margin:14px 0 2px; }
+aside .run { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:9px 2px; }
+aside .run small { display:block; color:var(--soft); }
+.spin { display:inline-block; width:14px; height:14px; border:2px solid #fff; border-right-color:transparent; border-radius:50%; animation:r .8s linear infinite; vertical-align:-2px; margin-right:8px; }
+@keyframes r { to { transform:rotate(360deg); } }
+@media (max-width:600px) {
+  header { gap:12px; padding:14px 16px; }
+  main { padding:16px 12px 48px; }
+  .card { padding:14px; }
+  .tools input { min-width:0; }
+  .step > summary { gap:8px; padding:12px; flex-wrap:wrap; }
+  .step .body { padding:0 12px 12px; }
+  .step, .item { overflow-wrap:anywhere; }
+  td, th { padding:6px 4px; }
+  td.s { white-space:normal; }
+}
+</style>
+</head>
+<body>
+<header><b>hem<span>û</span> · Atelier sorani</b></header>
+<main>
+<div>
+  <form class="card" id="form">
+    <div class="row pick" style="margin-top:0">
+      <label><input type="radio" name="mode" value="written" checked> Écrit (app, notifications, site)</label>
+      <label><input type="radio" name="mode" value="dialogue"> Parlé (répliques de film, voix)</label>
+    </div>
+    <label for="text">Sens du texte <small>en français ou en anglais, une ligne par texte</small></label>
+    <textarea id="text" rows="4" placeholder="You received an offer of {{price}} for your listing."></textarea>
+    <label for="context">Contexte <small>où le texte apparaît, qui parle, la scène</small></label>
+    <input type="text" id="context" placeholder="Notification envoyée au vendeur">
+    <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">J’ai déjà un texte sorani à faire relire</summary>
+      <label for="current">Sorani actuel <small>une ligne par texte, dans le même ordre</small></label>
+      <textarea id="current" rows="3" dir="rtl"></textarea>
+    </details>
+    <div class="row">
+      <button class="go" id="go" type="submit">Écrire en sorani</button>
+      <label style="margin:0;font-weight:500">Modèle <select id="engine" style="width:auto;display:inline-block"><option value="claude">Opus</option><option value="codex">Astra (Codex)</option></select></label>
+      <label style="margin:0;font-weight:500" id="voicebox" hidden><input type="checkbox" id="voice"> Texte de voix séparé du sous-titre</label>
+      <span class="muted" id="wait"></span>
+    </div>
+    <p class="err" id="err" hidden></p>
+  </form>
+
+  <div id="out" hidden>
+    <h2>Version sorani</h2>
+    <div class="card" id="items"></div>
+    <h2>Le chemin, étape par étape</h2>
+    <p class="muted" id="summary" style="margin-top:-4px"></p>
+    <div id="steps"></div>
+  </div>
+</div>
+<aside>
+  <h2 style="margin-top:0">Demandes précédentes</h2>
+  <div id="runs" class="muted">Aucune pour l’instant.</div>
+</aside>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const SOURCES = { cordi:"dialogues de films (CORDI)", tatoeba:"phrases du quotidien (Tatoeba)", flores:"actualités, traducteurs professionnels (FLORES)",
+  tico:"santé (TICO-19)", medicine:"notices de médicaments", wikimedia:"Wikipédia traduit", conv:"conversation courante", ui:"interfaces de logiciels",
+  ted:"conférences TED", subtitles:"sous-titres de films (amateurs)", news:"presse (traduction libre)", opus100:"web mélangé (traduction libre)", awta:"corpus Awta" };
+const STEP = { proofread:"Relecture du sens", search:"Recherche dans la base", write:"Appel d’écriture", lint:"Vérifications mécaniques", repair:"Appel de réparation",
+  explain:"Explication des choix", annotate:"Appel de lecture (lettres latines et français)" };
+const NOTE = {
+  proofread:"Pour une nouvelle réplique en français, le modèle vérifie le sens et le registre sans revoir les exemples. Seules les corrections proposées apparaissent ici.",
+  search:"La base cherche des traductions proches. Elle ajoute les textes relus de l’app en mode écrit et les répliques de films en mode dialogue.",
+  write:"Première rédaction en sorani. Vous voyez les consignes complètes, le message envoyé et la réponse telle quelle.",
+  lint:"Contrôles automatiques sans modèle : lettres arabes, chiffres, mots décidés, marque.",
+  repair:"Envoyé seulement quand une vérification a signalé un problème.",
+  explain:"Le même modèle relit le travail fini et explique d’où vient chaque texte. C’est écrit après coup : le raisonnement interne du modèle pendant l’écriture n’est pas accessible.",
+  annotate:"Un appel séparé qui lit le texte final : lettres latines et traduction française littérale. Il ne change pas le sorani." };
+const HOUSE = { "=":"texte relu de l’app, même sens", "~":"texte relu de l’app, sens proche", "!":"correction passée du relecteur" };
+
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
+  const d = r.value === 'dialogue' && r.checked; if (r.checked) $('voicebox').hidden = !d;
+  if (r.checked) $('context').placeholder = d ? "Une vendeuse parle à un acheteur, film publicitaire" : "Notification envoyée au vendeur";
+}));
+
+function pre(text) { return el('pre', null, typeof text === 'string' ? text : JSON.stringify(text, null, 1)); }
+function raw(title, text, open) { const d = el('details', 'raw'); d.open = !!open; d.append(el('summary', null, title), pre(text)); return d; }
+
+function searchBody(step, task) {
+  const box = el('div');
+  if (!step.meaning_search) box.append(el('p', 'flag', 'La recherche par le sens était indisponible : mots-clés seulement.'));
+  const rank = step.ranking;
+  if (rank && rank.batches.length) {
+    const failed = rank.batches.filter(b => b.error).length;
+    box.append(el('p', 'muted', rank.model + ' · ' + rank.seconds.toLocaleString('fr-FR') + ' s de classement. Le modèle peut écarter les exemples sans rapport.'));
+    if (failed) box.append(el('p', 'flag', 'Classement indisponible pour ' + failed + ' lot(s). Ordre initial conservé.'));
+    box.append(raw('Consignes de classement', rank.system));
+    rank.batches.forEach((b, i) => {
+      if (!b.error) box.append(raw('Exemples proposés et positions retenues · lot ' + (i + 1),
+        { propositions: JSON.parse(b.input), positions: b.answer }));
+    });
+  }
+  for (const it of step.items) {
+    box.append(el('div', 'q', it.key + ' · ' + it.query));
+    if (it.use) {
+      const picked = it.use === 'memory' && it.memory.length ? 'La première traduction a été transmise au rédacteur.'
+        : it.use === 'speech' && it.speech.length ? 'Seule la première réplique entre guillemets a été transmise au rédacteur.'
+        : 'Aucun exemple transmis au rédacteur. Les résultats restent consultables ci-dessous.';
+      box.append(el('p', 'muted', picked));
+    }
+    if ((it.owner || []).length) {
+      const o = el('table'); o.append(el('tr')); o.lastChild.append(el('th', null, 'Vos remarques sur des textes proches'), el('th', null, 'Texte d’alors'), el('th', null, 'Votre remarque'));
+      for (const n of it.owner) { const tr = el('tr'); tr.append(el('td', null, n.meaning), el('td', 'k', n.ckb), el('td', null, n.note)); o.append(tr); }
+      box.append(o);
+    }
+    if (it.house.length) {
+      const t = el('table'); t.append(el('tr')); t.lastChild.append(el('th', null, 'Dans les textes de l’app'), el('th', null, 'Ligne trouvée'));
+      for (const line of it.house) { const s = line.trim(); const tr = el('tr'); tr.append(el('td', 's', HOUSE[s[0]] || 'contrôle'), el('td', null, s.slice(1).trim())); tr.lastChild.style.unicodeBidi = 'plaintext'; t.append(tr); }
+      box.append(t);
+    }
+    const t = el('table'); t.append(el('tr')); t.lastChild.append(el('th', null, 'Phrase anglaise proche'), el('th', null, 'Traduction humaine'), el('th', null, 'Source'));
+    for (const h of it.memory) { const tr = el('tr'); tr.append(el('td', null, h.en), el('td', 'k', h.ckb), el('td', 's', SOURCES[h.source] || h.source)); t.append(tr); }
+    if (it.memory.length) box.append(t); else box.append(el('p', 'muted', 'Aucune phrase proche trouvée.'));
+    if (it.speech.length) {
+      const s = el('table'); s.append(el('tr')); s.lastChild.append(el('th', null, 'Vraies paroles proches par le sens (films, podcasts)'));
+      if (it.speech_sources?.length) s.lastChild.append(el('th', null, 'Source'));
+      it.speech.forEach((x, i) => {
+        const tr = el('tr');
+        tr.append(el('td', 'k', x));
+        if (it.speech_sources?.[i]) tr.append(el('td', 's', it.speech_sources[i].title));
+        s.append(tr);
+      });
+      box.append(s);
+    }
+  }
+  return box;
+}
+
+function explainBlock(x) {
+  const w = el('div', 'why');
+  for (const [k, t] of [['used', 'Ce qui vient de la base'], ['choices', 'Choix de mots et de formes'], ['doubts', 'À vérifier par un locuteur']]) { w.append(el('h4', null, t), el('p', null, x[k] || '')); w.lastChild.dir = 'ltr'; }
+  return w;
+}
+
+function callBody(step) {
+  const box = el('div');
+  if (step.error) { box.append(el('p', 'flag', step.error)); return box; }
+  if (step.step === 'explain') for (const x of step.answer) { box.append(el('div', 'q', 'Texte ' + x.key), explainBlock(x)); }
+  box.append(raw('Consignes envoyées au modèle (' + step.system.length.toLocaleString('fr-FR') + ' caractères)', step.system));
+  box.append(raw('Message envoyé (' + step.user.length.toLocaleString('fr-FR') + ' caractères)', step.user));
+  box.append(raw('Réponse brute du modèle', step.answer, step.step !== 'explain'));
+  return box;
+}
+
+function lintBody(step) {
+  const box = el('div'); const keys = Object.keys(step.flags || {});
+  if (!keys.length && !(step.missing || []).length) box.append(el('p', null, 'Rien à signaler.'));
+  for (const k of keys) box.append(el('p', 'flag', 'Texte ' + k + ' : ' + step.flags[k].join(' ; ')));
+  if ((step.missing || []).length) box.append(el('p', 'flag', 'Textes absents de la réponse : ' + step.missing.join(', ')));
+  return box;
+}
+
+function show(run) {
+  const { task, result } = run; const trace = result.trace || [];
+  const why = {}; for (const s of trace) if (s.step === 'explain' && s.answer) for (const x of s.answer) why[x.key] = x;
+  const items = $('items'); items.replaceChildren();
+  result.items.forEach((x, i) => {
+    const src = task.items[i] || {}; const box = el('div', 'item');
+    box.append(el('div', 'src', (src.fr || src.en || '') + (src.text ? '  ·  avant : ' + src.text : '')));
+    box.append(el('div', 'ckb', x.ckb || ''));
+    if (x.say) box.append(el('div', 'muted', 'Texte dit par la voix (le texte au-dessus est le sous-titre)'), el('div', 'say', x.say));
+    if (x.latin) box.append(el('div', 'lat', x.latin));
+    if (x.fr) box.append(el('div', null, x.fr));
+    if (task.op === 'review') box.append(el('div', 'muted', x.changed ? 'Modifié : ' + (x.why || '') : 'Gardé tel quel.'));
+    else if (x.why && x.why !== 'ok') box.append(el('div', 'muted', x.why));
+    if (x.lint && x.lint.length) box.append(el('div', 'flag', 'Vérification : ' + x.lint.join(' ; ')));
+    const tools = el('div', 'tools'); const c = el('button', null, 'Copier'); c.type = 'button';
+    c.onclick = () => navigator.clipboard.writeText(x.ckb).then(() => { c.textContent = 'Copié'; setTimeout(() => c.textContent = 'Copier', 1500); });
+    tools.append(c); box.append(tools);
+    const nb = el('div', 'tools'); const ni = el('input'); ni.type = 'text'; ni.placeholder = 'Votre remarque ou correction (français, sorani en lettres kurdes ou latines)';
+    const ns = el('button', null, 'Enregistrer'); ns.type = 'button'; const nm = el('span', 'muted');
+    ns.onclick = async () => { if (!ni.value.trim()) return; ns.disabled = true;
+      const r = await fetch('/api/note', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ mode: task.mode, meaning: src.en || src.fr || '', ckb: x.say || x.ckb, note: ni.value, run: run.id }) });
+      nm.textContent = r.ok ? 'Enregistré. Le moteur la montrera au rédacteur pour les prochains textes proches.' : 'Échec de l’enregistrement.'; ns.disabled = false; if (r.ok) ni.value = ''; };
+    nb.append(ni, ns); box.append(nb, nm);
+    if (why[x.key]) { const d = el('details', 'raw'); d.append(el('summary', null, 'Pourquoi ce texte'), explainBlock(why[x.key])); box.append(d); }
+    items.append(box);
+  });
+  $('summary').textContent = `${result.model} · ${result.calls} appel${result.calls > 1 ? 's' : ''} au modèle · ${String(result.seconds).replace('.', ',')} s au total` + (result.degraded ? ' · une étape a été indisponible' : '') + ` · mode ${task.mode === 'dialogue' ? 'parlé' : 'écrit'}`;
+  const steps = $('steps'); steps.replaceChildren();
+  trace.forEach((s, i) => {
+    const d = el('details', 'step'); d.open = s.step === 'search' || s.step === 'explain';
+    const sum = el('summary'); sum.append(el('span', 'n', String(i + 1)), el('span', 't', STEP[s.step] || s.title));
+    const timing = s.ranking?.batches.length ? s.ranking : s;
+    sum.append(el('span', 'm', timing.seconds != null ? `${timing.model} · ${String(timing.seconds).replace('.', ',')} s` : 'sans modèle'));
+    const body = el('div', 'body'); body.append(el('p', 'note', NOTE[s.step] || ''));
+    body.append(s.step === 'search' ? searchBody(s, task) : s.step === 'lint' ? lintBody(s) : callBody(s));
+    d.append(sum, body); steps.append(d);
+  });
+  steps.append(raw('Demande complète envoyée au moteur (JSON)', task));
+  $('out').hidden = false;
+}
+
+async function history() {
+  try {
+    const { runs } = await (await fetch('/api/runs')).json(); const box = $('runs');
+    if (!runs.length) return; box.className = ''; box.replaceChildren();
+    for (const r of runs) { const b = el('button', 'run', r.first.slice(0, 60) + (r.n > 1 ? ` (+${r.n - 1})` : '')); b.type = 'button';
+      b.append(el('small', null, `${r.time} · ${r.mode === 'dialogue' ? 'parlé' : 'écrit'}`));
+      b.onclick = async () => { show(await (await fetch('/api/runs/' + r.id)).json()); $('out').scrollIntoView({ behavior:'smooth' }); }; box.append(b); }
+  } catch {}
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); const go = $('go'); $('err').hidden = true;
+  const body = { mode: document.querySelector('input[name=mode]:checked').value, text: $('text').value, context: $('context').value,
+    current: $('current').value, engine: $('engine').value, voice: $('voice').checked };
+  go.disabled = true; go.replaceChildren(el('span', 'spin'), 'Écriture en cours…'); const t0 = Date.now();
+  const tick = setInterval(() => $('wait').textContent = Math.round((Date.now() - t0) / 1000) + ' s', 1000);
+  try {
+    const r = await fetch('/api/run', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    const data = await r.json(); if (!r.ok) throw new Error(data.error || 'Échec');
+    show(data); history();
+  } catch (x) { $('err').textContent = x.message; $('err').hidden = false; }
+  finally { clearInterval(tick); $('wait').textContent = ''; go.disabled = false; go.textContent = 'Écrire en sorani'; }
+});
+history();
+</script>
+</body>
+</html>

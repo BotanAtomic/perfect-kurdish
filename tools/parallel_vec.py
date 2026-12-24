@@ -11,10 +11,9 @@ little-endian float32 in corpora-local/parallel-vec.f32, row i = table u row id 
 import array, ctypes, ctypes.util, heapq, json, mmap, os, sqlite3, sys, threading, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from norm import corpora_dir  # noqa: E402
+from norm import corpora_dir, studio_dir  # noqa: E402
 
-STUDIO = os.path.expanduser(os.environ.get('HEMU_SORANI_STUDIO') or
-    '~/Documents/Codex/2026-12-09/trouve-moi-tous-les-documents-qui/outputs/Hemu-Sorani')
+STUDIO = studio_dir()
 DB = corpora_dir() + '/parallel.db'
 VEC = corpora_dir() + '/parallel-vec.f32'
 DIMS = 768
@@ -23,7 +22,10 @@ DIMS = 768
 def client():
     sys.path.insert(0, STUDIO)
     from gemini_client import GeminiClient
-    return GeminiClient()
+    provider = GeminiClient()
+    if not provider.has_key:
+        raise RuntimeError('Set GEMINI_API_KEY to use meaning search')
+    return provider
 
 
 def embed(c, texts):
@@ -92,13 +94,23 @@ def build(workers):
 
 def _sgemv():
     p, i = ctypes.POINTER(ctypes.c_float), ctypes.c_int
-    f = ctypes.CDLL(ctypes.util.find_library('Accelerate')).cblas_sgemv
+    for name in ('Accelerate', 'openblas', 'blas'):
+        path = ctypes.util.find_library(name)
+        if path:
+            try:
+                f = ctypes.CDLL(path).cblas_sgemv
+                break
+            except (OSError, AttributeError):
+                continue
+    else:
+        raise RuntimeError('Install a BLAS library providing cblas_sgemv')
+    f.restype = None
     f.argtypes = [i, i, i, i, ctypes.c_float, p, i, p, i, ctypes.c_float, p, i]
     return f
 
 
 class Index:
-    """Exact cosine search over the memory-mapped vector file (Accelerate sgemv)."""
+    """Exact cosine search over the memory-mapped vector file (BLAS sgemv)."""
 
     def __init__(self):
         self.fh = open(VEC, 'rb')

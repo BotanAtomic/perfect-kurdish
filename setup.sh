@@ -1,58 +1,150 @@
-#!/bin/zsh
-# Set up the Kurdish base after `git clone`: downloads the data that is not in git
-# (corpora-local, about 14 GB unzipped, and the Soranî studio index) from this repository's
-# GitHub release, checks it, unzips it, and runs a smoke test. Credits: README.md.
-#
-#   ./setup.sh                 data into ./corpora-local and ../Hemu-Sorani
-#   ./setup.sh --agent         also link agents/sorani.md into ~/.claude/agents/ (Claude Code)
-#   ./setup.sh --mcp           also register the MCP server "sorani" (Claude Code; prints the Codex lines)
-#   ./setup.sh --no-data --mcp only register (data already installed)
-#
-# Needs: about 30 GB free disk during setup, curl, python3, unzip. Meaning search also needs
-# a Gemini key (GEMINI_API_KEY, or ~/dev/hemu/mobile/ai-tools/gemini.env).
+#!/usr/bin/env bash
+# Run from a clone. The downloads are pinned in corpora/*.sha256.
 set -euo pipefail
-RELEASE=${HEMU_KURDISH_DATA:-https://github.com/BotanAtomic/perfect-kurdish/releases/download/data-2026-12-11}
-ROOT=${0:A:h}
-STUDIO=${HEMU_SORANI_STUDIO:-${ROOT:h}/Hemu-Sorani}
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
-
-if [[ " $* " != *" --no-data "* ]]; then
-echo "Downloading data from $RELEASE (about 5.8 GB)"
-curl -fsSL "$RELEASE/SHA256SUMS" -o "$TMP/SHA256SUMS"
-for f in $(awk '{print $2}' "$TMP/SHA256SUMS"); do
-  echo "  $f"; curl -fL --retry 3 -C - "$RELEASE/$f" -o "$TMP/$f"
+umask 077
+cd -- "$(dirname -- "$0")"
+root="$PWD"
+base=${HEMU_KURDISH_DATA:-https://github.com/BotanAtomic/perfect-kurdish/releases/download/data-2026-12-11}
+extra=${HEMU_KURDISH_EXTRA:-https://github.com/BotanAtomic/perfect-kurdish/releases/download/data-2026-12-24}
+agent=0
+mcp=0
+data=1
+for arg in "$@"; do
+  case "$arg" in
+    --agent) agent=1 ;;
+    --mcp) mcp=1 ;;
+    --no-data) data=0 ;;
+    --help|-h) echo "Usage: ./setup.sh [--agent] [--mcp] [--no-data]"; exit 0 ;;
+    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+  esac
 done
-(cd "$TMP" && shasum -a 256 -c SHA256SUMS)
-cat "$TMP"/corpora-local.zip.part-* > "$TMP/corpora-local.zip"
-cat "$TMP"/hemu-sorani-studio.zip.part-* > "$TMP/hemu-sorani-studio.zip"
+python3 -I -B -c "import sqlite3; sqlite3.connect(':memory:').execute('create virtual table f using fts5(t)')"
 
-echo "Unzipping corpora-local into $ROOT"
-unzip -q -o "$TMP/corpora-local.zip" -d "$ROOT"
-echo "Unzipping the Soranî studio index into ${STUDIO:h}"
-mkdir -p "${STUDIO:h}"
-unzip -q -o "$TMP/hemu-sorani-studio.zip" -d "${STUDIO:h}"
-[[ ${STUDIO:t} == Hemu-Sorani ]] || mv "${STUDIO:h}/Hemu-Sorani" "$STUDIO"
+if command -v shasum >/dev/null; then
+  checksum=(shasum -a 256)
+else
+  checksum=(sha256sum)
 fi
 
-if [[ " $* " == *" --mcp "* ]]; then
-  if command -v claude >/dev/null; then
-    claude mcp add --scope user sorani -- python3 -I "$ROOT/tools/mcp_server.py" && echo "Registered MCP server sorani in Claude Code"
+fetch() {
+  local url=$1 manifest=$2 file digest
+  while read -r digest file; do
+    echo "Checking $file"
+    if ! echo "$digest  $file" | "${checksum[@]}" -c - >/dev/null 2>&1; then
+      if ! curl -fsSL --retry 3 -C - "$url/$file" -o "$file" ||
+         ! echo "$digest  $file" | "${checksum[@]}" -c -; then
+        echo "Retrying $file from the beginning"
+        curl -fsSL --retry 3 "$url/$file" -o "$file"
+        echo "$digest  $file" | "${checksum[@]}" -c -
+      fi
+    fi
+  done < "$manifest"
+}
+
+if (( data )); then
+  [[ ! -L corpora-local && ! -L .install-data ]] || { echo 'Choose a clean checkout.' >&2; exit 1; }
+  mkdir -p .install-data
+  (
+    cd .install-data
+    if [[ ! -d ../corpora-local ]]; then
+      fetch "$base" ../corpora/data-2026-12-11.sha256
+      cat corpora-local.zip.part-a[a-f] > base.zip
+      unzip -qo base.zip
+      unzip -qo hemu-sorani-studio.zip.part-aa -d corpora-local
+      mv corpora-local ../corpora-local
+    fi
+    if [[ ! -f ../corpora-local/.public-2026-12-24 ]]; then
+      # In particular, never mix the public row numbers with a custom corpus.
+      python3 -I -B - <<'PY'
+from pathlib import Path
+import json
+p = Path('../corpora-local')
+if not all((p / f).is_file() for f in ('sorani.db', 'sorani.db.counts.json', 'parallel.db')):
+    raise SystemExit('Incomplete base in corpora-local. Keep your data and run setup in a clean clone.')
+counts = json.loads((p / 'sorani.db.counts.json').read_text())
+if sum(counts.values()) != 8419046 or (p / 'sorani.db').stat().st_size != 8515674112:
+    raise SystemExit('This is not the December 11 base. Use a new clone or --no-data.')
+if any((p / name).exists() for name in ['speech.db', 'speech-pairs.db', 'sorani-vec.db', 'downloads-2026-12-11']):
+    raise SystemExit('Local indexes detected. Use a new clone or --no-data.')
+PY
+      fetch "$extra" ../corpora/data-2026-12-24.sha256
+      unzip -qo sorani-extra-2026-12-24.zip
+      python3 -I -B - <<'PY'
+from pathlib import Path
+from shutil import move
+src, target = Path('corpora-local'), Path('../corpora-local')
+for item in src.iterdir():
+    if (target / item.name).exists() or (target / item.name).is_symlink():
+        raise SystemExit(f'Existing {item.name}. Keep this checkout and use a new clone.')
+for item in src.iterdir():
+    move(item, target / item.name)
+move('NOTICE.txt', target / 'NOTICE-2026-12-24.txt')
+(target / '.public-2026-12-24').touch()
+PY
+    fi
+  )
+  if ! grep -q '"books-ukh"' corpora-local/sorani.db.counts.json; then
+    python3 -I -B tools/add_corpus.py ukh
   fi
-  echo "For Codex, add to ~/.codex/config.toml:"
-  echo "  [mcp_servers.sorani]"; echo "  command = \"python3\""; echo "  args = [\"-I\", \"$ROOT/tools/mcp_server.py\"]"
+  python3 -I -B tools/written_examples.py build
+  # Only remove files checked against this checkout's manifests.
+  (cd .install-data
+   python3 -I -B - <<'PY'
+from pathlib import Path
+for release in ('2026-12-11', '2026-12-24'):
+    manifest = Path('../corpora', f'data-{release}.sha256')
+    for row in manifest.read_text().splitlines():
+        Path(Path(row.split()[1]).name).unlink(missing_ok=True)
+Path('base.zip').unlink(missing_ok=True)
+PY
+  )
 fi
 
-if [[ " $* " == *" --agent "* ]]; then
+# Check the actual installed data without invoking a writer or embedding service.
+python3 -I -B - <<'PY'
+import os, sqlite3, sys
+sys.path.insert(0, os.path.abspath('tools'))
+from pathlib import Path
+from norm import studio_dir
+for name, table in [('sorani', 't'), ('parallel', 'u'), ('speech', 'c'), ('speech-pairs', 'pairs'), ('sorani-vec', 'v')]:
+    path = Path('corpora-local', name + '.db').resolve()
+    if not path.is_file():
+        raise SystemExit(f'Missing {name}.db. Run ./setup.sh in a clean clone.')
+    with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+        if not db.execute(f'select 1 from {table} limit 1').fetchone():
+            raise SystemExit(f'Empty index {name}')
+        if name in ('speech', 'parallel', 'sorani-vec'):
+            key = 'v' if name == 'speech' else 'id'
+            rows = db.execute(f'select max({key}) from {table}').fetchone()[0]
+            filename = name if name.endswith('-vec') else name + '-vec'
+            vec = path.with_name(filename + '.f32')
+            if not rows or not vec.is_file() or vec.stat().st_size != rows * 768 * 4:
+                if name == 'parallel' and vec.is_file() and 0 < vec.stat().st_size < rows * 768 * 4:
+                    print('Partial parallel vectors. Using keyword search. See corpora/EXTRA.md.', file=sys.stderr)
+                else:
+                    raise SystemExit(f'Incomplete vector file {vec.name}')
+studio = Path(studio_dir())
+if not all((studio / f).is_file() for f in ('data/studio.sqlite', 'gemini_client.py', 'retrieval.py', 'vector_search.py')):
+    raise SystemExit('Set HEMU_SORANI_STUDIO to your extracted Hemu-Sorani folder.')
+PY
+python3 -I -B tools/parallel.py Hello --keywords --max 1 >/dev/null
+if (( agent )); then
   mkdir -p ~/.claude/agents
-  ln -sf "$ROOT/agents/sorani.md" ~/.claude/agents/sorani.md
-  echo "Linked the sorani agent into ~/.claude/agents"
+  link="$HOME/.claude/agents/sorani.md"
+  if [[ -e "$link" || -L "$link" ]]; then
+    [[ -L "$link" && "$(readlink "$link")" == "$root/agents/sorani.md" ]] ||
+      { echo "Existing agent left intact at $link" >&2; exit 1; }
+  else
+    ln -s "$root/agents/sorani.md" "$link"
+  fi
 fi
-
-cd "$ROOT"
-python3 -I tools/corpus.py "سڵاو" --max 1 >/dev/null && echo "corpus: ok"
-python3 -I tools/parallel.py "Hello" --keywords --max 1 >/dev/null && echo "translation memory: ok"
-HEMU_SORANI_STUDIO="$STUDIO" python3 -I tools/semantic.py "hello" --spoken --max 1 >/dev/null \
-  && echo "meaning search: ok" || echo "meaning search: unavailable (Gemini key?)"
-echo
-echo "Done. Add to your shell profile: export HEMU_SORANI_STUDIO=\"$STUDIO\""
+if (( mcp )); then
+  if command -v claude >/dev/null; then
+    claude mcp add --scope user sorani -- python3 -I "$root/tools/mcp_server.py"
+  fi
+  echo 'For Codex, add to ~/.codex/config.toml'
+  echo '[mcp_servers.sorani]'
+  echo 'command = "python3"'
+  echo "args = [\"-I\", \"$root/tools/mcp_server.py\"]"
+fi
+echo 'Local indexes ready. Keyword search works offline. Meaning search needs GEMINI_API_KEY.'

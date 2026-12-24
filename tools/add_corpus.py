@@ -43,12 +43,22 @@ def main():
     counts = json.load(open(counts_file))
     if name in counts:
         sys.exit(f'{name} is already in the index')
+    if not glob.glob(pattern):
+        sys.exit(f'No input for {name}. See corpora/EXTRA.md.')
     from parallel import modern
     db = sqlite3.connect(HOME + '/sorani.db')
+    db.execute('begin immediate')
+    db.execute('create table if not exists added_sources(source text primary key, total integer)')
+    row = db.execute('select total from added_sources where source=?', (name,)).fetchone()
+    if row:
+        counts[name] = row[0]
+        json.dump(counts, open(counts_file, 'w'), indent=1)
+        return
     kept = skipped = 0
     seen = set()
     for i, line in enumerate(lines(pattern)):
-        for c in chunks(modern(line).replace('ـ', '')):
+        # Book vector ids refer to the original UKH import, before spelling changes.
+        for c in chunks(line if name == 'books-ukh' else modern(line).replace('ـ', '')):
             if len(c) < 25 or len(BADINI.findall(c)) >= 2:
                 skipped += 1
                 continue
@@ -61,8 +71,10 @@ def main():
             db.execute('insert into t values (?,?,?,?,?,?,?)', (n, c, name, lic, register, '', ref))
             kept += 1
         if i % 500000 == 0:
-            db.commit()
             print('lines', i, 'kept', kept, flush=True)
+    if not kept:
+        sys.exit(f'No usable passages for {name}')
+    db.execute('insert into added_sources values (?,?)', (name, kept))
     db.commit()
     counts[name] = kept
     json.dump(counts, open(counts_file, 'w'), indent=1)

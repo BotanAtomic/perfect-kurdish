@@ -1,0 +1,6 @@
+{"en": "That's too expensive, lower the price a bit.", "rejected": "زۆر گرانە، تۆزێک کەمی کەرەوە.", "note": "owner marked «کەمی کەرەوە» wrong; «ئەوە زۆر گرانە، تۆزێکی لێ داشکێنە.» natural; «دای بشکێنە» left unrated"}
+{"en": "I can't go lower, that's my last price.", "accepted": "لەوە کەمتر نابێ، ئەوە کۆتا نرخمە.", "note": "owner would rather say it with «ناتوانم … دوا نرخی منە»"}
+{"en": "I sold my old phone in one day!", "rejected": ["مۆبایلە کۆنەکەم لە یەک ڕۆژدا فرۆشت!", "مۆبایلە کۆنەکەم هەر بە یەک ڕۆژ فرۆشت!"], "note": "owner liked neither; plain «بە یەک ڕۆژ», no «لە…دا», no «هەر»"}
+{"en": "He wants to buy the bike today.", "accepted": "the third version (natural)", "rejected": "دەیەوێت ئەمڕۆ پاسکیلەکە بکڕێت.", "note": "full written forms «دەیەوێت … بکڕێت» judged wrong in speech; «دەیەوێ هەر ئەمڕۆ پایسکلەکە بکڕێ» correct but not natural"}
+{"en": "Don't throw it away, somebody needs it.", "rejected": "فڕێی مەدە ڕۆڵە، یەکێک هەیە پێویستی پێیەتی.", "note": "owner marked wrong"}
+{"en": "Where did you find this sofa?", "not_natural": ["ئەم قەنەفەیەت لە کوێ دەست کەوت؟", "ئەم قەنەفەیەت لە کوێ پەیدا کرد؟"], "note": "the third version was natural and best"}

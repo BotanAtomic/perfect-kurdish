@@ -5,7 +5,8 @@ Usage: parallel.py "<English sentence>" [--max 5] [--source cordi|tatoeba|flores
        parallel.py --batch <items.json> [--max 3]     (items: [{"id", "en"}, ...])
        parallel.py --build                            (rebuild corpora-local/parallel.db; this also
                                                        drops the meaning vectors: rerun parallel_vec.py --build)
-       parallel.py --add conv|subtitles|ted               (append a source, keeping the vectors)
+       parallel.py --add conv|subtitles|ted|awta|nllb               (append a source, keeping the vectors)
+       add --spoken to prefer dialogue matching the query grammar and omit written sources
        add --keywords to skip the meaning search (otherwise used when the vectors are complete)
 
 Sources (see corpora/MANIFEST.md), best first:
@@ -19,6 +20,7 @@ Sources (see corpora/MANIFEST.md), best first:
   ui        — software interface strings (translatewiki, Ubuntu): buttons, menus, messages
   ted       — TED talks (volunteer translators): spoken, first person, explanatory
   subtitles — film and series subtitles (OpenSubtitles, fan translations): real dialogue, uneven spelling
+  nllb      — web pages mined by NLLB (news, general), filtered to pairs whose two sides mean the same
   news      — Kurdish news and other web texts with an English version (loose, some religious text)
   opus100   — mixed web pairs, many Quran commentaries (loose)
 Lower sources rank lower. Use the hits for word choice and turns of phrase; they are not always
@@ -26,7 +28,7 @@ perfect, and the news/opus100 ones are often free renderings.
 A file tools/.parallel-exclude.json (list of strings) hides any pair whose English or
 Soranî matches one of them (used by blind benches).
 """
-import csv, json, os, re, sqlite3, sys
+import csv, hashlib, json, os, re, sqlite3, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norm import norm, corpora_dir  # noqa: E402
@@ -41,9 +43,52 @@ def key(s):
     return re.sub(r'\W+', ' ', (s or '').lower()).strip()
 
 
-TIER = {'cordi': 1, 'tatoeba': 1, 'flores': 1, 'tico': 1, 'medicine': 1, 'wikimedia': 1, 'conv': 1,
+TIER = {'nllb': 2, 'awta': 2, 'cordi': 1, 'tatoeba': 1, 'flores': 1, 'tico': 1, 'medicine': 1, 'wikimedia': 2, 'conv': 1,
         'ui': 2, 'subtitles': 2, 'ted': 2, 'news': 3, 'opus100': 3}
 WEIGHT = {1: 1.0, 2: 0.85, 3: 0.55}
+# Never shown: opus100 is 6,053 scripture sentences repeated up to 15 times under different English.
+HIDE = frozenset({'opus100'})
+# Not shown to a dialogue writer: written registers (press, encyclopedia, health notices).
+WRITTEN_ONLY = frozenset({'news', 'wikimedia', 'medicine', 'tico', 'flores'})
+FLOOR = 0.72  # pairs scored by clean_pairs.py below this cross-language similarity are mostly misaligned
+_bad = None
+_alignment = {}
+_digest_scores = {}
+
+
+def subtitle_score(k):
+    if k in _alignment:
+        return _alignment[k]
+    if _digest_scores:
+        return _digest_scores.get(hashlib.sha256('\0'.join(k).encode()).hexdigest())
+    return None
+
+
+def bad_pairs():
+    """Pairs judged misaligned (corpora-local/pair-scores-*.jsonl, below FLOOR), as (key(en), norm(ckb))."""
+    global _bad
+    if _bad is None:
+        import glob
+        _bad = set()
+        scores = os.path.join(os.path.dirname(DB), 'subtitle-scores.json')
+        if os.path.isfile(scores):
+            with open(scores, encoding='utf-8') as stream:
+                _digest_scores.update(json.load(stream))
+        for f in glob.glob(os.path.dirname(DB) + '/pair-scores-*.jsonl'):
+            for line in open(f, encoding='utf-8'):
+                d = json.loads(line)
+                k = (key(d['en']), norm(d['ckb']))
+                if d['cos'] < FLOOR:
+                    _bad.add(k)
+                else:
+                    _alignment[k] = d['cos']
+    return _bad
+
+
+def junk(en, ckb):
+    """Rows that are not a sentence pair: placeholder text, one word repeated, no Kurdish words."""
+    w = key(en).split()
+    return (len(w) >= 3 and len(set(w)) == 1) or len(re.findall('[\u0600-\u06FF]{2,}', ckb)) < 1
 AR = re.compile('[\u0600-\u06FF]')
 LAT = re.compile('[A-Za-z]')
 
@@ -131,6 +176,15 @@ def extra_rows(name):
         for en, ckb in zip(open(F + 'en').read().splitlines(), open(F + 'ku').read().splitlines()):
             if re.search('[ڕڵێۆە]', ckb):  # Soranî lines only (the set also holds Kurmancî)
                 yield 'subtitles', en, ckb
+    elif name == 'awta':  # Amini et al. 2021, 100k-pair public subset; "****" lines are section titles
+        F = corpora_dir() + '/downloads-2026-12-12/awta/100000_samples_'
+        for en, ckb in zip(open(F + 'en.txt', encoding='utf-8-sig').read().splitlines(),
+                           open(F + 'ku.txt', encoding='utf-8-sig').read().splitlines()):
+            if not en.startswith('****') and len(en.split()) >= 3:
+                yield 'awta', en, ckb.replace(' .', '.').replace(' ،', '،').replace(' ؟', '؟')
+    elif name == 'nllb':  # NLLB mined bitext, kept only where both sides mean the same (tools/add_nllb.py)
+        for r in map(json.loads, open(corpora_dir() + '/downloads-2026-12-12/nllb/nllb-filtered.jsonl', encoding='utf-8')):
+            yield 'nllb', r['en'], r['ckb']
     elif name == 'ted':
         F = D + 'opus-TED2020/TED2020.en-ku.'
         for en, ckb in zip(open(F + 'en').read().splitlines(), open(F + 'ku').read().splitlines()):
@@ -151,6 +205,8 @@ def add(name):
             continue
         seen.add(k)
         keep.append((en.strip(), ckb, s_, TIER[s_]))
+    if not keep:
+        sys.exit(f'No eligible new pairs for {name}. Check the input files and installed sources.')
     db.executemany('insert into p values (?,?,?,?)', keep)
     if db.execute("select 1 from sqlite_master where name='u'").fetchone():
         db.executemany('insert or ignore into u(en) values (?)', [(k[0],) for k in keep])
@@ -178,20 +234,72 @@ def meaning_hits(db, idx, vec, k, source=None):
     return out
 
 
-def search(db, text, n, source=None, excl=frozenset(), idx=None, vec=None):
-    """Keyword hits, fused with meaning hits when the vectors exist (reciprocal rank, weighted by source trust)."""
-    lists = [keyword_hits(db, text, n * 12, source)]
+def distinct_examples(ranked, n):
+    """Keep the rank of each English meaning, but prefer its best aligned subtitle.
+
+    Film exports often repeat the same sentence with speaker dashes, bidi marks,
+    or several translations. Keep one example per source sentence and target.
+    """
+    if n <= 0:
+        return []
+    best = {}
+    for en, ckb, src in ranked:
+        e = key(en)
+        quality = (subtitle_score((e, norm(ckb))) or 0) if src == 'subtitles' else 1
+        if e not in best or quality > best[e][0]:
+            best[e] = (quality, en, ckb, src)
+    out, seen = [], set()
+    for _, en, ckb, src in best.values():
+        if src == 'subtitles':
+            en = re.sub(r'^[-–—]\s+', '', en.lstrip())
+            ckb = re.sub('[\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', ckb)
+            ckb = re.sub(r'^[-–—]\s+', '', ckb.lstrip())
+        target = key(norm(ckb))
+        if target and target not in seen:
+            out.append((en, ckb, src))
+            seen.add(target)
+            if len(out) == n:
+                break
+    return out
+
+
+def search(db, text, n, source=None, excl=frozenset(), idx=None, vec=None, keywords=True, skip=frozenset(), spoken=False):
+    """Keyword hits, fused with meaning hits when the vectors exist (reciprocal rank, weighted by source trust).
+    keywords=False keeps the meaning hits only: for a query that is not English, whose words would match
+    English sentences by accident (the meaning search works across languages).
+    skip: sources to leave out, on top of HIDE; misaligned and junk rows are always left out."""
+    bad = bad_pairs()
+    if spoken:
+        skip = skip | WRITTEN_ONLY
+    lists = [keyword_hits(db, text, n * 12, source)] if keywords or idx is None or vec is None else []
     if idx is not None and vec is not None:
         lists.append(meaning_hits(db, idx, vec, n * 12, source))
     score, pair = {}, {}
+    query_key = key(text)
     for hits in lists:
         for rank, (en, ckb, src, tier) in enumerate(hits):
             k = (key(en), norm(ckb))
-            if key(en) in excl or norm(ckb) in excl or key(en) == key(text):
+            if k[0] in excl or k[1] in excl or (spoken and key(k[1]) in excl):
                 continue
-            score[k] = score.get(k, 0) + WEIGHT[int(tier)] / (20 + rank)
+            if not spoken and k[0] == query_key:
+                continue
+            if src in HIDE or src in skip or k in bad or junk(en, ckb):
+                continue
+            if src == 'subtitles':
+                quality = subtitle_score(k)
+                if quality is not None and quality < FLOOR:
+                    continue
+            score[k] = score.get(k, 0) + WEIGHT[TIER.get(src, int(tier))] / (20 + rank)
             pair[k] = (en, ckb, src)
-    return [pair[k] for k in sorted(score, key=score.get, reverse=True)[:n]]
+    ranked = sorted(score, key=score.get, reverse=True)
+    if spoken:
+        from dialogue_rank import features, preference
+        query = features(text)
+        ranked = ranked[:max(50, n * 2)]
+        # Preserve evidence shared by both searches, especially rare nouns and verbs.
+        ranked.sort(key=lambda k: (k[0] == query_key, score[k] * preference(query, features(pair[k][0]))),
+                    reverse=True)
+    return distinct_examples((pair[k] for k in ranked), n)
 
 
 def meaning_index(texts, use):
@@ -205,7 +313,8 @@ def meaning_index(texts, use):
         total = db.execute('select max(id) from u').fetchone()[0]
         if not os.path.exists(pv.VEC) or os.path.getsize(pv.VEC) // (4 * pv.DIMS) < total:
             return none
-        return pv.Index(), pv.embed(pv.client(), texts)
+        provider = pv.client()
+        return pv.Index(), pv.embed(provider, texts)
     except Exception as e:  # no network or no key: keywords only, and say so
         print(f'# meaning search unavailable ({type(e).__name__}); keyword hits only', file=sys.stderr)
         return none
@@ -231,11 +340,11 @@ def main():
         idx, vecs = meaning_index([it['en'] for it in items], use)
         for it, vec in zip(items, vecs):
             print(f"## {it['id']} | {it['en']}")
-            for en, ckb, src in search(db, it['en'], n or 3, source, excl, idx, vec):
+            for en, ckb, src in search(db, it['en'], n or 3, source, excl, idx, vec, spoken='--spoken' in a):
                 print(f'  [{src}] {en} => {ckb}')
         return
     idx, vecs = meaning_index([a[0]], use)
-    for en, ckb, src in search(db, a[0], n or 5, source, excl, idx, vecs[0]):
+    for en, ckb, src in search(db, a[0], n or 5, source, excl, idx, vecs[0], spoken='--spoken' in a):
         print(f'- [{src}] {en} => {ckb}')
 
 

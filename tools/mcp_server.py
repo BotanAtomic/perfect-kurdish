@@ -34,6 +34,8 @@ TASK_SCHEMA = {
                  "description": "written: app, notifications, site, store, captions. dialogue: film lines, voice-overs, characters speaking."},
         "context": {"type": "string", "description": "Where the texts appear, who speaks, the premise, any instruction."},
         "items": {"type": "array", "items": {"type": "object", "properties": ITEM_PROPS, "required": ["key"]}},
+        "rerank": {"type": "boolean", "description": "Dialogue only. Rank examples before writing (default true)."},
+        "proofread": {"type": "boolean", "description": "Check new French dialogue against its source."},
         "voice": {"type": "boolean", "description": "Dialogue: also return the voice text (say) apart from the on-screen text."},
         "screen": {"type": "array", "items": {"type": "object"}, "description": "On-screen texts of a film [{shot, text}]."},
         "engine": {"type": "string", "enum": ["claude", "codex"], "description": "LLM that writes (default claude/Opus)."},
@@ -42,17 +44,19 @@ TASK_SCHEMA = {
 }
 TOOLS = [
     {"name": "sorani_write",
-     "description": "Write Central Kurdish (Soranî) for hemû from a meaning, with the Kurdish base (translation memory, reviewed app strings, reviewer corrections, real spoken lines, house rules, lint). Returns per item: ckb, say (voice text, dialogue with voice), latin reading, French meaning, whether it changed, why. Takes 30–90 s.",
+     "description": "Write Central Kurdish (Soranî) for hemû from a meaning, with the Kurdish base (translation memory, reviewed app strings, reviewer corrections, real spoken lines, house rules, lint). Returns per item: ckb, say (voice text, dialogue with voice), latin reading, French meaning, whether it changed, why. Dialogue ranking uses the selected writer.",
      "inputSchema": TASK_SCHEMA},
     {"name": "sorani_review",
      "description": "Review existing Soranî texts (give text on every item): keeps correct ones word for word, corrects the rest with a reason. Same output as sorani_write.",
      "inputSchema": TASK_SCHEMA},
     {"name": "sorani_search",
-     "description": "Search the Kurdish base. source: memory (English→Soranî human translations), spoken (film/podcast lines by meaning, any language), corpus (8 M Soranî passages by keyword), app (hemû's app strings and reviewer corrections).",
+     "description": "Search the Kurdish base. source: memory (English→Soranî human translations), spoken (ranked bilingual examples and spoken lines by meaning, any language), corpus (Soranî passages by keyword), app (hemû's app strings and reviewer corrections).",
      "inputSchema": {"type": "object", "properties": {
          "query": {"type": "string"},
+         "engine": {"type": "string", "enum": ["claude", "codex"], "description": "Spoken search selector."},
+         "rerank": {"type": "boolean", "description": "Rank spoken search results (default true)."},
          "source": {"type": "string", "enum": ["memory", "spoken", "corpus", "app"]},
-         "max": {"type": "integer"}}, "required": ["query", "source"]}},
+         "max": {"type": "integer", "minimum": 1, "maximum": 100}}, "required": ["query", "source"]}},
 ]
 
 
@@ -62,18 +66,35 @@ def log(*a):
 
 def search(args):
     q, src, n = args['query'], args['source'], str(args.get('max') or 6)
+    if not isinstance(q, str) or not q.strip() or q.lstrip().startswith('-'):
+        return 'Please supply search text without a leading dash.', True
+    if not n.isdecimal() or not 1 <= int(n) <= 100:
+        return 'max must be an integer from 1 to 100.', True
+    if args.get('engine') not in (None, 'claude', 'codex'):
+        return 'Unknown engine.', True
     cmd = {'memory': ['parallel.py', q, '--max', n], 'spoken': ['semantic.py', q, '--spoken', '--max', n],
            'corpus': ['corpus.py', q, '--max', n], 'app': ['find.py', q]}[src]
+    if src == 'spoken':
+        if args.get('engine'):
+            cmd.extend(['--engine', args['engine']])
+        if args.get('rerank') is False:
+            cmd.append('--no-rerank')
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, cmd[0])] + cmd[1:], capture_output=True,
                        text=True, cwd=os.path.dirname(HERE), timeout=180)
-    return (r.stdout or r.stderr or 'no result').strip()
+    if r.returncode:
+        reason = 'Check the Studio path and GEMINI_API_KEY.' if src == 'spoken' else 'Run ./setup.sh first.'
+        return f'{src} search failed. {reason}', True
+    return (r.stdout or 'no result').strip(), False
 
 
 def call(name, args):
     if name == 'sorani_search':
-        return search(args), False
+        return search(args)
     import engine
     task = {k: args.get(k) for k in ('mode', 'context', 'items', 'voice', 'screen')}
+    task['rerank'] = args.get('rerank', True)
+    if 'proofread' in args:
+        task['proofread'] = args['proofread']
     task['op'] = 'review' if name == 'sorani_review' else 'write'
     res = engine.run_task(task, args.get('engine') or os.environ.get('SORANI_ENGINE') or 'claude')
     return json.dumps(res, ensure_ascii=False, indent=1), res.get('status') != 'ok'
