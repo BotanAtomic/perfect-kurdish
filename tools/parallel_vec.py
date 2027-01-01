@@ -113,13 +113,12 @@ class Index:
     """Exact cosine search over the memory-mapped vector file (BLAS sgemv)."""
 
     def __init__(self):
-        self.fh = open(VEC, 'rb')
-        self.mm = mmap.mmap(self.fh.fileno(), 0, access=mmap.ACCESS_READ)
+        # A private copy-on-write mapping lets ctypes read the shared file pages in place.
+        with open(VEC, 'rb') as f:
+            self.mm = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_COPY)
         self.n = len(self.mm) // (4 * DIMS)
         self.gemv = _sgemv()
-        # ctypes cannot point into a read-only mmap; read once into a C array (about 1.4 GB).
-        self.mat = (ctypes.c_float * (self.n * DIMS))()
-        ctypes.memmove(self.mat, self.mm[:self.n * DIMS * 4], self.n * DIMS * 4)
+        self.mat = (ctypes.c_float * (self.n * DIMS)).from_buffer(self.mm)
         self.scores = (ctypes.c_float * self.n)()
 
     def top(self, vec, k):

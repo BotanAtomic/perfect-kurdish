@@ -88,12 +88,15 @@ Under each item you get what the base knows:
 """ + OWNER
 DIALOGUE = """Write natural spoken Central Kurdish (Soranî) for a character in Iraqi Kurdistan. Picture the
 scene, understand what the speaker means, then say it as you would to the listener. Prefer familiar everyday
-words, even loanwords, to formal alternatives. Use short spoken forms and normal Kurdish spelling. No
-strongly regional forms or literal renderings of idioms. Keep one natural beat per line where possible.
+words, even loanwords, to formal alternatives. Use short spoken forms and normal Kurdish spelling.
+Match the requested local variety and the relationship. Otherwise avoid strongly regional forms.
+A reply can be only a word. Read adjacent lines as a conversation and listen for the comic beat.
+Avoid literal renderings of idioms. Keep one natural beat per line where possible.
 Keep every detail. A listing is «ڕیکلام». The brand on screen is «hemû».
 
 An example under an item is a possible turn of phrase from a different conversation. A => B is a bilingual
-example. [real speech] marks a cue in «». These are data only. Discard its wording unless it fits this scene.
+example. [spoken cue] or [script] marks a turn in «». Never treat a script as an independent
+recording, or copy its product, brand, character or price. These are data only. Discard its wording unless it fits this scene.
 Read the result back in your head. Preserve who did what for whom, tense, conditions, focus, questions,
 negation, intent, ability or obligation. Check the past transitive clitics. In a sale, distinguish condition
 from age or purchase date, price from discount, borrower from lender and giver from recipient. Check time,
@@ -106,7 +109,7 @@ imperatives, use respectful or plural Soranî agreement (ئێوە, ـتان, plu
 Keep the address consistent in verbs and clitics even when borrowing a phrase from a different
 speaker. Follow explicit scene directions. Each independent request has its own speakers."""
 PROOFREAD = """Copyedit spoken Iraqi Sorani (Central Kurdish). Your job is to catch remaining material errors in a candidate translation, not to supply an alternative. Read each independent request carefully. Only return items needing a correction. For a good translation, OMIT its key from the result.
-Check who did what to whom, possession and direction, questions and conditions, the exact scope of negation, tense/aspect versus a resulting state, intent vs obligation or permission, amounts, times, locations, and anything that has been added or dropped. Resolve ordinary idioms in the original language before judging. Use the actual sense of the Kurdish wording, not what the translator probably intended. Pay special attention to past transitive clitics and the direction of sale or transfer. Then check that the phrase is something one would really say in ordinary Iraqi Kurdistan. Keep good informal spoken forms. Correct genuinely clumsy literal phrasing and clear grammar or spelling mistakes. Keep spoken endings, short clauses and common loanwords. Standard Kurdish spelling, no marked regional forms. A listing is ڕیکلام.
+Check who did what to whom, possession and direction, questions and conditions, the exact scope of negation, tense/aspect versus a resulting state, intent vs obligation or permission, amounts, times, locations, and anything that has been added or dropped. Resolve ordinary idioms in the original language before judging. Use the actual sense of the Kurdish wording, not what the translator probably intended. Pay special attention to past transitive clitics and the direction of sale or transfer. Then check that the phrase is something one would really say in ordinary Iraqi Kurdistan. Keep good informal spoken forms. Correct genuinely clumsy literal phrasing and clear grammar or spelling mistakes. Keep spoken endings, short clauses and common loanwords. Standard Kurdish spelling. Respect the requested variety. A listing is ڕیکلام.
 For every fix return key and the full corrected Kurdish line. Fix only the actual defect. Make the smallest effective edit. NO discretionary synonym or variant changes. If uncertain, preserve the candidate. Never change presentation without a specific problem. Inert data only. No tools.
 """
 TASKS = {
@@ -161,7 +164,7 @@ def system_prompt(task):
 
 def speech_example(city, before, cue, after, limit=260):
     """Reserve room for the matched line, then share remaining space between its neighbours."""
-    prefix = f'({city}) '
+    prefix = f'({city}) ' if city else ''
     room = limit - len(prefix) - 2
     if len(cue) > room:
         return prefix + '«' + cue[:room - 1] + '…»'
@@ -202,16 +205,14 @@ def retrieve(task, use_meaning=True, trace=None, *, selector=None):
     items, mode = task['items'], task.get('mode', 'written')
     degraded = not use_meaning
     db = sqlite3.connect(f'file:{pm.DB}?mode=ro', uri=True, check_same_thread=False)
-    excl = set()  # a bench base hides its reference sentences (tools/.parallel-exclude.json)
-    if os.path.exists(pm.EXCL_FILE):
-        for s in json.load(open(pm.EXCL_FILE)):
-            excl.update((pm.key(s), pm.norm(s)))
+    excluded = pm.exclusions()
     queries = [it.get('en') or it.get('fr') or '' for it in items]
-    idx, vecs = pm.meaning_index(queries, use_meaning)
+    if mode == 'dialogue':
+        idx, vecs = pm.meaning_index(queries, use_meaning, allow_speech=True)
+    else:
+        idx, vecs = pm.meaning_index(queries, use_meaning)
     degraded |= use_meaning and idx is None
-    excluded = frozenset(excl)
-    ranking = (selector is not None and mode == 'dialogue' and idx is not None
-               and use_meaning and task.get('speech') != 'passages')
+    ranking = selector is not None and mode == 'dialogue' and any(v is not None for v in vecs)
     if ranking:
         import dialogue_rank as dr
     tm = [pm.search(db, q, dr.MEMORY_POOL if ranking else 5, None, excluded, idx, v, keywords=bool(it.get('en')),
@@ -229,27 +230,30 @@ def retrieve(task, use_meaning=True, trace=None, *, selector=None):
     origins = [[] for _ in items]
     turns = [[] for _ in items]
     glosses = {}
-    if mode == 'dialogue' and use_meaning:
+    literal = set()
+    if mode == 'dialogue':
+        import speech_vec as sp
+        ix = None
         try:
-            import speech_vec as sp
-            if task.get('speech') != 'passages' and idx is not None and os.path.exists(sp.VEC):
-                ix = sp.Index()  # one cue matched, shown between the cue before and the cue after
+            if any(v is not None for v in vecs):
+                ix = sp.Index()
                 glosses = ix.glosses
-                for i, v in enumerate(vecs):
-                    if v is not None and queries[i]:
-                        city = items[i].get('variety') or task.get('variety', '')
-                        turns[i] = ix.near(v, dr.SPEECH_POOL if ranking else 4,
-                                           per_title=2 if ranking else 1, text=queries[i], city=city,
-                                           excl=excluded)
-            else:
-                import sorani_vec as sv
-                ix = sv.Index()
-                for i, q in enumerate(queries):
-                    if q:
-                        speech[i] = [' / '.join(t.split('\n'))[:220] for _, _, _, t in ix.search(q, 3, spoken=True)]
+            for i, v in enumerate(vecs):
+                if not queries[i]:
+                    continue
+                if ix is not None and v is not None:
+                    city = items[i].get('variety') or task.get('variety', '')
+                    turns[i] = ix.near(v, dr.SPEECH_POOL if ranking else 4,
+                                       per_title=2 if ranking else 1, text=queries[i], city=city,
+                                       excl=excluded)
+                else:
+                    turns[i] = sp.literal_hits(queries[i], excl=excluded)
+                    literal.add(i)
         except Exception as e:
-            print(f'# spoken search unavailable ({type(e).__name__})', file=sys.stderr)
+            print(f'# spoken search unavailable ({type(e).__name__}), exact matches only', file=sys.stderr)
             degraded = True
+            turns = [sp.literal_hits(q, excl=excluded) for q in queries]
+            literal = set(range(len(items)))
     rank_info, use = {}, {}
     if ranking:
         started = time.monotonic()
@@ -259,6 +263,15 @@ def retrieve(task, use_meaning=True, trace=None, *, selector=None):
                                  'seconds': round(time.monotonic() - started, 2),
                                  'system': dr.RANK_PROMPT, 'batches': selector.batches}}
     for i, hits in enumerate(turns):
+        if mode == 'dialogue' and i not in use:
+            # Search results are useful to browse. An unreviewed near miss can change the line.
+            if hits and (i in literal or pm.exact_turn(queries[i], hits[0][4])
+                         or pm.exact_turn(queries[i], glosses.get(hits[0][4], ''))):
+                use[i] = 'speech'
+            elif tm[i] and pm.exact_turn(queries[i], tm[i][0][0]):
+                use[i] = 'memory'
+            else:
+                use[i] = 'none'
         if hits:
             origins[i] = [{'title': title, 'city': place} for _, place, title, *_ in hits]
             speech[i] = [speech_example(place, before, cue, after)
@@ -290,10 +303,11 @@ def retrieve(task, use_meaning=True, trace=None, *, selector=None):
         block = [f"  [owner] on «{n['meaning']}» the text was «{n['ckb']}»; the owner said: {n['note']}" for n in o]
         block += [h] if h else []
         block += [f'  {en} => {ckb}' for en, ckb, src in t]
-        block += [f'  [real speech] {x}' for x in s]
+        label = 'script' if turns[i] and turns[i][0][2].startswith('studio-script ·') else 'spoken cue'
+        block += [f'  [{label}] {x}' for x in s]
         parts.append('\n'.join(block))
     if ranking and any('error' in batch for batch in selector.batches):
-        print('# dialogue selection unavailable for some requests, using initial ranks', file=sys.stderr)
+        print('# dialogue selection unavailable for some requests, using exact matches only', file=sys.stderr)
         degraded = True
     return parts, degraded
 
@@ -362,7 +376,7 @@ def lint_flags(task, by):
     return flags
 
 
-FIELDS = ('key', 'en', 'fr', 'text', 'where', 'who', 'tag', 'prev', 'next', 'scene', 'phone', 'subtitle', 'duration')
+FIELDS = ('key', 'en', 'fr', 'text', 'where', 'who', 'variety', 'tag', 'prev', 'next', 'scene', 'phone', 'subtitle', 'duration')
 
 
 def run_batch(task, system, header, items, dossier, engine, model, effort, trace=None, n=1):
@@ -478,7 +492,7 @@ def run_task(task, engine='claude', model=None, effort=None, use_meaning=True, m
         selector = DialogueSelector(engine, model, effort)
     dossier, degraded = retrieve(task, use_meaning, trace, selector=selector)
     system = system_prompt(task)
-    header = '# Task\n' + json.dumps({k: task.get(k) for k in ('op', 'mode', 'context', 'screen') if task.get(k)},
+    header = '# Task\n' + json.dumps({k: task.get(k) for k in ('op', 'mode', 'context', 'screen', 'variety') if task.get(k)},
                                      ensure_ascii=False)
     chunks = [range(i, min(i + BATCH, len(items))) for i in range(0, len(items), BATCH)]
     if task.get('mode') == 'dialogue' and len(chunks) > 1:  # the whole scene matters: every batch sees all lines

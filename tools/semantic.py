@@ -5,12 +5,9 @@
 
 --spoken uses the dialogue engine's bilingual examples and actual spoken cues.
 The selector only returns positions. It can leave out unhelpful results.
---no-rerank uses vector matches and Studio passages without a language model.
---no-app only searches the Studio index, excluding app strings and notes.
-Needs the studio folder below; it reads the studio's index and
-its Gemini embedding client (the key stays inside that client, never printed).
-Each hit shows its collection: cinema/speech/parallel = spoken, wiki = written,
-hemu = the app's own strings.
+--no-rerank uses only the speech index in dialogue mode.
+--no-app excludes app strings in the general Studio search. Speech never uses them.
+Exact checked glosses remain searchable without a key.
 """
 import argparse, os, sys
 
@@ -18,25 +15,33 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norm import studio_dir  # noqa: E402
 
 STUDIO = studio_dir()
-SPOKEN = {'cinema', 'speech', 'parallel'}
 APP = {'hemu', 'notes'}
 
 
-def dialogue_hits(client, text, count):
-    """Match the same cue vectors as the writer, keeping the matched line visible."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+def dialogue_hits(text, count):
+    """Match one turn at a time. Never pad a speech query with written passages."""
     import speech_vec as sp
+    import parallel_vec as pv
     import engine
-    if not os.path.isfile(sp.DB) or not os.path.isfile(sp.VEC):
-        return []
-    vec = client.embed_documents([text[:2000]])[0]
+    import parallel as pm
+    glosses = {}
+    try:
+        client = pv.client()
+        index = sp.Index()
+        vec = client.embed_documents([text[:2000]])[0]
+        hits = index.near(vec, count, text=text, excl=pm.exclusions())
+    except Exception as exc:
+        print(f'# Dialogue search limited to exact checked matches ({type(exc).__name__}).', file=sys.stderr)
+        hits = sp.literal_hits(text, count, pm.exclusions())
+    else:
+        glosses = index.glosses
     return [f'- [cue · {title}] {engine.speech_example(city, before, cue, after)}'
-            for _, city, title, before, cue, after in sp.Index().near(vec, count, text=text)]
+            + (f' ({glosses[cue]})' if cue in glosses else '')
+            for _, city, title, before, cue, after in hits]
 
 
 def ranked_dialogue(text, provider):
     """Use the same cross-language retrieval and evidence as the writer."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import engine
     # The query may be in any language. Avoid spurious English keyword matches.
     task = {'mode': 'dialogue', 'items': [{'key': 'query', 'fr': text}]}
@@ -68,6 +73,17 @@ def main():
     a = p.parse_args()
     if a.max <= 0:
         return
+    if a.spoken:
+        lines = None
+        if not a.no_rerank and not a.no_app:
+            try:
+                lines = ranked_dialogue(a.text, a.engine)
+            except Exception as exc:
+                print(f'# ranked search unavailable ({type(exc).__name__})', file=sys.stderr)
+        if lines is None:
+            lines = dialogue_hits(a.text, a.max)
+        print('\n'.join(lines[:a.max]) or '# no useful dialogue match')
+        return
     if not os.path.isdir(STUDIO):
         sys.exit(f'studio folder not found: {STUDIO}')
     sys.path.insert(0, STUDIO)
@@ -77,32 +93,12 @@ def main():
     if not client.has_key:
         sys.exit('no Gemini key available to the studio client')
     shown = 0
-    if a.spoken and not a.no_app and a.max > 0:
-        if not a.no_rerank:
-            try:
-                lines = ranked_dialogue(a.text, a.engine)
-            except Exception as exc:
-                print(f'# ranked search unavailable ({type(exc).__name__})', file=sys.stderr)
-                lines = None
-            if lines is not None:
-                print('\n'.join(lines[:a.max]) or '# no useful dialogue match')
-                return
-        try:
-            for line in dialogue_hits(client, a.text, min(4, a.max)):
-                print(line)
-                shown += 1
-        except Exception as exc:
-            print(f'# cue search unavailable ({type(exc).__name__}); using Studio passages', file=sys.stderr)
-        if shown >= a.max:
-            return
     db = os.path.join(STUDIO, 'data', 'studio.sqlite')
-    hits, info = retrieval.search(db, a.text, mode='tiktok' if a.spoken else 'translation',
+    hits, info = retrieval.search(db, a.text, mode='translation',
                                   strategy='vector', embed_query=client.embed_query, limit=50)
     for h in hits:
         group = h.get('collection')
         if a.no_app and group in APP:
-            continue
-        if a.spoken and group not in SPOKEN:
             continue
         body = ' / '.join((h.get('text') or '').split('\n'))
         print(f"- [{group}{' · ' + h['region'] if h.get('region') else ''}] {body[:300]}")

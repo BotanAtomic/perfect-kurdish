@@ -22,6 +22,7 @@ ITEM_PROPS = {
     "fr": {"type": "string", "description": "The meaning in French (if no English)."},
     "text": {"type": "string", "description": "Current Soranî: required for review, optional draft for write."},
     "where": {"type": "string", "description": "Where it appears (button, notification title, …)."},
+    "variety": {"type": "string", "description": "Preferred regional speech, for example Hewlêr."},
     "who": {"type": "string", "description": "Dialogue: who speaks."},
     "tag": {"type": "string", "description": "Dialogue: voice direction."},
     "prev": {"type": "string", "description": "Dialogue: the line before."},
@@ -32,6 +33,7 @@ TASK_SCHEMA = {
     "properties": {
         "mode": {"type": "string", "enum": ["written", "dialogue"],
                  "description": "written: app, notifications, site, store, captions. dialogue: film lines, voice-overs, characters speaking."},
+        "variety": ITEM_PROPS["variety"],
         "context": {"type": "string", "description": "Where the texts appear, who speaks, the premise, any instruction."},
         "items": {"type": "array", "items": {"type": "object", "properties": ITEM_PROPS, "required": ["key"]}},
         "rerank": {"type": "boolean", "description": "Dialogue only. Rank examples before writing (default true)."},
@@ -91,7 +93,7 @@ def call(name, args):
     if name == 'sorani_search':
         return search(args)
     import engine
-    task = {k: args.get(k) for k in ('mode', 'context', 'items', 'voice', 'screen')}
+    task = {k: args.get(k) for k in ('mode', 'context', 'items', 'voice', 'screen', 'variety')}
     task['rerank'] = args.get('rerank', True)
     if 'proofread' in args:
         task['proofread'] = args['proofread']

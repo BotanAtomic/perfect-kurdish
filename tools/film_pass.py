@@ -9,6 +9,7 @@ Input (stdin):
   {"film": "<id>", "premise": "<one or two sentences>",
    "screen": [{"shot", "text"}, ...]?   (on-screen texts the viewer sees: prices, stamps, cards),
    "lines": [{"key", "scene", "who", "tag", "fr", "en"?, "draft"?, "prev"?, "next"?, ...}, ...]}
+  An optional variety on a film or line prefers dialogue from that region.
   fr/en = what the line must make the viewer understand; draft = the film agent's Soranî.
   Any other field on a line (phone, duration, subtitle…) is passed to the model as context.
 
@@ -55,11 +56,9 @@ def main():
         it = {k: v for k, v in ln.items() if k != 'draft'}
         if ln.get('draft'):
             it['text'] = ln['draft']
-        if not it.get('en') and ln.get('fr'):
-            it['en'] = ln['fr']  # the studio's "fr" field may hold English: either serves the search
         items.append(it)
     task = {'op': 'write', 'mode': 'dialogue', 'voice': True, 'rerank': not a.no_rerank,
-            'screen': batch.get('screen') or [],
+            'screen': batch.get('screen') or [], 'variety': batch.get('variety', ''),
             'context': f"Studio ad film {batch.get('film') or ''}. Premise: {batch.get('premise') or ''}\n"
                        f"Each item is a spoken line; text is the film agent's draft (keep it when it is right: "
                        f"every change costs a re-recording). {SLOGAN}",

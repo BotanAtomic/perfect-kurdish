@@ -16,3 +16,15 @@ and judged by ear. These rules apply to spoken lines only (films, voice-overs), 
    a listening test against another writer): a car is «سەیارە», not «ئۆتۆمبێل»; download is «داونلۆد بکە», not
    «دایبەزێنە»; the last price is «ئاخر نرخ», not «کۆتا نرخ». The same goes for literal renderings: "the phone
    hasn't stopped ringing" is «مۆبایلەکەت بێدەنگ نابێت», not «لە زەنگ لێدان نەوەستاوە». Spoken lines only.
+
+## Applying these rules in conversation
+
+- Listen to the preceding question. Keep an elliptical answer or repeated refusal if a speaker would
+  actually answer that way. Avoid explaining the joke or repeating information the listener already has.
+- In familiar complaints about something that keeps happening, «هەر» can express the repetition.
+  Keep «هەمیشە» when the meaning needs an explicit “always”. A television remote is «کۆنترۆڵ»
+  in Iraqi dialogue. Keep its suffixes and use the same word in the subtitle.
+- Shortening a verb never authorizes removing the second-person possessive «ـت» or changing the
+  addressee. Check pronouns and clitics aloud. Preserve the final possessive sound in health greetings.
+- Never import a neighbour's words into a line. Preserve amounts, units, dates and the direction
+  of an offer, a payment or a phone call. Ask for the missing context only if it changes the meaning.
