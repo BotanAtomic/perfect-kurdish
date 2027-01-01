@@ -84,14 +84,18 @@ Details per source: `corpora/MANIFEST.md`; per passage in the studio index: the 
 
 `tools/engine.py` writes or reviews Soranî with the whole base. Select the writer with
 `--engine claude` (default, Opus) or `--engine codex`. Written mode retrieves reviewed app
-strings, corrections and parallel examples. Dialogue mode also looks up spoken turns.
+strings, corrections and parallel examples. Dialogue mode uses original spoken turns and
+bilingual examples from CORDI, conversational pairs, Tatoeba and subtitles. It excludes
+software strings, news, Wikipedia and unrecognized sources. Set the optional `variety`
+on a film, task or line to prefer examples from a particular region.
 With meaning search, the same writer first ranks up to 16 bilingual examples and 20 cues
 per request, in groups of up to 12 requests. It selects up to four positions per list and
 can leave a list empty. The writer sees at most one close example, without neighbouring
 turns, plus any relevant owner notes. Search and trace keep the ranked lists, neighbouring
 turns and source labels for inspection. Example text always comes from the base. This adds a
 model call per group. Use `--no-rerank` or the JSON task field `"rerank": false` for direct search.
-A failed selection keeps the original order and reports `degraded: true`.
+Without selection, the writer receives an exact example or none. The trace still shows
+nearby results. A failed selection reports `degraded: true`.
 Writing uses one call per 25 items, plus a repair if lint flags a problem and an optional
 reading. New French dialogue also gets a separate check against its source, without the
 retrieved examples. This adds one call per batch. It skips voice pairs, reviews and existing
@@ -101,6 +105,46 @@ both added calls. See the task format at the top of the file.
 Other agents use it through the MCP server `tools/mcp_server.py` (stdio, no network port), with
 three tools: `sorani_write`, `sorani_review`, `sorani_search`. `./setup.sh --no-data --mcp`
 registers it in Claude Code and prints the lines for Codex.
+
+## Spoken search
+
+The public installation includes the speech index. Try these commands from the repository root.
+
+```sh
+python3 -I tools/parallel.py "How much is it?" --spoken --keywords
+python3 -I tools/semantic.py "How much is it?" --spoken --no-rerank
+```
+
+The first command searches offline. The second matches individual turns by meaning
+when an embedding key is available. Offline it looks for exact matches in checked
+bilingual turns. A question and a statement are distinct. If a match is missing,
+the search can return no examples. A spoken query never falls back to the mixed Studio index.
+
+### Optional local recordings
+
+For a private collection, keep your data under the ignored `corpora-local/` directory.
+The public download does not contain a private collection. With a reviewed `spoken.db`,
+run `python3 -I tools/spoken_index.py` to build `speech-dialogue.db` alongside the existing
+speech vectors. This reuses cached vectors locally. Only use `--embed-missing` if you
+can send the uncached lines to Gemini and accept the associated charges. Rebuild after
+changing the source database or the base speech index. An interrupted build can resume.
+
+The optional SQLite input needs these tables or views.
+
+- `sources(work, title, genre)` has one row per recording.
+- `reference_cues(uid, work, pos, ckb, variety, source, register, ref, start_ms, end_ms, method, uncertain, speech_id)`
+  has one row per turn. Use a unique text ID, integer position within the recording,
+  original millisecond offsets and an optional matching `speech.db` cue ID. Keep gaps in
+  the positions when removing a line. Use `private-speech`, `spoken-ear`, `ear` and
+  `uncertain=0` for a checked local recording. The allowed source and register names
+  are in `tools/spoken_index.py`. Include all the sources you want in this selection.
+- For keyword lookup, include the same FTS5 table `t` as in `tools/build_index.py`
+  with one row per utterance. Keep automatic drafts out of the database.
+
+The selection stores one vector reference per normalized line. Repeated turns keep
+their original IDs so the preceding and following lines stay in the right place
+in the recording. Missing timestamps, large gaps and isolated podcast fragments suppress
+neighbouring turns. Reviewed scripts are labelled separately from recordings.
 
 ## Studio film pass
 
@@ -119,7 +163,7 @@ Use `--no-rerank` to skip selection. Input and output are documented at the top 
    changed and why, and which of its proposals were refused and why.
 4. Check real usage of each important word or turn of phrase: `python3 -I tools/find.py "<text>"`
    (app strings, corrections, 15,644 real sentences) and its sense: `python3 -I tools/dict.py <word>`.
-   - `python3 -I tools/semantic.py "<idea>" --spoken` — alternate ranked bilingual examples and real spoken lines. The selector uses `--engine`, then `SORANI_ENGINE`, then Codex. Use `--no-rerank` for direct vector search. `--no-app` restricts the search to Studio passages and skips selection.
+   - `python3 -I tools/semantic.py "<idea>" --spoken` — alternate ranked bilingual examples and real spoken lines. The selector uses `--engine`, then `SORANI_ENGINE`, then Codex. Use `--no-rerank` for direct speech search. In spoken mode `--no-app` also skips selection.
    - `python3 -I tools/speech_vec.py "<idea, any language>"` — film and series dialogue matched one cue at a time by meaning, shown with the cue before and after (build: `--select`, then `--build`).
    - `python3 -I tools/corpus.py "<words>" [--spoken] [--variety Hewlêr] [--count]` — real usage in 10.48 million passages of film dialogue, podcasts, web and Wikipedia; each hit tagged with its register (see `corpora/MANIFEST.md`).
 5. Read the grammar notes in `grammar/` when a form is in doubt.

@@ -6,7 +6,7 @@ Usage: parallel.py "<English sentence>" [--max 5] [--source cordi|tatoeba|flores
        parallel.py --build                            (rebuild corpora-local/parallel.db; this also
                                                        drops the meaning vectors: rerun parallel_vec.py --build)
        parallel.py --add conv|subtitles|ted|awta|nllb               (append a source, keeping the vectors)
-       add --spoken to prefer dialogue matching the query grammar and omit written sources
+       add --spoken for dialogue only (original lines, conversation pairs, subtitles as fallback)
        add --keywords to skip the meaning search (otherwise used when the vectors are complete)
 
 Sources (see corpora/MANIFEST.md), best first:
@@ -48,8 +48,9 @@ TIER = {'nllb': 2, 'awta': 2, 'cordi': 1, 'tatoeba': 1, 'flores': 1, 'tico': 1, 
 WEIGHT = {1: 1.0, 2: 0.85, 3: 0.55}
 # Never shown: opus100 is 6,053 scripture sentences repeated up to 15 times under different English.
 HIDE = frozenset({'opus100'})
-# Not shown to a dialogue writer: written registers (press, encyclopedia, health notices).
-WRITTEN_ONLY = frozenset({'news', 'wikimedia', 'medicine', 'tico', 'flores'})
+# Default-deny unknown sources, including general web, software strings and lectures.
+# These are bilingual hints. Actual speech is retrieved independently from speech_vec.
+DIALOGUE_SOURCES = {'cordi': 1.15, 'conv': 1., 'tatoeba': .90, 'subtitles': .78}
 FLOOR = 0.72  # pairs scored by clean_pairs.py below this cross-language similarity are mostly misaligned
 _bad = None
 _alignment = {}
@@ -215,13 +216,20 @@ def add(name):
     print(len(keep), name, 'pairs added; run parallel_vec.py --build to embed the new English')
 
 
-def keyword_hits(db, text, k, source=None):
+def keyword_hits(db, text, k, source=None, spoken=False):
     words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP]
     if not words:
         return []
     q = ' OR '.join(f'"{w}"' for w in dict.fromkeys(words))
-    sql = 'select en, ckb, source, tier, bm25(p) from p where p match ?' + (' and source = ?' if source else '') + ' order by bm25(p) limit ?'
-    rows = db.execute(sql, [q] + ([source] if source else []) + [k]).fetchall()
+    sql = 'select en, ckb, source, tier, bm25(p) from p where p match ?'
+    args = [q]
+    if source:
+        sql += ' and source = ?'
+        args.append(source)
+    if spoken:
+        sql += ' and source in (' + ','.join('?' for _ in DIALOGUE_SOURCES) + ')'
+        args.extend(DIALOGUE_SOURCES)
+    rows = db.execute(sql + ' order by bm25(p) limit ?', args + [k]).fetchall()
     return [r[:4] for r in sorted(rows, key=lambda h: h[4] * WEIGHT[int(h[3])])]
 
 
@@ -268,10 +276,16 @@ def search(db, text, n, source=None, excl=frozenset(), idx=None, vec=None, keywo
     keywords=False keeps the meaning hits only: for a query that is not English, whose words would match
     English sentences by accident (the meaning search works across languages).
     skip: sources to leave out, on top of HIDE; misaligned and junk rows are always left out."""
+    if spoken and source and source not in DIALOGUE_SOURCES:
+        return []
     bad = bad_pairs()
     if spoken:
-        skip = skip | WRITTEN_ONLY
-    lists = [keyword_hits(db, text, n * 12, source)] if keywords or idx is None or vec is None else []
+        visible = visibility(excl)
+        from dialogue_rank import quantities
+        counts = quantities(text)
+    lists = []
+    if keywords or (not spoken and (idx is None or vec is None)):
+        lists.append(keyword_hits(db, text, n * 12, source, spoken))
     if idx is not None and vec is not None:
         lists.append(meaning_hits(db, idx, vec, n * 12, source))
     score, pair = {}, {}
@@ -279,30 +293,36 @@ def search(db, text, n, source=None, excl=frozenset(), idx=None, vec=None, keywo
     for hits in lists:
         for rank, (en, ckb, src, tier) in enumerate(hits):
             k = (key(en), norm(ckb))
-            if k[0] in excl or k[1] in excl or (spoken and key(k[1]) in excl):
+            if k[0] in excl or k[1] in excl or (spoken and (not visible(en) or not visible(ckb))):
                 continue
+            if spoken and counts:
+                target_counts = quantities(ckb)
+                if quantities(en) != counts or (target_counts and target_counts != counts):
+                    continue
             if not spoken and k[0] == query_key:
                 continue
-            if src in HIDE or src in skip or k in bad or junk(en, ckb):
+            if (spoken and src not in DIALOGUE_SOURCES) or src in HIDE or src in skip or k in bad or junk(en, ckb):
                 continue
             if src == 'subtitles':
                 quality = subtitle_score(k)
                 if quality is not None and quality < FLOOR:
                     continue
             score[k] = score.get(k, 0) + WEIGHT[TIER.get(src, int(tier))] / (20 + rank)
-            pair[k] = (en, ckb, src)
+            if not spoken or k not in pair or DIALOGUE_SOURCES[src] > DIALOGUE_SOURCES[pair[k][2]]:
+                pair[k] = (en, ckb, src)
     ranked = sorted(score, key=score.get, reverse=True)
     if spoken:
         from dialogue_rank import features, preference
         query = features(text)
         ranked = ranked[:max(50, n * 2)]
         # Preserve evidence shared by both searches, especially rare nouns and verbs.
-        ranked.sort(key=lambda k: (k[0] == query_key, score[k] * preference(query, features(pair[k][0]))),
-                    reverse=True)
+        # A duplicate in the web or subtitles must not displace a better native source.
+        ranked.sort(key=lambda k: (k[0] == query_key, score[k] * DIALOGUE_SOURCES[pair[k][2]]
+                                   * preference(query, features(pair[k][0]))), reverse=True)
     return distinct_examples((pair[k] for k in ranked), n)
 
 
-def meaning_index(texts, use):
+def meaning_index(texts, use, *, allow_speech=False):
     """(Index, vectors for texts) when the meaning vectors are complete and wanted, else (None, [None]*len)."""
     none = (None, [None] * len(texts))
     if not use:
@@ -310,14 +330,43 @@ def meaning_index(texts, use):
     try:
         import parallel_vec as pv
         db = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
-        total = db.execute('select max(id) from u').fetchone()[0]
-        if not os.path.exists(pv.VEC) or os.path.getsize(pv.VEC) // (4 * pv.DIMS) < total:
+        total = (db.execute('select max(id) from u').fetchone()[0]
+                 if db.execute("select 1 from sqlite_master where name='u'").fetchone() else 0)
+        ready = total and os.path.exists(pv.VEC) and os.path.getsize(pv.VEC) // (4 * pv.DIMS) >= total
+        if not ready and not allow_speech:
             return none
-        provider = pv.client()
-        return pv.Index(), pv.embed(provider, texts)
-    except Exception as e:  # no network or no key: keywords only, and say so
-        print(f'# meaning search unavailable ({type(e).__name__}); keyword hits only', file=sys.stderr)
+        client = pv.client()
+        return pv.Index() if ready else None, pv.embed(client, texts)
+    except Exception as e:
+        print(f'# meaning search unavailable ({type(e).__name__}), using offline search', file=sys.stderr)
         return none
+
+
+def visibility(excluded):
+    """Match withheld references even inside longer turns, in both languages."""
+    blocked = {key(norm(s)).replace(' ', '') for s in excluded} - {''}
+
+    def visible(text):
+        if not blocked:
+            return True
+        value = key(norm(text)).replace(' ', '')
+        return not any(t in value for t in blocked)
+    return visible
+
+
+def exact_turn(prompt, line):
+    """Question and statement are not interchangeable, even with identical words."""
+    q = key(norm(prompt))
+    return bool(q and q == key(norm(line)) and bool(re.search('[?؟]', prompt)) == bool(re.search('[?؟]', line)))
+
+
+def exclusions():
+    excl = set()
+    if os.path.exists(EXCL_FILE):
+        for s in json.load(open(EXCL_FILE)):
+            excl.add(key(s))
+            excl.add(norm(s))
+    return frozenset(excl)
 
 
 def main():
@@ -328,11 +377,7 @@ def main():
         return add(a[1])
     n = int(a[a.index('--max') + 1]) if '--max' in a else None
     source = a[a.index('--source') + 1] if '--source' in a else None
-    excl = set()
-    if os.path.exists(EXCL_FILE):
-        for s in json.load(open(EXCL_FILE)):
-            excl.add(key(s))
-            excl.add(norm(s))
+    excl = exclusions()
     db = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
     use = '--keywords' not in a
     if a[0] == '--batch':

@@ -116,12 +116,14 @@ class Index:
         self.client = pv.client()
 
     def search(self, text, k=8, spoken=False, source=None):
+        if spoken:
+            from spoken_index import SOURCES, REGISTERS
         q = (ctypes.c_float * DIMS)(*self.client.embed_query(text))
         self.gemv(101, 111, self.n, DIMS, 1.0, self.mat, DIMS, q, 1, 0.0, self.scores, 1)
         s, out = self.scores, []
         for score, j in heapq.nlargest(k * (40 if spoken or source else 1), ((s[j], j) for j in range(self.n))):
             text_, src, reg = self.db.execute('select text, source, register from v where id = ?', (j + 1,)).fetchone()
-            if (spoken and not reg.startswith('spoken')) or (source and not src.startswith(source)):
+            if (spoken and (src not in SOURCES or reg not in REGISTERS)) or (source and not src.startswith(source)):
                 continue
             out.append((score, src, reg, text_))
             if len(out) >= k:

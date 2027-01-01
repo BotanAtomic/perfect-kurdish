@@ -134,12 +134,12 @@ function raw(title, text, open) { const d = el('details', 'raw'); d.open = !!ope
 
 function searchBody(step, task) {
   const box = el('div');
-  if (!step.meaning_search) box.append(el('p', 'flag', 'La recherche par le sens était indisponible : mots-clés seulement.'));
+  if (!step.meaning_search) box.append(el('p', 'flag', task.mode === 'dialogue' ? 'Recherche partielle. Vérifiez les exemples retenus pour chaque réplique.' : 'Recherche par mots-clés uniquement.'));
   const rank = step.ranking;
   if (rank && rank.batches.length) {
     const failed = rank.batches.filter(b => b.error).length;
     box.append(el('p', 'muted', rank.model + ' · ' + rank.seconds.toLocaleString('fr-FR') + ' s de classement. Le modèle peut écarter les exemples sans rapport.'));
-    if (failed) box.append(el('p', 'flag', 'Classement indisponible pour ' + failed + ' lot(s). Ordre initial conservé.'));
+    if (failed) box.append(el('p', 'flag', 'Classement indisponible pour ' + failed + ' lot(s). Seuls les exemples correspondant exactement à la demande ont été transmis pour ces lots.'));
     box.append(raw('Consignes de classement', rank.system));
     rank.batches.forEach((b, i) => {
       if (!b.error) box.append(raw('Exemples proposés et positions retenues · lot ' + (i + 1),
